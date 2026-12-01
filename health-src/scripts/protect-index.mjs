@@ -52,21 +52,25 @@ const wrapper = `<!doctype html>
 <title>Historial médico | Acceso privado</title>
 ${favicon}
 ${gate.style}
-</head><body><script>
-const encoder=new TextEncoder,decoder=new TextDecoder,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+</head><body>${gate.body}
+<script>
+const payload=${JSON.stringify(payload)};
+function decodeBase64(value){
+  if(Uint8Array.fromBase64) return Uint8Array.fromBase64(value);
+  const binary=atob(value), bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+  return bytes;
+}
+const ciphertext=decodeBase64(payload.data);
 async function decryptPage(password){
-if(document.readyState==='loading') await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
-const material=await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveKey']);
-const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(payload.salt),iterations:payload.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
-const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(payload.iv)},key,b64(payload.data));
-return decoder.decode(bytes);
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:decodeBase64(payload.salt),iterations:payload.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decodeBase64(payload.iv)},key,ciphertext);
+  return new TextDecoder().decode(bytes);
 }
 window.decryptPage=decryptPage;
 </script>
-${gate.body}
-<script>
-const payload=${JSON.stringify(payload)};
-</script>
+${gate.inputScript}
 </body></html>`
 
 rmSync(outputDir, { recursive: true, force: true })

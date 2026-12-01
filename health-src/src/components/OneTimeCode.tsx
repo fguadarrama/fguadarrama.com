@@ -270,8 +270,12 @@ export function OneTimeCode({
       otpSound("digit", code.length, n);
       for (let i = 1; i < added; i++) later(() => otpSound("digit", code.length + i, n), i * 45);
     }
-    setCode(next);
-    if (next.length < n) return;
+    if (next.length < n) {
+      setCode(next);
+      return;
+    }
+    // The verifier receives the digits directly. The animation only needs dots.
+    setCode("");
     /* full: a beat of checking, then the answer */
     setPhase("check");
     const started = performance.now();
@@ -282,7 +286,8 @@ export function OneTimeCode({
       otpSound("perk");
       fuse(1);
       input.current?.blur();
-      later(() => onVerified(html), still ? 0 : 1100);
+      // Keep the confirmation readable even when the user skips motion.
+      later(() => onVerified(html), 1100);
     }).catch(async () => {
       const wait = (still ? 0 : 420) - (performance.now() - started);
       if (wait > 0) await new Promise<void>((resolve) => later(resolve, wait));
@@ -296,15 +301,6 @@ export function OneTimeCode({
         input.current?.focus();
       }, still ? 0 : SHAKE_MS + n * 45 + 160);
     });
-  };
-
-  /* pressing the capsule splits it back into empty cells */
-  const reopen = () => {
-    if (phase !== "ok") return;
-    setCode("");
-    setPhase("type");
-    fuse(0);
-    input.current?.focus();
   };
 
   /* ── where everything is this frame ──────────────────────── */
@@ -383,7 +379,7 @@ export function OneTimeCode({
 
         {/* the digits — an empty cell is just the cell */}
         {Array.from({ length: n }, (_, i) => {
-          const d = code[i];
+          const d = phase === "type" ? code[i] : "•";
           const visible = focus && phase === "type" && revealed === i;
           const x = cellX(i);
           /* a wrong code drains right to left */
@@ -436,10 +432,9 @@ export function OneTimeCode({
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setFocus(true)}
           onBlur={() => { setFocus(false); setRevealed(null); }}
-          onPointerDown={(e) => { if (phase === "ok") { e.preventDefault(); reopen(); } }}
           type="password"
           inputMode="numeric"
-          autoComplete="one-time-code"
+          autoComplete="off"
           /* a code box is not a login: keep the password managers'
              badges out of it, the way each of them asks */
           data-1p-ignore

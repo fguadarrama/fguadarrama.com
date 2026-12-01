@@ -118,7 +118,7 @@
   cursor: text;
   letter-spacing: -0.01em;}
 
-.otp[data-phase="ok"] .otp-field { cursor: pointer; }
+.otp[data-phase="ok"] .otp-field { pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .otp-digit { animation: none; }
@@ -143,6 +143,6 @@
 
 @media(max-width:360px){.otp-row{transform:scale(.9);transform-origin:center}}
 
-.otp .otp-ok{color:rgb(45, 103, 78)}
+.otp .otp-ok{color:rgb(0, 187, 100)}
 
 .otp .otp-ok{text-shadow:0 1px 6px rgba(102, 219, 108, .4)}

@@ -23,6 +23,7 @@ ${readFileSync(`${root}/dist-gate/one-time-code.css`, 'utf8')}
 ${themeControlCss}
 body>.theme-control{position:fixed;right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top))}
 </style><script>(${startTheme.toString()})()</script>`,
-    body: `${themeControl}<main class="gate"><img class="gate__logo" src="${neutralLogo}" alt="" width="64" height="64"><h1>Historial médico</h1><div id="gate-input"></div></main><script>${readFileSync(`${root}/dist-gate/one-time-code.js`, 'utf8').replace(/<\/script/gi, '<\\/script')}</script>`,
+    body: `${themeControl}<main class="gate"><img class="gate__logo" src="${neutralLogo}" alt="" width="64" height="64"><h1>Historial médico</h1><div id="gate-input"><span role="status">Cargando historial…</span></div></main>`,
+    inputScript: `<script>${readFileSync(`${root}/dist-gate/one-time-code.js`, 'utf8').replace(/<\/script/gi, '<\\/script')}</script>`,
   }
 }
