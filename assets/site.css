@@ -40,10 +40,10 @@
   --side-pad:clamp(22px,4vw,58px);
   --content-max:1180px;
 
-  --hero-size:27px;
+  --hero-size:clamp(22px,calc(20px + .5vw),30px);
   --hero-weight:230;
-  --hero-line-height:1;
-  --hero-letter-spacing:-.081em;
+  --hero-line-height:1.14;
+  --hero-letter-spacing:-.055em;
   --hero-word-spacing:.055em;
   --hero-paragraph-gap:.55em;
   --hero-max-width:860px;
@@ -85,7 +85,12 @@
   --stagger-ease:cubic-bezier(0.22,1,0.36,1);
 
   /* Desktop optical edge shared by the hero and the radial trigger. */
-  --home-edge:calc(var(--side-pad) + var(--hero-left-offset));
+  --frame-edge:max(22px,calc((100vw - var(--content-max)) / 2));
+  --home-edge:var(--frame-edge);
+  --entry-duration:900ms;
+  --entry-stagger:90ms;
+  --annotation-duration:400ms;
+  --annotation-stagger:50ms;
 }
 *{box-sizing:border-box}
 html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%}
@@ -199,42 +204,9 @@ main{height:100%}
 .view.is-entering,.view.is-entering.is-entering-active{opacity:1;transform:none;filter:none}
 .view[hidden]{display:none}
 
-/* Only section navigation opts into native snapshot transitions.
-   Header, footer and portrait remain live outside the captured main. */
-html[data-section-transition="true"]{view-transition-name:none}
-html[data-section-transition="true"] main{view-transition-name:site-content}
-::view-transition-group(site-content){animation-duration:520ms;animation-timing-function:cubic-bezier(.4,0,.2,1)}
-::view-transition-old(site-content){animation:section-out 520ms cubic-bezier(.4,0,.2,1) both;mix-blend-mode:normal}
-::view-transition-new(site-content){animation:section-in 520ms cubic-bezier(.4,0,.2,1) both;mix-blend-mode:normal}
-@keyframes section-out{from{opacity:1}to{opacity:0}}
-@keyframes section-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){
-  ::view-transition-group(site-content),::view-transition-old(site-content),::view-transition-new(site-content){animation:none!important}
-}
-
-/* Texts reveal — transitions.dev. Paragraphs and records share one reveal.
-   Keep its default tokens and decoupled quiet exit. */
-.t-stagger-line{
-  opacity:1;transform:translateY(0);filter:blur(0);
-  transition:opacity var(--stagger-dur) var(--stagger-ease),transform var(--stagger-dur) var(--stagger-ease),filter var(--stagger-dur) var(--stagger-ease);
-  transition-delay:var(--stagger-delay,0ms);
-}
-
-.view.is-entering .t-stagger-line{
-  opacity:0;transform:translateY(var(--stagger-distance));filter:blur(var(--stagger-blur));
-  will-change:transform,opacity,filter;
-}
-.view.is-entering.is-entering-active .t-stagger-line{
-  opacity:1;transform:translateY(0);filter:blur(0);
-}
-.view.is-leaving{pointer-events:none}
-/* The section owns the exit fade; do not fade its text a second time. */
-.view.is-leaving .t-stagger-line{transition:none;transition-delay:0s}
-
-
 .home-view{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding:80px 0;scrollbar-width:none}
 .home-view::-webkit-scrollbar{display:none}
-.hero-copy{width:min(var(--hero-max-width),calc(100vw - var(--side-pad) - var(--side-pad) - var(--hero-left-offset)));max-width:var(--hero-max-width);flex:0 0 auto;margin-top:auto;margin-bottom:auto;margin-left:calc(var(--side-pad) + var(--hero-left-offset));margin-right:var(--side-pad);overflow:visible;scrollbar-width:none}
+.hero-copy{width:min(var(--hero-max-width),calc(100vw - var(--frame-edge) * 2));max-width:var(--hero-max-width);flex:0 0 auto;margin-block:auto;margin-left:var(--frame-edge);margin-right:var(--frame-edge);overflow:visible;scrollbar-width:none}
 .hero-copy::-webkit-scrollbar{display:none}
 .hero-copy p{position:relative;margin:0;max-width:none;font-size:var(--hero-size);font-weight:var(--hero-weight);line-height:var(--hero-line-height);letter-spacing:var(--hero-letter-spacing);word-spacing:var(--hero-word-spacing);text-wrap:pretty;overflow:visible}
 .hero-copy p+p{margin-top:var(--hero-paragraph-gap)}
@@ -445,7 +417,7 @@ html[data-theme="dark"] .portrait-cue-hit{color:rgb(255, 24, 102)}
   .t-toast{transition:none!important}
 }
 
-.content-view{overflow:auto;padding:124px var(--side-pad) 88px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.content-view{overflow:auto;padding:124px var(--frame-edge) 88px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
 .content-inner{width:min(var(--content-max),100%);margin:0 auto}
 .content-heading{
   display:flex;align-items:center;justify-content:space-between;gap:24px;
@@ -458,7 +430,7 @@ html[data-theme="dark"] .portrait-cue-hit{color:rgb(255, 24, 102)}
 }
 .section-home{
   appearance:none;border:0;background:transparent;color:var(--text);
-  position:fixed;top:calc(var(--radial-anchor-top) + 134px);right:calc(var(--home-edge) + 20px);z-index:66;
+  position:fixed;top:136px;right:calc(var(--home-edge) + 20px);z-index:66;
   width:40px;height:40px;flex:0 0 40px;padding:0;border-radius:50%;
   display:grid;place-items:center;
   transition:color 145ms ease,transform 150ms var(--ease-out),background-color 145ms ease;
@@ -469,12 +441,7 @@ html[data-theme="dark"] .portrait-cue-hit{color:rgb(255, 24, 102)}
 }
 .section-home:hover,.section-home:focus-visible{color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .section-home:active{transform:scale(.92)}
-.content-view.is-entering .section-home{opacity:0;transform:translateX(5px)}
-.content-view.is-entering.is-entering-active .section-home{
-  opacity:1;transform:translateX(0);
-  transition:opacity 180ms var(--ease-out) 45ms,transform 220ms var(--ease-out) 45ms,color 145ms ease,background-color 145ms ease;
-}
-.content-view.is-leaving .section-home{transition:none}
+
 .records{border-top:1px solid color-mix(in srgb,var(--text) 72%,transparent)}
 
 .record{
@@ -524,7 +491,7 @@ html[data-theme="dark"] .portrait-cue-hit{color:rgb(255, 24, 102)}
 .contact-actions a:active,.contact-actions button:active{transform:translateX(3px) scale(.995)}
 
 .site-footer{
-  position:fixed;left:var(--side-pad);bottom:22px;z-index:20;
+  position:fixed;left:var(--frame-edge);bottom:22px;z-index:20;
   font-size:var(--footer-size);font-weight:var(--footer-weight);letter-spacing:-.025em;
   color:color-mix(in srgb,var(--text) 38%,transparent);
   pointer-events:none;
@@ -665,10 +632,10 @@ dialog.modal[open]{
 @keyframes field-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 
 @media(max-width:820px){
-  :root{--top-pad:22px;--side-pad:22px;--hero-line-height:1.04;--hero-letter-spacing:-.055em;--hero-word-spacing:.015em;--hero-paragraph-gap:.72em;--home-edge:var(--hero-mobile-side-inset)}
+  :root{--top-pad:22px;--side-pad:22px;--hero-word-spacing:.015em;--hero-paragraph-gap:.72em}
   .home-view{padding:108px 0}
-  .hero-copy{width:calc(100vw - var(--hero-mobile-side-inset) - var(--hero-mobile-side-inset));max-width:none;margin-left:var(--hero-mobile-side-inset);margin-right:var(--hero-mobile-side-inset)}
-  .hero-copy p{font-size:clamp(22px,5.8vw,var(--hero-size));line-height:var(--hero-line-height);letter-spacing:var(--hero-letter-spacing);word-spacing:var(--hero-word-spacing)}
+
+  .hero-copy p{font-size:var(--hero-size);line-height:var(--hero-line-height);letter-spacing:var(--hero-letter-spacing);word-spacing:var(--hero-word-spacing)}
 
   /* Mobile radial layout: preserve the exact known-good /redesign anchor
      geometry. Only the label shadow remains removed by design. */
@@ -701,9 +668,7 @@ dialog.modal[open]{
   dialog.modal{border-radius:12px}
   .modal form{padding:18px}
 }
-@media(max-height:700px) and (min-width:821px){
-  :root{--hero-size:clamp(28px,3vw,43px);--hero-paragraph-gap:.42em}
-}
+
 
 
 
@@ -722,3 +687,24 @@ html[data-theme-transitioning="true"] dialog.modal{
   *,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important;scroll-behavior:auto!important}
   .view.is-leaving,.view.is-entering,.view.is-entering.is-entering-active{transform:none!important;filter:none!important}
 }
+
+/* Coordinated entry: text stays semantic; only decorations are masked. */
+html[data-motion-boot="pending"] .hero-copy,
+html[data-motion-boot="pending"] .t-goo-main,
+html[data-motion-boot="pending"] .site-footer{opacity:0}
+.hero-copy[data-annotation-phase="waiting"] .annotation-fragment{visibility:hidden}
+/* Dark highlights stay translucent during drawing so text never disappears. */
+html[data-theme="dark"] .hero-copy[data-annotation-phase] .tune-word.is-highlighted{color:var(--text)}
+html[data-theme="dark"] .hero-copy[data-annotation-phase] .annotation-highlight .annotation-decoration{opacity:.28}
+.motion-icon-enter{will-change:transform,opacity}
+@media(max-height:700px){
+  .home-view{padding-block:94px 72px}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-motion-boot="pending"] .hero-copy,
+  html[data-motion-boot="pending"] .t-goo-main,
+  html[data-motion-boot="pending"] .site-footer{opacity:1}
+}
+
+/* Individual words share a measured line timeline; no paragraph bobbing. */
+.hero-copy .tune-word{display:inline-block}

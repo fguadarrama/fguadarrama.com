@@ -2,6 +2,11 @@ User-agent: *
 Allow: /
 Disallow: /.internal/
 
+# Explicit crawling policy for the main Google Search crawler.
+User-agent: Googlebot
+Allow: /
+Disallow: /.internal/
+
 User-agent: GPTBot
 Allow: /
 Disallow: /.internal/

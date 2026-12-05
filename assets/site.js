@@ -283,98 +283,44 @@
   let switching = false;
   const getView = (name) => document.getElementById(`view-${name}`);
 
-  const setAnimationIndices = () => {
-    document.querySelectorAll('.hero-copy').forEach((copy) => {
-      copy.querySelectorAll('p').forEach((paragraph, index) => {
-        paragraph.classList.add('t-stagger-line');
-        paragraph.style.setProperty('--stagger-index', Math.min(index, 5));
-        paragraph.style.setProperty('--stagger-delay', `${Math.min(index, 5) * readNum('--stagger-stagger', 40)}ms`);
-      });
-      copy.querySelectorAll('.annotation-decoration').forEach((decoration, index) => {
-        decoration.style.setProperty('--annotation-index', index);
-        decoration.style.setProperty('--annotation-delay', `${150 + (index * 30)}ms`);
-      });
-    });
-    document.querySelectorAll('.content-view').forEach((view) => {
-      const lines = [
-        view.querySelector('.content-heading h2'),
-        ...view.querySelectorAll('.record,.contact-actions>*')
-      ].filter(Boolean);
-      lines.forEach((item, index) => {
-        item.classList.add('t-stagger-line');
-        item.style.setProperty('--stagger-index', Math.min(index, 5));
-        item.style.setProperty('--stagger-delay', `${Math.min(index, 5) * readNum('--stagger-stagger', 40)}ms`);
-      });
-    });
-  };
-
-  let enterCleanupTimer = 0;
-  const finishRevealClasses = (view) => {
-    if (!view) return;
-    view.classList.remove('is-entering','is-entering-active');
-  };
-
+  let runViewEntrance = () => {};
+  let settleViewMotion = () => {};
+  let initializedMotion = false;
+  let sectionFade = null;
   const commitView = (nextName) => {
-    const current = getView(currentView);
-    const next = getView(nextName);
+    const current = getView(currentView), next = getView(nextName);
     if (!next || nextName === currentView) return false;
-
-    switching = true;
-    window.clearTimeout(enterCleanupTimer);
-    let updated = false;
+    sectionFade?.cancel();
+    sectionFade = null;
+    settleViewMotion();
     const update = () => {
-      if (updated) return;
-      updated = true;
-      if (current) {
-        current.hidden = true;
-        current.classList.remove('is-current','is-leaving');
-        finishRevealClasses(current);
-        current.inert = false;
-      }
+      if (current) { current.hidden = true; current.classList.remove('is-current'); }
       next.hidden = false;
-      next.inert = false;
       next.scrollTop = 0;
-      next.classList.remove('is-leaving','is-entering','is-entering-active');
       next.classList.add('is-current');
       currentView = nextName;
       root.dataset.view = nextName;
-      updateRadialVisibility();
-      placeRadialItems();
-      if (nextName === 'home') layoutHeroAnnotations(root.lang);
-    };
-    const release = () => {
-      delete root.dataset.sectionTransition;
+      runViewEntrance(next);
+      // Fade the view itself; never restart or retime its child animations.
+      if (!reduceMotion.matches) {
+        const fade = next.animate([{opacity:0},{opacity:1}], {
+          duration:520, easing:getComputedStyle(root).getPropertyValue('--ease-in-out').trim(), fill:'both'
+        });
+        sectionFade = fade;
+        fade.finished.catch(() => {}).finally(() => {
+          fade.cancel();
+          if (sectionFade === fade) sectionFade = null;
+        });
+      }
       switching = false;
     };
-    if (reduceMotion.matches) {
-      update();
-      release();
-    } else if (typeof document.startViewTransition === 'function') {
-      root.dataset.sectionTransition = 'true';
-      try {
-        const transition = document.startViewTransition(update);
-        transition.ready.catch(() => {});
-        transition.finished.catch(() => {}).finally(() => { update(); release(); });
-      } catch {
-        update();
-        release();
-      }
-    } else {
-      // A quiet, sequential fade when native snapshot transitions are unavailable.
-      const main = document.querySelector('main');
-      const fade = async () => {
-        try {
-          await main.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out',fill:'forwards'}).finished;
-          update();
-          main.getAnimations().forEach((animation)=>animation.cancel());
-          await main.animate([{opacity:0},{opacity:1}],{duration:360,easing:'ease-out'}).finished;
-        } finally {
-          main.getAnimations().forEach((animation)=>animation.cancel());
-          update();
-          release();
-        }
-      };
-      fade().catch(() => {});
+    switching = true;
+    if (reduceMotion.matches || !current) update();
+    else {
+      const exit = current.animate([{opacity:1},{opacity:0}], {
+        duration:240, easing:getComputedStyle(root).getPropertyValue('--ease-in-out').trim()
+      });
+      exit.finished.catch(() => {}).then(() => { exit.cancel(); update(); });
     }
     return true;
   };
@@ -749,6 +695,7 @@
 
   const makeAnnotationFragment = (annotation,index) => {
     const fragment = document.createElement('span');
+    fragment.dataset.annotationOrder = String(index);
     fragment.className = `annotation-fragment annotation-${annotation.style}${annotation.darkOnly ? " annotation-dark-only" : ""}`;
     const lightColor = annotation.color || 'var(--accent)';
     const darkColor = annotation.darkColor || lightColor;
@@ -808,8 +755,7 @@
   };
   const renderAllHeroes = () => {renderHero('en');renderHero('es');scheduleAnnotationLayout();};
   renderAllHeroes();
-  window.addEventListener('resize',scheduleAnnotationLayout,{passive:true});
-  document.fonts?.ready.then(scheduleAnnotationLayout);
+
 
 
   /* ---------- inline portrait: toast open + Transitions.dev tilt + smoky dissolve close ---------- */
@@ -1116,8 +1062,10 @@
 
   onLanguageChanged = (lang) => {
     clearWordSelection();
+    settleViewMotion();
     renderHero(lang);
     syncPortraitTriggers();
+    if (initializedMotion && currentView === 'home') runViewEntrance(getView('home'));
     if (eyeButton) {
       const visible = eyeButton.getAttribute('aria-pressed') === 'true';
       eyeButton.setAttribute('aria-label',visible ? (root.lang === 'es' ? 'Ocultar contraseña' : 'Hide password') : (root.lang === 'es' ? 'Mostrar contraseña' : 'Show password'));
@@ -1306,16 +1254,151 @@
     });
   }
 
-  setAnimationIndices();
-  const initialView = getView(currentView);
-  if (initialView && !reduceMotion.matches) {
-    initialView.classList.add('is-entering');
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        initialView.classList.add('is-entering-active');
-        enterCleanupTimer = window.setTimeout(() => finishRevealClasses(initialView), 740);
-      });
+  /* One owner for entry: text + icons, then annotations. No line wrappers,
+     layout mutation or external animation dependency. Portrait motion is separate. */
+  let motionGeneration = 0;
+  let landingEntrancePlayed = false;
+  let entryAnimations = [];
+  let annotationAnimations = [];
+  let motionCopy = null;
+  const previewMode = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? new URLSearchParams(location.search).get('motion-preview') : null;
+  const motionReduced = () => reduceMotion.matches || previewMode === 'reduced';
+  const motionTokens = () => {
+    const style = getComputedStyle(root);
+    const number = (key) => parseFloat(style.getPropertyValue(key));
+    return {
+      ease:style.getPropertyValue('--ease-out').trim(),
+      duration:number('--entry-duration') * (previewMode === 'slow' ? 3 : 1), stagger:number('--entry-stagger') * (previewMode === 'slow' ? 3 : 1),
+      annotationDuration:number('--annotation-duration') * (previewMode === 'slow' ? 3 : 1), annotationStagger:number('--annotation-stagger') * (previewMode === 'slow' ? 3 : 1)
+    };
+  };
+  const stopAnimations = (list) => { list.splice(0).forEach(a => a.cancel()); };
+  settleViewMotion = () => {
+    motionGeneration += 1;
+    stopAnimations(entryAnimations);
+    stopAnimations(annotationAnimations);
+    if (motionCopy) delete motionCopy.dataset.annotationPhase;
+    document.querySelectorAll('.motion-icon-enter').forEach(e => e.classList.remove('motion-icon-enter'));
+    delete root.dataset.motionBoot;
+    root.dataset.motionPhase = 'settled';
+  };
+  const visible = e => e && e.getClientRects().length && getComputedStyle(e).display !== 'none';
+  const nextPaint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  runViewEntrance = async (view) => {
+    settleViewMotion();
+    const generation = motionGeneration;
+    if (!view || view.hidden) return;
+    const copy = view.querySelector(root.lang === 'es' ? '.lang-es' : '.lang-en');
+    motionCopy = copy;
+    // The introduction is a one-time arrival, not a repeated navigation effect.
+    // Keep this in memory: a real reload intentionally starts a fresh entrance.
+    if (copy && landingEntrancePlayed) {
+      layoutHeroAnnotations(root.lang);
+      return;
+    }
+    if (copy) {
+      landingEntrancePlayed = true;
+      copy.dataset.annotationPhase = 'waiting';
+      layoutHeroAnnotations(root.lang);
+    }
+    if (motionReduced()) {
+      settleViewMotion();
+      if (copy) layoutHeroAnnotations(root.lang);
+      return;
+    }
+    const tokens = motionTokens();
+    const targets = copy ? [...copy.querySelectorAll('.tune-word')] : [
+      view.querySelector('.content-heading h2'), ...view.querySelectorAll('.record,.contact-actions > *')
+    ].filter(visible);
+    // Measure actual lines after font loading. Words on one line share a start,
+    // keeping the reading rhythm rather than scattering individual letters.
+    let line = -1, previousTop = -Infinity;
+    const delays = targets.map((e,i) => {
+      if (!copy) return Math.min(i * 50,200);
+      const top = e.getBoundingClientRect().top;
+      if (Math.abs(top - previousTop) > 8) { line += 1; previousTop = top; }
+      return Math.min(line * tokens.stagger,900 * (previewMode === 'slow' ? 3 : 1));
     });
-  }
-  root.dataset.ready = 'true';
+    const duration = copy ? tokens.duration : 300;
+    const total = duration + Math.max(0,...delays);
+    const fadeEase = getComputedStyle(root).getPropertyValue('--ease-in-out').trim();
+    const icons = [document.querySelector('.t-goo-main'), ...view.querySelectorAll('.section-home'),
+      ...(copy ? copy.querySelectorAll('.portrait-cue-hit') : [])].filter(visible);
+    const footer = document.querySelector('.site-footer');
+    targets.forEach((e,i) => {
+      entryAnimations.push(e.animate([{opacity:0},{opacity:1}], {
+        duration,delay:delays[i],easing:fadeEase,fill:'both'
+      }));
+      entryAnimations.push(e.animate([
+        {transform:'translateY(0.22em)'},{transform:'translateY(0)'}
+      ], {duration,delay:delays[i],easing:tokens.ease,fill:'both'}));
+    });
+    icons.forEach(e => {
+      e.classList.add('motion-icon-enter');
+      entryAnimations.push(e.animate([
+        {opacity:0,transform:'translateY(5px) scale(.98)'},
+        {opacity:1,transform:'translateY(0) scale(1)'}
+      ], {duration:total,easing:fadeEase,fill:'both'}));
+    });
+    if (visible(footer)) entryAnimations.push(footer.animate([{opacity:0},{opacity:1}],{duration:total,easing:tokens.ease,fill:'both'}));
+    root.dataset.motionPhase = 'text';
+    root.dataset.motionTextStarted = String(performance.now());
+    root.dataset.motionTextDuration = String(total);
+    delete root.dataset.motionTextFinished;
+    delete root.dataset.motionAnnotationsStarted;
+    delete root.dataset.motionBoot;
+    await Promise.allSettled(entryAnimations.map(a => a.finished));
+    if (generation !== motionGeneration) return;
+    root.dataset.motionTextFinished = String(performance.now());
+    stopAnimations(entryAnimations);
+    icons.forEach(e => e.classList.remove('motion-icon-enter'));
+    // Measure only settled text, including the loaded font and final line wraps.
+    if (copy) layoutHeroAnnotations(root.lang);
+    await nextPaint();
+    if (generation !== motionGeneration) return;
+    if (!copy) { root.dataset.motionPhase = 'settled'; return; }
+    const fragments = [...copy.querySelectorAll('.annotation-fragment')].filter(visible)
+      .sort((a,b) => {
+        const ar = a.getBoundingClientRect(), br = b.getBoundingClientRect();
+        return Math.abs(ar.top-br.top)>4 ? ar.top-br.top : ar.left-br.left;
+      });
+    // Install backwards-filled effects before releasing the hidden waiting state.
+    fragments.forEach((fragment,i) => {
+      annotationAnimations.push(fragment.animate([
+        {clipPath:'inset(-40% 103% -55% -4%)',opacity:0},
+        {clipPath:'inset(-40% -4% -55% -4%)',opacity:1}
+      ], {duration:tokens.annotationDuration,delay:i*tokens.annotationStagger,easing:tokens.ease,fill:'both'}));
+    });
+    copy.dataset.annotationPhase = 'drawing';
+    root.dataset.motionPhase = 'annotations';
+    root.dataset.motionAnnotationsStarted = String(performance.now());
+    await Promise.allSettled(annotationAnimations.map(a => a.finished));
+    if (generation !== motionGeneration) return;
+    stopAnimations(annotationAnimations);
+    delete copy.dataset.annotationPhase;
+    root.dataset.motionPhase = 'settled';
+  };
+  // Resize settles the current sequence, then recomputes final decorations once.
+  let resizeFrame = 0;
+  window.addEventListener('resize', () => {
+    settleViewMotion();
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => layoutHeroAnnotations(root.lang));
+  }, {passive:true});
+  reduceMotion.addEventListener('change', () => { settleViewMotion(); layoutHeroAnnotations(root.lang); });
+  document.fonts?.addEventListener('loadingdone', () => {
+    if (initializedMotion) { settleViewMotion(); layoutHeroAnnotations(root.lang); }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) settleViewMotion();
+  });
+  const startEntrance = async () => {
+    try { await document.fonts?.ready; } catch {}
+    await nextPaint();
+    initializedMotion = true;
+    root.dataset.ready = 'true';
+    if (root.dataset.motionFallback) { settleViewMotion(); layoutHeroAnnotations(root.lang); }
+    else runViewEntrance(getView(currentView));
+  };
+  startEntrance();
 })();

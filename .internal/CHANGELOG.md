@@ -205,3 +205,19 @@ Agente: Codex (OpenAI).
 El propietario aprueba publicar las gráficas editoriales de peso e IMC y el exportador actualizado. Tarjetas dentro de la columna del sitio con esquinas de 16 px; gráfica de peso aproximadamente 20 % más estrecha y abanico ampliado manteniendo 350 px de alto. Albert Sans en todos los textos, valores actuales en azul #4392ba («Peso actual» e «IMC actual», unidad kg/m²) y corrección del contraste de etiquetas en tema oscuro. Tooltips junto al punto seleccionado, sólo con peso y fecha. PDF A4 vertical con peso arriba e IMC abajo, conservando el resto del informe.
 
 Validación: agregación diaria, geometría compartida, sonificación y desbloqueo de audio aprobados; TypeScript de los componentes nuevos aprobado. Auditorías del artefacto cifrado y privacidad Git aprobadas. Descarga real y render del PDF inspeccionados. The Lab, capturas, informes de prueba y datos privados locales quedan fuera de la publicación.
+
+
+## Viernes 4 de diciembre de 2026 — America/Mexico_City
+
+Agente: Codex (OpenAI).
+
+Actualización de animaciones y diseño adaptable de la portada, revisada en vista previa y aprobada por el propietario para publicación.
+
+- Una sola secuencia de entrada: texto por renglones con fundido suave y desplazamiento corto; los iconos entran al mismo tiempo y terminan con el texto. Los subrayados y resaltados se revelan después de finalizar el texto.
+- Entrada de portada una vez por carga del documento; regresar desde otra sección conserva texto y anotaciones completos.
+- Navegación con fundido de salida de 240 ms y entrada de 520 ms, con cubic-bezier(0.77, 0, 0.175, 1).
+- Marco de lectura centrado compartido con navegación en pantallas anchas; tipografía fluida sin salto al cruzar 700 px de altura ni desplazamiento lateral al cruzar 820 px de ancho.
+- Código y física del retrato, inclinación y disolución de humo conservados. La imagen usa una ruta del mismo origen para permitir leer píxeles en canvas durante la disolución.
+- Secuencias cancelables al cambiar tamaño, idioma o preferencia de movimiento; contenido accesible si falla la mejora progresiva. Se retira el segundo revelado de Kugiri.
+- Contenido, traducciones y metadatos de identidad conservados; dateModified y lastmod del sitemap actualizados al 2026-12-04. CSS/JS con versión 20261204-motion2. Googlebot permitido explícitamente; se conserva el bloqueo de /.internal/ y la referencia al sitemap.
+- Verificación: sintaxis JavaScript, XML/JSON-LD, diff sin errores, vista previa en móvil/escritorio/ultrawide, secuencia temporal, navegación de ida y vuelta, idiomas y tema oscuro. Error de canvas de origen cruzado reproducido y resuelto, con disolución y cierre del retrato verificados. No se publica la página de revisión local.
