@@ -221,3 +221,14 @@ Actualización de animaciones y diseño adaptable de la portada, revisada en vis
 - Secuencias cancelables al cambiar tamaño, idioma o preferencia de movimiento; contenido accesible si falla la mejora progresiva. Se retira el segundo revelado de Kugiri.
 - Contenido, traducciones y metadatos de identidad conservados; dateModified y lastmod del sitemap actualizados al 2026-12-04. CSS/JS con versión 20261204-motion2. Googlebot permitido explícitamente; se conserva el bloqueo de /.internal/ y la referencia al sitemap.
 - Verificación: sintaxis JavaScript, XML/JSON-LD, diff sin errores, vista previa en móvil/escritorio/ultrawide, secuencia temporal, navegación de ida y vuelta, idiomas y tema oscuro. Error de canvas de origen cruzado reproducido y resuelto, con disolución y cierre del retrato verificados. No se publica la página de revisión local.
+
+
+## Viernes 4 de diciembre de 2026 — corrección del modo oscuro
+
+Agente: Codex (OpenAI). Publicación autorizada por el propietario.
+
+- Resaltado amarillo y texto oscuro comparten la misma máscara de revelado; se elimina el cambio abrupto de color al terminar la secuencia.
+- Los resaltados continuos del tema oscuro sustituyen las capas parciales superpuestas; el tema claro conserva su representación y animación.
+- Capas decorativas sin interacción y ocultas a tecnologías de asistencia; contenido y animación de humo del retrato conservados.
+- CSS/JS con versión 20261204-motion3 para renovar la caché.
+- Validación: sintaxis JavaScript, diff sin errores, revisión visual en inglés y español, pantalla estrecha sin desbordamiento y comprobación de la representación original del modo claro. Código del retrato comparado con la versión anterior sin cambios.

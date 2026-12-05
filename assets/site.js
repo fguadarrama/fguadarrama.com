@@ -696,7 +696,7 @@
   const makeAnnotationFragment = (annotation,index) => {
     const fragment = document.createElement('span');
     fragment.dataset.annotationOrder = String(index);
-    fragment.className = `annotation-fragment annotation-${annotation.style}${annotation.darkOnly ? " annotation-dark-only" : ""}`;
+    fragment.className = `annotation-fragment annotation-${annotation.style}${annotation.darkOnly ? " annotation-dark-only" : ""}${annotation.lightOnly ? " annotation-light-only" : ""}`;
     const lightColor = annotation.color || 'var(--accent)';
     const darkColor = annotation.darkColor || lightColor;
     fragment.style.setProperty('--annotation-color-light',lightColor);
@@ -722,11 +722,12 @@
     paragraphs.forEach((paragraph,pIndex) => {
       paragraph.querySelectorAll(':scope > .annotation-layer').forEach((layer)=>layer.remove());
       paragraph.querySelectorAll('.is-highlighted').forEach((word)=>word.classList.remove('is-highlighted'));
-      const annotations = (tunerState[lang]?.annotations || []).filter((a)=>a.p===pIndex && annotationSvg[a.style] && Number.isInteger(a.start) && Number.isInteger(a.end) && a.start<=a.end);
+      const annotations = (tunerState[lang]?.annotations || []).filter((a)=>a.p===pIndex && annotationSvg[a.style] && Number.isInteger(a.start) && Number.isInteger(a.end) && a.start<=a.end).map((a)=>({...a}));
       const connectedHighlight = lang === 'es'
         ? {start:7,firstEnd:16,secondStart:19,end:22}
         : {start:7,firstEnd:12,secondStart:15,end:18};
       if (pIndex === 1 && annotations.some((a)=>a.style === 'highlight' && a.start === connectedHighlight.start && a.end === connectedHighlight.firstEnd) && annotations.some((a)=>a.style === 'highlight' && a.start === connectedHighlight.secondStart && a.end === connectedHighlight.end)) {
+        annotations.filter((a)=>a.style === 'highlight' && ((a.start === connectedHighlight.start && a.end === connectedHighlight.firstEnd) || (a.start === connectedHighlight.secondStart && a.end === connectedHighlight.end))).forEach((a)=>a.lightOnly=true);
         annotations.push({p:1,start:connectedHighlight.start,end:connectedHighlight.end,style:'highlight',color:'#ffe14d',darkOnly:true});
       }
       if (!annotations.length) return;
@@ -739,7 +740,16 @@
         if(annotation.style === 'highlight') words.forEach(({word})=>word.classList.add('is-highlighted'));
         const groups=[];
         words.forEach(({rect})=>{if(!rect.width||!rect.height)return;const last=groups.at(-1);if(!last||Math.abs(rect.top-last.top)>2.5)groups.push({top:rect.top,bottom:rect.bottom,left:rect.left,right:rect.right});else{last.bottom=Math.max(last.bottom,rect.bottom);last.left=Math.min(last.left,rect.left);last.right=Math.max(last.right,rect.right)}});
-        groups.forEach((group)=>{const fragment=makeAnnotationFragment(annotation,annotationIndex++);fragment.style.left=`${group.left-paragraphRect.left}px`;fragment.style.top=`${group.top-paragraphRect.top}px`;fragment.style.width=`${Math.max(1,group.right-group.left)}px`;fragment.style.height=`${Math.max(1,group.bottom-group.top)}px`;layer.appendChild(fragment)});
+        groups.forEach((group)=>{const fragment=makeAnnotationFragment(annotation,annotationIndex++);fragment.style.left=`${group.left-paragraphRect.left}px`;fragment.style.top=`${group.top-paragraphRect.top}px`;fragment.style.width=`${Math.max(1,group.right-group.left)}px`;fragment.style.height=`${Math.max(1,group.bottom-group.top)}px`;
+          // The ink and yellow share one clipping surface, so contrast follows the reveal.
+          if(annotation.style === 'highlight') words.filter(({rect})=>Math.abs(rect.top-group.top)<=2.5).forEach(({word,rect})=>{
+            const ink=document.createElement('span');ink.className='annotation-ink';ink.setAttribute('aria-hidden','true');ink.textContent=word.textContent;
+            ink.style.left=`${rect.left-group.left}px`;ink.style.top=`${rect.top-group.top}px`;
+            ink.style.width=`${rect.width}px`;ink.style.height=`${rect.height}px`;
+            const type=getComputedStyle(word);ink.style.font=type.font;ink.style.letterSpacing=type.letterSpacing;ink.style.wordSpacing=type.wordSpacing;
+            fragment.appendChild(ink);
+          });
+          layer.appendChild(fragment)});
       });
     });
   };
@@ -1365,7 +1375,7 @@
     // Install backwards-filled effects before releasing the hidden waiting state.
     fragments.forEach((fragment,i) => {
       annotationAnimations.push(fragment.animate([
-        {clipPath:'inset(-40% 103% -55% -4%)',opacity:0},
+        {clipPath:'inset(-40% 103% -55% -4%)',opacity:root.dataset.theme === 'dark' && fragment.classList.contains('annotation-highlight') ? 1 : 0},
         {clipPath:'inset(-40% -4% -55% -4%)',opacity:1}
       ], {duration:tokens.annotationDuration,delay:i*tokens.annotationStagger,easing:tokens.ease,fill:'both'}));
     });

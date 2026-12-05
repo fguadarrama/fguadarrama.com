@@ -693,9 +693,12 @@ html[data-motion-boot="pending"] .hero-copy,
 html[data-motion-boot="pending"] .t-goo-main,
 html[data-motion-boot="pending"] .site-footer{opacity:0}
 .hero-copy[data-annotation-phase="waiting"] .annotation-fragment{visibility:hidden}
-/* Dark highlights stay translucent during drawing so text never disappears. */
-html[data-theme="dark"] .hero-copy[data-annotation-phase] .tune-word.is-highlighted{color:var(--text)}
-html[data-theme="dark"] .hero-copy[data-annotation-phase] .annotation-highlight .annotation-decoration{opacity:.28}
+/* Opaque marker and contrasting ink reveal together, without a final recolor. */
+.annotation-ink{display:none}
+html[data-theme="dark"] .annotation-layer{z-index:3}
+html[data-theme="dark"] .annotation-light-only{display:none}
+html[data-theme="dark"] .tune-word.is-highlighted{color:var(--text)}
+html[data-theme="dark"] .annotation-ink{display:block;position:absolute;color:var(--bg);white-space:pre;pointer-events:none}
 .motion-icon-enter{will-change:transform,opacity}
 @media(max-height:700px){
   .home-view{padding-block:94px 72px}
