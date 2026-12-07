@@ -232,3 +232,14 @@ Agente: Codex (OpenAI). Publicación autorizada por el propietario.
 - Capas decorativas sin interacción y ocultas a tecnologías de asistencia; contenido y animación de humo del retrato conservados.
 - CSS/JS con versión 20261204-motion3 para renovar la caché.
 - Validación: sintaxis JavaScript, diff sin errores, revisión visual en inglés y español, pantalla estrecha sin desbordamiento y comprobación de la representación original del modo claro. Código del retrato comparado con la versión anterior sin cambios.
+
+## Lunes 7 de diciembre de 2026 — America/Mexico_City
+
+Agente: Codex, basado en GPT-6.
+
+- Footer: año obtenido con `new Date().getFullYear()` al cargar y al cambiar de idioma; conserva las traducciones en español e inglés y el texto estático como respaldo sin JavaScript.
+- Versión del JavaScript actualizada a `20261207-footer-year1` para cargar la corrección sin reutilizar la versión anterior en caché.
+- `dateModified` de WebPage y `lastmod` de la portada en sitemap actualizados a 2026-12-07.
+- robots.txt: documentada la referencia al sitemap canónico; acceso de Googlebot a la portada y al JavaScript conservado.
+- Feeds de publicaciones y llms.txt revisados: su contenido no cambia por este ajuste del footer.
+- Verificación: sintaxis JavaScript, simulación de los años 2026, 2027 y 2028 en ambos idiomas, texto ajeno al footer conservado, XML/JSON-LD válidos y `git diff --check`.

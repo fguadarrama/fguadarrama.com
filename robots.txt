@@ -67,4 +67,5 @@ Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
+# Canonical sitemap for discovery and page modification dates.
 Sitemap: https://fguadarrama.com/sitemap.xml

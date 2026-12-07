@@ -125,7 +125,10 @@
     const changed = root.lang !== lang;
     root.lang = lang;
     document.querySelectorAll('[data-en][data-es]').forEach((node) => {
-      node.textContent = lang === 'es' ? node.dataset.es : node.dataset.en;
+      const text = lang === 'es' ? node.dataset.es : node.dataset.en;
+      node.textContent = node.closest('.site-footer')
+        ? text.replace(/© \d{4}/, `© ${new Date().getFullYear()}`)
+        : text;
     });
     document.querySelectorAll('[data-label-en][data-label-es]').forEach((item) => {
       const label = lang === 'es' ? item.dataset.labelEs : item.dataset.labelEn;
