@@ -256,9 +256,8 @@ html[data-debug="true"] .home-view.is-current .tune-word.is-selected{background:
   cursor:pointer;
   outline:none;
   -webkit-tap-highlight-color:transparent;
-  transition:color 150ms ease,opacity 150ms ease,transform 140ms var(--ease-out);
+  transition:color 150ms ease,transform 140ms var(--ease-out);
 }
-.portrait-name:hover,.portrait-name:focus-visible{opacity:.76}
 .portrait-name:active{transform:scale(.97)}
 .portrait-name:focus-visible{outline:2px solid var(--accent);outline-offset:.12em;border-radius:.10em}
 
@@ -295,9 +294,24 @@ html[data-debug="true"] .home-view.is-current .tune-word.is-selected{background:
   color:inherit;fill:currentColor;
   transform:rotate(45deg);transform-origin:50% 50%;
   pointer-events:none;
-  transition:opacity 150ms ease,transform 140ms var(--ease-out);
+  transition:transform 140ms var(--ease-out);
 }
-.portrait-trigger-group:hover .portrait-cue,.portrait-trigger-group:focus-within .portrait-cue{opacity:.76}
+.portrait-cue-pulse{stroke:#ffb3d0;opacity:1}
+.portrait-cue-hit{transition:transform 180ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .portrait-trigger-group:hover .portrait-cue-hit{transform:scale(1.12)}
+  .portrait-trigger-group:hover .portrait-cue{animation:portrait-cue-heartbeat 1400ms var(--ease-in-out) infinite}
+}
+@keyframes portrait-cue-heartbeat{
+  0%,100%{transform:rotate(45deg) scale(1)}
+  50%{transform:rotate(45deg) scale(1.035)}
+}
+.portrait-trigger-group:has(:focus-visible) .portrait-cue-hit{color:#bd124a}
+html[data-theme="dark"] .portrait-trigger-group:has(:focus-visible) .portrait-cue-hit{color:#ff90b8}
+@media (prefers-reduced-motion:reduce){
+  .portrait-trigger-group:hover .portrait-cue-hit{transform:none}
+  .portrait-trigger-group:hover .portrait-cue{animation:none}
+}
 .portrait-cue-hit:active .portrait-cue{transform:rotate(45deg) scale(.94)}
 html[data-theme="dark"] .portrait-cue-hit{color:rgb(255, 24, 102)}
 

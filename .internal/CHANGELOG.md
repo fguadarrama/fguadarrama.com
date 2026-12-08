@@ -243,3 +243,15 @@ Agente: Codex, basado en GPT-6.
 - robots.txt: documentada la referencia al sitemap canónico; acceso de Googlebot a la portada y al JavaScript conservado.
 - Feeds de publicaciones y llms.txt revisados: su contenido no cambia por este ajuste del footer.
 - Verificación: sintaxis JavaScript, simulación de los años 2026, 2027 y 2028 en ambos idiomas, texto ajeno al footer conservado, XML/JSON-LD válidos y `git diff --check`.
+
+## Martes 8 de diciembre de 2026 — America/Mexico_City
+
+Agente: Codex (OpenAI). Cambios revisados en desarrollo y aprobados por el propietario para publicación.
+
+- Subrayados azules: trazado SVG calculado por fragmento y ancho real. Amplitud, grosor y longitud de onda proporcionales a la tipografía; los fragmentos cortos contienen menos ondas, sin comprimirlas. Se elimina la distorsión del filtro solamente en las ondas.
+- Francisco: se retira la reducción de opacidad en hover. Flecha roja original con segmento luminoso rosa claro (#ffb3d0) que recorre su silueta continuamente, con aceleración y frenado easeInOutCubic en ciclos de 1400 ms.
+- Hover con puntero fino: flecha 12 % más grande y latido sutil del 3.5 %. El texto conserva su opacidad y el retrato sigue abriendo con clic o toque.
+- Movimiento reducido: brillo estático y sin latido. El recorrido se suspende con la pestaña oculta y se reanuda al volver.
+- CSS/JS versionados como 20261208-wave-glow1; dateModified y lastmod de portada actualizados a 2026-12-08. robots.txt documenta la actualización y conserva las reglas existentes y la exclusión de /.internal/.
+- Validación local: 64 combinaciones de tamaño/tema/idioma para los subrayados, seis capturas Retina con movimiento normal, cambio de orientación y controles de revisión. Glow continuo y hover comprobados en claro/oscuro, escritorio, touch y movimiento reducido; apertura del retrato conservada. Pruebas en Chrome con tamaños emulados, no dispositivos físicos.
+- Se publican solo archivos de producto y metadatos. Panel de revisión, capturas, pruebas y variantes descartadas quedan fuera del repositorio.

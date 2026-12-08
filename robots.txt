@@ -67,5 +67,6 @@ Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
-# Canonical sitemap for discovery and page modification dates.
+# Canonical sitemap; homepage lastmod updated 2026-12-08.
+# Production CSS and JavaScript remain crawlable for rendered content.
 Sitemap: https://fguadarrama.com/sitemap.xml

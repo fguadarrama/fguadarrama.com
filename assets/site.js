@@ -662,9 +662,73 @@
     const path = document.createElementNS('http://www.w3.org/2000/svg','path');
     path.setAttribute('d','M205.66,85.66a8,8,0,0,1-11.32,0L160,51.31V128A104.11,104.11,0,0,1,56,232a8,8,0,0,1,0-16,88.1,88.1,0,0,0,88-88V51.31L109.66,85.66A8,8,0,0,1,98.34,74.34l48-48a8,8,0,0,1,11.32,0l48,48A8,8,0,0,1,205.66,85.66Z');
     svg.appendChild(path);
+    // The original filled silhouette is also the clipping surface for the travelling light.
+    const ns = 'http://www.w3.org/2000/svg';
+    const maskId = `portrait-cue-mask-${lang}`;
+    const blurId = `portrait-cue-blur-${lang}`;
+    const defs = document.createElementNS(ns,'defs');
+    const mask = document.createElementNS(ns,'mask');
+    mask.id = maskId;
+    mask.setAttribute('maskUnits','userSpaceOnUse');
+    mask.setAttribute('x','0'); mask.setAttribute('y','0');
+    mask.setAttribute('width','256'); mask.setAttribute('height','256');
+    const silhouette = path.cloneNode();
+    silhouette.setAttribute('fill','white');
+    mask.appendChild(silhouette);
+    const filter = document.createElementNS(ns,'filter');
+    filter.id = blurId;
+    const blur = document.createElementNS(ns,'feGaussianBlur');
+    blur.setAttribute('stdDeviation','5');
+    filter.appendChild(blur);
+    defs.append(mask,filter);
+    svg.appendChild(defs);
+    const clipped = document.createElementNS(ns,'g');
+    clipped.setAttribute('mask',`url(#${maskId})`);
+    const pulse = document.createElementNS(ns,'path');
+    pulse.setAttribute('class','portrait-cue-pulse');
+    pulse.setAttribute('d','M56 224 C109 224 152 181 152 128 V27');
+    pulse.setAttribute('pathLength','1');
+    pulse.setAttribute('fill','none');
+    pulse.setAttribute('stroke-width','38');
+    pulse.setAttribute('stroke-linecap','round');
+    pulse.setAttribute('stroke-dasharray','.28 .72');
+    pulse.setAttribute('stroke-dashoffset','0');
+    pulse.setAttribute('filter',`url(#${blurId})`);
+    clipped.appendChild(pulse);
+    svg.appendChild(clipped);
     hit.appendChild(svg);
     return hit;
   };
+
+  // A persistent light pass: same accelerating/decelerating rhythm, independent of hover.
+  let cueFrame = 0;
+  let cueStarted = 0;
+  const stopCuePulse = () => {
+    cancelAnimationFrame(cueFrame);
+    cueFrame = 0;
+  };
+  const startCuePulse = () => {
+    if (cueFrame || reduceMotion.matches || document.hidden) return;
+    cueStarted = performance.now();
+    const tick = (now) => {
+      const elapsed = (now-cueStarted) % 1400;
+      const t = elapsed/1400;
+      const progress = t < .5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+      document.querySelectorAll('.portrait-cue-pulse').forEach((pulse)=>{
+        pulse.setAttribute('stroke-dashoffset',String(-progress));
+      });
+      cueFrame = requestAnimationFrame(tick);
+    };
+    cueFrame = requestAnimationFrame(tick);
+  };
+  const syncCuePulse = () => {
+    stopCuePulse();
+    if (reduceMotion.matches) {
+      document.querySelectorAll('.portrait-cue-pulse').forEach(pulse=>pulse.setAttribute('stroke-dashoffset','-.4'));
+    } else startCuePulse();
+  };
+  reduceMotion.addEventListener('change',syncCuePulse);
+  document.addEventListener('visibilitychange',syncCuePulse);
 
   const makeWord = (lang,pIndex,token,order) => {
     const isPortraitName = token.text.replace(/[.,;:!?¿¡]+$/u,'').toLocaleLowerCase(lang) === 'francisco';
@@ -713,6 +777,32 @@
     return fragment;
   };
 
+  // Build waves in CSS pixels: short fragments contain fewer waves, never compressed ones.
+  const sizeWavyAnnotation = (fragment, width, fontSize) => {
+    const svg = fragment.querySelector('svg');
+    const path = svg.querySelector('path');
+    const halfWave = fontSize * 1.125;
+    const amplitude = fontSize * (.38 / 14) * 1.5;
+    const height = fontSize * .38;
+    const baseline = height * 6 / 14;
+    // Fixed overhang avoids making the shape depend on the length of the phrase.
+    const overhang = fontSize * .08;
+    const drawingWidth = width + overhang * 2;
+    const commands = [`M0,${baseline}`];
+    for (let x = 0, direction = -1; x < drawingWidth; x += halfWave, direction *= -1) {
+      commands.push(`Q${x + halfWave / 2},${baseline + direction * amplitude * 2} ${x + halfWave},${baseline}`);
+    }
+    svg.setAttribute('viewBox', `0 0 ${drawingWidth} ${height}`);
+    svg.style.left = `${-overhang}px`;
+    svg.style.width = `${drawingWidth}px`;
+    svg.style.height = `${height}px`;
+    path.setAttribute('d', commands.join(' '));
+    path.setAttribute('stroke-width', String(fontSize * .38 / 14 * 2.2));
+    // Keep the reference's gentle silhouette without a length-dependent distortion filter.
+    path.removeAttribute('filter');
+    svg.style.overflow = 'hidden';
+  };
+
   const layoutHeroAnnotations = (lang) => {
     const copy = heroCopies[lang];
     if (!copy || copy.getClientRects().length === 0) return;
@@ -744,6 +834,7 @@
         const groups=[];
         words.forEach(({rect})=>{if(!rect.width||!rect.height)return;const last=groups.at(-1);if(!last||Math.abs(rect.top-last.top)>2.5)groups.push({top:rect.top,bottom:rect.bottom,left:rect.left,right:rect.right});else{last.bottom=Math.max(last.bottom,rect.bottom);last.left=Math.min(last.left,rect.left);last.right=Math.max(last.right,rect.right)}});
         groups.forEach((group)=>{const fragment=makeAnnotationFragment(annotation,annotationIndex++);fragment.style.left=`${group.left-paragraphRect.left}px`;fragment.style.top=`${group.top-paragraphRect.top}px`;fragment.style.width=`${Math.max(1,group.right-group.left)}px`;fragment.style.height=`${Math.max(1,group.bottom-group.top)}px`;
+          if (annotation.style === 'wavy') sizeWavyAnnotation(fragment, group.right-group.left, parseFloat(getComputedStyle(paragraph).fontSize));
           // The ink and yellow share one clipping surface, so contrast follows the reveal.
           if(annotation.style === 'highlight') words.filter(({rect})=>Math.abs(rect.top-group.top)<=2.5).forEach(({word,rect})=>{
             const ink=document.createElement('span');ink.className='annotation-ink';ink.setAttribute('aria-hidden','true');ink.textContent=word.textContent;
@@ -768,6 +859,7 @@
   };
   const renderAllHeroes = () => {renderHero('en');renderHero('es');scheduleAnnotationLayout();};
   renderAllHeroes();
+  syncCuePulse();
 
 
 
