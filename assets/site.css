@@ -403,11 +403,10 @@ html[data-theme="dark"] .portrait-cue-hit{color:rgb(255, 24, 102)}
   background:transparent;color:#ea1b5c;
   box-shadow:none;
   -webkit-tap-highlight-color:transparent;
-  transition:transform 150ms var(--ease-out),opacity 140ms ease;
 }
-.portrait-close svg{width:32px;height:32px;display:block;pointer-events:none}
-.portrait-close:hover,.portrait-close:focus-visible{opacity:.72}
-.portrait-close:active{transform:scale(.92)}
+.portrait-close svg{width:32px;height:32px;display:block;pointer-events:none;filter:drop-shadow(0 1px 1px rgb(255 255 255 / .45)) drop-shadow(0 0 2px rgb(255 255 255 / .3))}
+html[data-theme="dark"] .portrait-close{color:rgb(255, 24, 102)}
+.portrait-close:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
 .t-smoky-canvas{position:absolute;left:0;top:0;z-index:3;display:block;pointer-events:none;transform-origin:center;will-change:transform,opacity}
 
 .t-tilt-glare{

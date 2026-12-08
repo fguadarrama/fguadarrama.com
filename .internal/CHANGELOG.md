@@ -255,3 +255,13 @@ Agente: Codex (OpenAI). Cambios revisados en desarrollo y aprobados por el propi
 - CSS/JS versionados como 20261208-wave-glow1; dateModified y lastmod de portada actualizados a 2026-12-08. robots.txt documenta la actualización y conserva las reglas existentes y la exclusión de /.internal/.
 - Validación local: 64 combinaciones de tamaño/tema/idioma para los subrayados, seis capturas Retina con movimiento normal, cambio de orientación y controles de revisión. Glow continuo y hover comprobados en claro/oscuro, escritorio, touch y movimiento reducido; apertura del retrato conservada. Pruebas en Chrome con tamaños emulados, no dispositivos físicos.
 - Se publican solo archivos de producto y metadatos. Panel de revisión, capturas, pruebas y variantes descartadas quedan fuera del repositorio.
+
+## Martes 8 de diciembre de 2026 — cierre del retrato
+
+Agente: Codex (OpenAI). Versión revisada en desarrollo y aprobada para publicación.
+
+- X del retrato del mismo rojo que la flecha en cada tema (#ea1b5c en claro, #ff1866 en oscuro).
+- Sombra clara suave ajustada al contorno: 0 1px 1px con blanco al 45 % y 0 0 2px al 30 %.
+- Cruz estática: sin glow, latido, crecimiento, reducción de opacidad ni escala al pulsar. Contorno de foco visible conservado.
+- La flecha y su glow continuo, así como la apertura y disolución del retrato, conservan su comportamiento publicado.
+- CSS versionado 20261208-close-soft1. Las fechas de portada y sitemap ya corresponden al 2026-12-08; robots conserva sus reglas.
