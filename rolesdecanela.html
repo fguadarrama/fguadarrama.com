@@ -284,6 +284,99 @@
   .badge-sem{display:inline-block;padding:2px 9px;border-radius:12px;font-size:10px;font-weight:700;background:#e0f4f3;color:#1a7a78;border:1px solid #2ab5b0}
   .badge-cancel{display:inline-block;padding:2px 9px;border-radius:12px;font-size:10px;font-weight:700;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
   .acad-row-exam td{background:#fff5f5!important;font-weight:600}
+  .acad-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .acad-scroll{overflow-x:auto}
+  .acad-table{min-width:720px}
+  .acad-filters .mp-btn{padding:9px 16px;font-size:12px}
+  .acad-filters .mp-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .acad-scroll-hint{display:none;font-size:12px;color:var(--gray);margin-bottom:12px}
+  @media(max-width:700px){.acad-scroll-hint{display:block}}
+  .acad-today td{background:#e0f4f3!important}
+  .acad-status{display:block;color:var(--teal);font-weight:700;margin-top:4px}
+  .acad-topic{margin-top:6px;font-size:12px;line-height:1.5}
+  .acad-empty{padding:24px;border:1px solid var(--border);border-radius:10px;background:white;color:var(--gray)}
+
+  .roles-archive{margin-top:22px}
+  .roles-archive>summary{cursor:pointer;font-size:14px;font-weight:600;padding:14px 0;color:var(--teal)}
+  .roles-current .piso-month-name{background:var(--teal)}
+  .roles-current-label{font-size:11px;font-weight:500;margin-left:12px}
+  .vac-note{display:block;font-size:11px;color:#6b7280;margin-top:4px}
+  .team-note{font-size:12px;line-height:1.5;margin-top:8px;color:#6b7280}
+  .roles-section-heading{font-size:16px;margin:22px 0 12px}
+  .nav-role{font-weight:600;color:var(--teal);min-width:85px}
+  .nav-member{display:flex;gap:10px;align-items:baseline;line-height:1.5}
+  .consult-list{line-height:1.7}
+  .cal-day.congress-event{background:#e0f4f3;color:#115e59;border:1px solid #1a7a78;font-weight:700;cursor:pointer;font-family:inherit}
+  .cal-day[aria-current="date"]{outline:2px solid var(--navy);outline-offset:1px}
+  .cal-day:focus-visible{outline:3px solid var(--gold)}
+  .cal-selected{border:1px solid var(--teal);padding:16px;border-radius:8px;background:#fff;margin:16px 0}
+  .congress-row{align-items:flex-start;flex-wrap:wrap}
+  .congress-row a{color:var(--teal);font-weight:600;line-height:1.5}
+  .congress-date{font-size:12px;color:var(--gray);margin-top:4px;line-height:1.5}
+  .congress-list-title{font-size:16px;margin:24px 0 10px}
+  #navidad{position:relative;isolation:isolate}
+  .nav-snow-layer{position:fixed;inset:46px 0 0;overflow:hidden;pointer-events:none;z-index:-1}
+  .nav-snow-flake{position:absolute;top:-12px;left:var(--snow-x);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:#98bdca;box-shadow:0 0 1px #799fab;opacity:0;animation:nav-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;animation-play-state:paused}
+  #navidad.active .nav-snow-flake{animation-play-state:running}
+  #navidad.snow-paused .nav-snow-flake{animation-play-state:paused}
+  .nav-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @keyframes nav-snow-fall{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:.65}90%{opacity:.65}100%{transform:translate3d(var(--snow-drift),calc(100dvh + 24px),0);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.nav-snow-layer{display:none}.nav-snow-flake{animation:none}}
+  @media(max-width:600px){.nav-member{flex-direction:column;gap:0}.nav-role{min-width:0}.cal-grid{grid-template-columns:1fr}.cal-day{min-height:36px;line-height:28px}.nav-snow-flake:nth-child(n+57){display:none}}
+/* This palette is confined to the Christmas tab. */
+#navidad{--navy:#183f31;--teal:#236445;--teal-light:#408661;--gold:#b18b38;--border:#dedbc9;--gray:#697366;color:#183f31}
+#navidad .divider{background:linear-gradient(to right,#a52e3b,#c6a34e,transparent)}
+#navidad .nav-team-card{background:#fffdf6;border-color:#dfd8c1;box-shadow:0 4px 20px rgba(55,65,30,.05)}
+#navidad .nav-team-header.eqa{background:#d6253d;color:#fff}
+#navidad .nav-team-header.eqb{background:#008748;color:#fff}
+#navidad .nav-member{border-color:#e8e0cc}
+#navidad .nav-role{color:#286144}
+#navidad .nav-team-header.eqa+.nav-team-body .nav-role{color:#972c39}
+#navidad .nav-snow-layer{z-index:2}
+#navidad .nav-snow-flake{background:#fffef7;box-shadow:0 0 2px #9da98c}
+#navidad .roles-section-heading{margin:32px 0 16px;color:#183f31;font-size:19px}
+#navidad .nav-calendar{border:1px solid #ded6be;border-radius:14px;background:#fffdf7;overflow:hidden;box-shadow:0 4px 24px rgba(55,65,30,.05)}
+#navidad .nav-calendar-week+.nav-calendar-week{border-top:1px solid #ded6be}
+#navidad .nav-week-heading{padding:12px 16px;background:#008748;color:#fff;font-size:12px;font-weight:600;letter-spacing:.02em}
+#navidad .nav-calendar-week:nth-child(2) .nav-week-heading{background:#d6253d;color:#fff}
+#navidad .nav-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#navidad .nav-calendar-day{min-width:0;padding:14px 11px 18px;border-right:1px solid #e8e0cc;background:#fffdf7;min-height:206px}
+#navidad .nav-calendar-day:last-child{border-right:none}
+#navidad .nav-day-heading{background:transparent;color:inherit;overflow:visible;margin-bottom:15px}
+#navidad .nav-weekday{display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#59614f;margin-bottom:7px}
+#navidad .nav-day-heading time{display:flex;align-items:baseline;gap:5px}
+#navidad .nav-day-number{font-size:28px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;color:#1c513a}
+#navidad .nav-day-month{font-size:11px;color:#59614f}
+#navidad .nav-day-activities{list-style:none;font-size:11.5px;line-height:1.6;overflow-wrap:anywhere}
+#navidad .nav-day-activities li+li{margin-top:7px;padding-top:7px;border-top:1px solid #e8e0cc}
+#navidad .nav-urgent-only{background:#f8f0e6}
+#navidad .nav-urgent-only .nav-day-activities{color:#92303b;font-weight:600}
+#navidad .nav-holiday{background:#f6e9e3;box-shadow:inset 0 3px #b18b38}
+#navidad .nav-holiday .nav-day-number{color:#972c39}
+#navidad .nav-holiday-label{display:inline-block;font-size:9px;letter-spacing:.03em;font-weight:700;color:#815b12;background:#f1e2b7;border-radius:4px;padding:3px 6px;margin-top:9px}
+#navidad .nav-calendar-last{grid-template-columns:1fr}
+#navidad .nav-calendar-last .nav-calendar-day{display:flex;gap:32px;align-items:center;min-height:100px;padding:16px}
+#navidad .nav-calendar-last .nav-day-heading{margin-bottom:0;min-width:80px}
+#navidad .nav-calendar-last .nav-day-activities{font-size:12px}
+#navidad .nav-team-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.6}
+#navidad .nav-member{display:table-row}
+#navidad .nav-team-table th,#navidad .nav-team-table td{padding:9px 0;border-bottom:1px solid #e8e0cc;text-align:left;vertical-align:middle}
+#navidad .nav-team-table th{width:96px;padding-right:18px}
+#navidad .nav-team-table tr:last-child th,#navidad .nav-team-table tr:last-child td{border-bottom:0}
+#navidad .nav-consultation{display:block}
+#navidad .nav-consult-doctor{display:block;font-weight:500;line-height:1.5}
+#navidad .nav-patient-count{display:inline-flex;gap:7px;align-items:baseline;margin-top:5px;padding:3px 7px;border:1px solid #b9dfca;border-radius:6px;background:#e7f6ed;color:#16472e;line-height:1.3}
+#navidad .nav-patient-count>span{font-size:9px;font-weight:500}
+#navidad .nav-patient-count strong{font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+  #navidad .nav-calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #navidad .nav-calendar-day{min-height:170px;border-bottom:1px solid #e8e0cc;padding:16px}
+  #navidad .nav-calendar-day:nth-child(2n){border-right:none}
+  #navidad .nav-calendar-day:last-child{grid-column:1/-1;border-bottom:none}
+  #navidad .nav-calendar-last{grid-template-columns:1fr}
+  #navidad .nav-day-activities{font-size:12px}
+  #navidad .nav-team-table th{width:80px;padding-right:12px}
+}
 </style>
 </head>
 <body>
@@ -319,12 +412,17 @@
 
 <!-- ═══════════ ACADÉMICO ═══════════ -->
 <section id="academico" class="section">
-  <div class="section-title">Actividades Académicas 2026–2027</div>
+  <div class="section-title">Actividades académicas 2026–2027</div>
   <div class="section-desc">Seminarios, tareas bibliográficas, temas de patología y exámenes</div>
   <div class="divider"></div>
   <div style="background:linear-gradient(135deg,#e0f4f3,#f8fdfc);border:1px solid var(--teal-light);border-radius:9px;padding:13px 16px;margin-bottom:18px;font-size:12.5px;line-height:1.6;color:var(--navy)">
     📌 <strong style="color:var(--teal)">Nota sobre temas de patología:</strong> Los temas de patología se asignarán a lo largo del año a partir de los casos interesantes que surjan en la consulta y se informarán con oportunidad. Las fechas indicadas son tentativas y sujetas a ajustes según la dinámica del servicio.
   </div>
+  <div class="acad-filters" role="group" aria-label="Periodo de actividades académicas">
+    <button type="button" class="mp-btn active" id="acad-upcoming" aria-pressed="true" onclick="setAcadView('upcoming')">Lo que viene</button>
+    <button type="button" class="mp-btn" id="acad-past" aria-pressed="false" onclick="setAcadView('past')">Actividades pasadas</button>
+  </div>
+  <p class="acad-scroll-hint">Desliza la tabla hacia los lados para consultar los horarios y ponentes.</p>
   <div id="acad-container"></div>
 </section>
 
@@ -338,148 +436,33 @@
 
 <!-- ═══════════ VACACIONES ═══════════ -->
 <section id="vacaciones" class="section">
-  <div class="section-title">Calendario de Vacaciones</div>
-  <div class="section-desc">Dos períodos de 14 días por residente · Año académico 2026–2027</div>
-  <div class="divider"></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;font-size:12.5px;align-items:center">
-    <strong>Leyenda:</strong>
-    <span class="tag tag-torax">🫁 INCAN Tórax</span>
-    <span class="tag tag-neuro">🧠 Neuro-Onco INNN</span>
-    <span class="tag tag-ext">🌍 Rotación extranjero</span>
-  </div>
-
-  <div class="level-group">
-    <div class="level-heading"><span class="level-dot dot-r3"></span>R3</div>
-    <div class="tbl-wrap"><table class="styled-table">
-      <thead><tr><th>Residente</th><th>Período 1</th><th>Período 2</th><th>Rotaciones externas</th></tr></thead>
-      <tbody>
-        <tr><td class="td-name">Francisco Guadarrama Conzuelo</td><td>20–31 abr</td><td>—</td>
-          <td><div class="vac-tags"><span class="tag tag-torax">🫁 INCAN Tórax (ago)</span><span class="tag tag-neuro">🧠 Neuro INNN (oct)</span></div></td></tr>
-        <tr><td class="td-name">Cecilia Ximénez Camilli</td><td>06–17 abr</td><td>19–30 oct</td>
-          <td><div class="vac-tags"><span class="tag tag-torax">🫁 INCAN Tórax (may)</span><span class="tag tag-neuro">🧠 Neuro INNN (jul)</span></div></td></tr>
-        <tr><td class="td-name">Brenda Jiménez Franco</td><td>04–17 may</td><td>02–15 nov</td>
-          <td><div class="vac-tags"><span class="tag tag-neuro">🧠 Neuro INNN (ago)</span><span class="tag tag-torax">🫁 INCAN Tórax (sep)</span></div></td></tr>
-        <tr><td class="td-name">Juan Carlos Núñez Hernández</td><td>20–30 jul</td><td>18–31 ene</td>
-          <td><div class="vac-tags"><span class="tag tag-torax">🫁 INCAN Tórax (jun)</span><span class="tag tag-neuro">🧠 Neuro INNN (sep)</span><span class="tag tag-ext">🌍 Rot. extranjero (ago)</span></div></td></tr>
-        <tr><td class="td-name">Luis Carlos Zambrano Amastha</td><td>15–26 jun</td><td>14–25 sep</td>
-          <td><div class="vac-tags"><span class="tag tag-torax">🫁 INCAN Tórax (jul)</span><span class="tag tag-neuro">🧠 Neuro INNN (nov)</span></div></td></tr>
-      </tbody>
-    </table></div>
-  </div>
-
-  <div class="level-group">
-    <div class="level-heading"><span class="level-dot dot-r2"></span>R2</div>
-    <div class="tbl-wrap"><table class="styled-table">
-      <thead><tr><th>Residente</th><th>Período 1</th><th>Período 2</th></tr></thead>
-      <tbody>
-        <tr><td class="td-name">Roberto González Salazar</td><td>06–19 jul</td><td>07–20 dic</td></tr>
-        <tr><td class="td-name">Melissa Nefertiti Martínez Márquez</td><td>18–31 may</td><td>04–17 ene</td></tr>
-        <tr><td class="td-name">Alberto Galeana Pavón</td><td>03–16 ago</td><td>18–29 ene 2027</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-
-  <div class="level-group">
-    <div class="level-heading"><span class="level-dot dot-r1"></span>R1</div>
-    <div class="tbl-wrap"><table class="styled-table">
-      <thead><tr><th>Residente</th><th>Período 1</th><th>Período 2</th></tr></thead>
-      <tbody>
-        <tr><td class="td-name">Eduardo Gutiérrez León</td><td>01–14 jun</td><td>30 nov–13 dic</td></tr>
-        <tr><td class="td-name">Jorge Humberto Hernández Félix</td><td>03–16 ago</td><td>01–14 feb</td></tr>
-        <tr><td class="td-name">César Adolfo Nieves Pérez</td><td>18–31 may</td><td>06–19 jul</td></tr>
-        <tr><td class="td-name">Lenny Nadia Gallardo Alvado</td><td>01–14 jun</td><td>19 oct–01 nov</td></tr>
-        <tr><td class="td-name">Abel Estuardo Pérez Mijangos</td><td>05–18 oct</td><td>04–17 ene</td></tr>
-      </tbody>
-    </table></div>
-  </div>
+  <div class="section-title">Calendario de vacaciones</div>
+  <div class="section-desc">Año académico 2026–2027</div>
+  <div class="divider"></div><div id="vacaciones-container"></div>
 </section>
 
 <!-- ═══════════ UFU / UFCM ═══════════ -->
 <section id="ufu" class="section">
-  <div class="section-title">UFU · UFCM — Distribución Anual</div>
-  <div class="section-desc">UFCM (Cáncer de Mama · viernes) · UFU (Urooncología · viernes alternos)</div>
+  <div class="section-title">UFU / UFCM 2026–2027</div>
+  <div class="section-desc">UFCM · cáncer de mama / UFU · urooncología</div>
   <div class="divider"></div>
   <div class="ufu-layout" id="ufu-layout"></div>
 </section>
 
 <!-- ═══════════ NAVIDAD ═══════════ -->
 <section id="navidad" class="section">
-  <div class="section-title">División Navideña 2026</div>
-  <div class="section-desc">Cobertura 21 de diciembre 2026 al 01 de enero 2027</div>
-  <div class="divider"></div>
-      <div class="nav-banner">
-      <div class="nav-banner-title">⚠️ División preliminar — sujeta a cambios</div>
-      <div class="nav-banner-sub">La versión definitiva se publicará en noviembre de 2026</div>
-    </div>
-  <div class="navidad-wrap">
-    <div class="watermark">Pendiente de modificaciones</div>
-    <div class="nav-teams-grid">
-      <div class="nav-team-card">
-        <div class="nav-team-header eqa">🎄 Equipo A — 21–26 dic</div>
-        <div class="nav-team-body">
-          <div class="nav-member">Francisco Guadarrama <span style="font-size:11px;color:var(--gray)">R3</span></div>
-          <div class="nav-member">Brenda Jiménez Franco <span style="font-size:11px;color:var(--gray)">R3</span></div>
-          <div class="nav-member">Juan Carlos Núñez <span style="font-size:11px;color:var(--gray)">R3</span></div>
-        </div>
-      </div>
-      <div class="nav-team-card">
-        <div class="nav-team-header eqb">🎆 Equipo B — 28 dic–01 ene</div>
-        <div class="nav-team-body">
-          <div class="nav-member">Cecilia Ximénez Camilli <span style="font-size:11px;color:var(--gray)">R3</span></div>
-          <div class="nav-member">Luis Carlos Zambrano <span style="font-size:11px;color:var(--gray)">R3</span></div>
-          <div class="nav-member">Roberto González <span style="font-size:11px;color:var(--gray)">R2</span></div>
-        </div>
-      </div>
-      <div class="nav-team-card">
-        <div class="nav-team-header urg">🚨 Urgencias</div>
-        <div class="nav-team-body">
-          <div class="nav-member">Melissa Martínez <span style="font-size:11px;color:var(--gray)">R2</span></div>
-        </div>
-      </div>
-      <div class="nav-team-card">
-        <div class="nav-team-header hdd">🏥 HDD</div>
-        <div class="nav-team-body">
-          <div class="nav-member">Según equipo asignado por fecha</div>
-        </div>
-      </div>
-    </div>
-    <div style="background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:16px;position:relative;z-index:1">
-      <div style="padding:12px 16px;font-weight:700;border-bottom:1px solid var(--border)">Consultas de temporada</div>
-      <div class="tbl-wrap" style="border:none">
-        <table class="styled-table">
-          <thead><tr><th>Día</th><th>Fecha</th><th>Consulta</th></tr></thead>
-          <tbody>
-            <tr><td>Lunes</td><td>21 dic</td><td>HDLM / HDD</td></tr>
-            <tr><td>Martes</td><td>23 dic</td><td>Sesión UFCM / HDD</td></tr>
-            <tr><td>Jueves</td><td>25 dic</td><td>—</td></tr>
-            <tr><td>Lunes</td><td>28 dic</td><td>HDLM / HDD</td></tr>
-            <tr><td>Martes</td><td>30 dic</td><td>Sesión UFCM / HDD</td></tr>
-            <tr><td>Viernes</td><td>01 ene</td><td>HDD</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+  <div class="nav-snow-layer" aria-hidden="true"></div>
+  <div class="nav-heading"><div class="section-title">División navideña 2026–2027</div></div>
+  <div class="divider"></div><div id="navidad-container"></div>
 </section>
 
 <!-- ═══════════ ONCALENDARIO ═══════════ -->
 <section id="calendario" class="section">
   <div class="section-title">Oncalendario 2026–2027</div>
-  <div class="section-desc">Días feriados, semana santa y congresos</div>
+  <div class="section-desc">Congresos y reuniones hasta el 27 de febrero de 2027</div>
   <div class="divider"></div>
-  <div class="cal-legend">
-    <div class="leg-item"><div class="leg-dot" style="background:#fffacd;border:1px solid #f5e100"></div>Día feriado</div>
-    <div class="leg-item"><div class="leg-dot" style="background:#d9ead3;border:1px solid #8bc34a"></div>Semana Santa</div>
-    <div class="leg-item"><div class="leg-dot" style="background:#ead1dc;border:1px solid #f48fb1"></div>ASCO</div>
-    <div class="leg-item"><div class="leg-dot" style="background:#cfe2f3;border:1px solid #90caf9"></div>ESMO Madrid</div>
-    <div class="leg-item"><div class="leg-dot" style="background:#fce5cd;border:1px solid #ffcc80"></div>SMeO Guadalajara</div>
-  </div>
-  <div class="cal-grid" id="cal-grid"></div>
-  <div class="congress-events">
-    <div class="congress-row"><div class="congress-name" style="color:#880e4f">ASCO</div><div>29 mayo – 2 junio 2026 · Chicago, EUA</div></div>
-    <div class="congress-row"><div class="congress-name" style="color:#b45309">SMeO</div><div>4–7 noviembre 2026 · Guadalajara, México</div></div>
-    <div class="congress-row"><div class="congress-name" style="color:#1565c0">ESMO</div><div>23–28 octubre 2026 · Madrid, España</div></div>
-  </div>
+  <div class="cal-legend"><span class="leg-item"><span class="leg-dot" style="background:#fffacd"></span>Feriados del calendario del servicio</span><span class="leg-item"><span class="leg-dot" style="background:#d9ead3"></span>Semana Santa</span><span class="leg-item"><span class="leg-dot" style="background:#e0f4f3"></span>Congresos</span></div>
+  <div class="cal-grid" id="cal-grid"></div><div id="congress-events"></div>
 </section>
 
 <!-- ═══════════ DIRECTORIO ═══════════ -->
@@ -1033,219 +1016,1563 @@ function showTab(id, el) {
 // ══════════════════════════════════════════
 // PISO DATA — exact from Excel, exact names
 // ══════════════════════════════════════════
-const pisoData = [
-  { m:'Marzo',
-    A:{ lead:'Francisco Guadarrama', r1s:['Jorge Hernández'], rev:'Dra. Chávarri' },
-    B:{ lead:'Alberto Galeana', r1s:['Eduardo Gutiérrez','Lenny Nadia Gallardo'], rev:'Dr. De la Mora' },
-    U:{ members:['Roberto González','Abel Estuardo Pérez','César Nieves'], rev:'Dra. Martínez Cannon' }},
-  { m:'Abril',
-    A:{ lead:'Brenda Jiménez Franco', r1s:['Abel Estuardo Pérez'], rev:'Dra. Martínez Cannon' },
-    B:{ lead:'Roberto González', r1s:['Eduardo Gutiérrez','César Nieves'], rev:'Dr. Huitzil' },
-    U:{ members:['Melissa Martínez','Lenny Nadia Gallardo','Jorge Hernández'], rev:'Dra. Meneses' }},
-  { m:'Mayo',
-    A:{ lead:'Luis Carlos Zambrano', r1s:['Lenny Nadia Gallardo'], rev:'Dra. Meneses' },
-    B:{ lead:'Melissa Martínez (vacac. 18–31)', r1s:['Jorge Hernández','Abel Estuardo Pérez'], rev:'Dr. De la Mora' },
-    U:{ members:['Alberto Galeana','Eduardo Gutiérrez','César Nieves (vacac. 18–31)'], rev:'Dra. Bourlon' }},
-  { m:'Junio',
-    A:{ lead:'Roberto González', r1s:['César Nieves','Lenny N. Gallardo (hasta 14 jun)'], rev:'Dr. De la Peña' },
-    B:{ lead:'Alberto Galeana', r1s:['Abel Estuardo Pérez','Eduardo Gutiérrez (hasta 14 jun)'], rev:'Dra. Bourlon' },
-    U:{ members:['Jorge Hernández'], rev:'Dr. Huitzil' }},
-  { m:'Julio',
-    A:{ lead:'Roberto González (vacac. 06–19)', r1s:['Jorge Hernández','Abel Estuardo Pérez'], rev:'Dr. De la Peña' },
-    B:{ lead:'Melissa Martínez', r1s:['Lenny Nadia Gallardo','César Nieves (vacac. 06–19)'], rev:'Dr. De la Mora' },
-    U:{ members:['Eduardo Gutiérrez'], rev:'Dra. Chávarri' }},
-  { m:'Agosto',
-    A:{ lead:'Alberto Galeana (vacac. 03–16)', r1s:['César Nieves','Eduardo Gutiérrez'], rev:'Dr. De la Mora' },
-    B:{ lead:'Melissa Martínez', r1s:['Lenny Nadia Gallardo','Jorge Hernández (vacac. 03–16)'], rev:'Dra. Martínez Cannon' },
-    U:{ members:['Abel Estuardo Pérez'], rev:'Dra. Meneses' }},
-  { m:'Septiembre',
-    A:{ lead:'Alberto Galeana', r1s:['Abel Estuardo Pérez','Jorge Hernández'], rev:'Dra. Meneses' },
-    B:{ lead:'Roberto González', r1s:['Eduardo Gutiérrez','César Nieves'], rev:'Dra. Chávarri' },
-    U:{ members:['Lenny Nadia Gallardo'], rev:'Dr. Huitzil' }},
-  { m:'Octubre',
-    A:{ lead:'Melissa Martínez', r1s:['Lenny N. Gallardo (vacac. 19 oct–1 nov)','Abel Estuardo Pérez (vacac. 05–18)'], rev:'Dr. De la Peña' },
-    B:{ lead:'Roberto González', r1s:['Jorge Hernández','Eduardo Gutiérrez'], rev:'Dra. Bourlon' },
-    U:{ members:['César Nieves'], rev:'Dr. De la Mora' }},
-  { m:'Noviembre',
-    A:{ lead:'Melissa Martínez', r1s:['César Nieves','Lenny Nadia Gallardo'], rev:'Dra. Martínez Cannon' },
-    B:{ lead:'Alberto Galeana', r1s:['Abel Estuardo Pérez','Jorge Hernández'], rev:'Dra. Meneses' },
-    U:{ members:['Eduardo Gutiérrez'], rev:'Dra. Bourlon' }},
-  { m:'Diciembre',
-    A:{ lead:'Roberto González (vacac. 07–20)', r1s:['Eduardo Gutiérrez (vacac. 30 nov–13 dic)','César Nieves'], rev:'Dra. Chávarri' },
-    B:{ lead:'Alberto Galeana', r1s:['Lenny Nadia Gallardo','Abel Estuardo Pérez'], rev:'Dr. Huitzil' },
-    U:{ members:['Jorge Hernández'], rev:'Dr. De la Peña' }},
-  { m:'Enero',
-    A:{ lead:'Melissa Martínez (vacac. 04–17)', r1s:['Jorge Hernández','Eduardo Gutiérrez'], rev:'pendiente' },
-    B:{ lead:'Alberto Galeana (vacac. 18–29)', r1s:['César Nieves','Abel Estuardo Pérez (vacac. 04–17)'], rev:'pendiente' },
-    U:{ members:['Lenny Nadia Gallardo'], rev:'pendiente' }},
-  { m:'Febrero',
-    A:{ lead:'Melissa Martínez', r1s:['Lenny Nadia Gallardo','Jorge Hernández (vacac. 01–14)'], rev:'pendiente' },
-    B:{ lead:'Roberto González', r1s:['Eduardo Gutiérrez','César Nieves'], rev:'pendiente' },
-    U:{ members:['Abel Estuardo Pérez'], rev:'pendiente' }},
-];
-
-// Detect R2/R3 by checking against known R2/R3 names
-const r2r3Prefixes = ['Roberto González','Melissa Martínez','Alberto Galeana',
-  'Francisco Guadarrama','Brenda Jiménez','Luis Carlos Zambrano','Cecilia Ximénez','Juan Carlos Núñez'];
-function isR2R3(name) { return r2r3Prefixes.some(p => name.startsWith(p)); }
-
-// Pad members list to minCount with invisible placeholders for alignment
-function padMembers(members, minCount) {
-  const result = [...members];
-  while (result.length < minCount) result.push(null);
-  return result;
+const rolesData = {
+  "floor": [
+    {
+      "month": "2026-03",
+      "label": "Marzo 2026",
+      "A": {
+        "members": [
+          {
+            "name": "Francisco Ángel Guadarrama Conzuelo",
+            "vacations": []
+          },
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Chávarri",
+        "notes": []
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Alberto Galeana Pavón",
+            "vacations": []
+          },
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": []
+          },
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dr. De la Mora",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "Roberto González Salazar",
+            "vacations": []
+          },
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": []
+          },
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Martínez Cannon",
+        "notes": []
+      }
+    },
+    {
+      "month": "2026-04",
+      "label": "Abril 2026",
+      "A": {
+        "members": [
+          {
+            "name": "Brenda Jiménez Franco",
+            "vacations": []
+          },
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Martínez Cannon",
+        "notes": []
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Roberto González Salazar",
+            "vacations": []
+          },
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": []
+          },
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dr. Huitzil",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "Melissa Nefertiti Martínez Márquez",
+            "vacations": []
+          },
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": []
+          },
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Meneses",
+        "notes": []
+      }
+    },
+    {
+      "month": "2026-05",
+      "label": "Mayo 2026",
+      "A": {
+        "members": [
+          {
+            "name": "Francisco Ángel Guadarrama Conzuelo",
+            "vacations": [
+              {
+                "start": "2026-04-20",
+                "end": "2026-05-03"
+              }
+            ]
+          },
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Meneses",
+        "notes": [
+          "Brenda Jiménez Franco cubre el viernes 1 y el sábado 2 de mayo."
+        ]
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Melissa Nefertiti Martínez Márquez",
+            "vacations": [
+              {
+                "start": "2026-05-18",
+                "end": "2026-05-31"
+              }
+            ]
+          },
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": []
+          },
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dr. De la Mora",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "Alberto Galeana Pavón",
+            "vacations": []
+          },
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": []
+          },
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": [
+              {
+                "start": "2026-05-18",
+                "end": "2026-05-31"
+              }
+            ]
+          }
+        ],
+        "reviewer": "Dra. Bourlon",
+        "notes": []
+      }
+    },
+    {
+      "month": "2026-06",
+      "label": "Junio 2026",
+      "A": {
+        "members": [
+          {
+            "name": "Roberto González Salazar",
+            "vacations": []
+          },
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": []
+          },
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": [
+              {
+                "start": "2026-06-01",
+                "end": "2026-06-14"
+              }
+            ]
+          }
+        ],
+        "reviewer": "Dra. Verduzco",
+        "notes": []
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Alberto Galeana Pavón",
+            "vacations": []
+          },
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": []
+          },
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": [
+              {
+                "start": "2026-06-01",
+                "end": "2026-06-14"
+              }
+            ]
+          }
+        ],
+        "reviewer": "Dra. Bourlon",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dr. Huitzil",
+        "notes": []
+      }
+    },
+    {
+      "month": "2026-07",
+      "label": "Julio 2026",
+      "A": {
+        "members": [
+          {
+            "name": "Roberto González Salazar",
+            "vacations": [
+              {
+                "start": "2026-07-06",
+                "end": "2026-07-19"
+              }
+            ]
+          },
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": []
+          },
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Verduzco",
+        "notes": []
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Melissa Nefertiti Martínez Márquez",
+            "vacations": []
+          },
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": []
+          },
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dr. De la Mora",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Chávarri",
+        "notes": []
+      }
+    },
+    {
+      "month": "2026-08",
+      "label": "Agosto 2026",
+      "A": {
+        "members": [
+          {
+            "name": "Alberto Galeana Pavón",
+            "vacations": [
+              {
+                "start": "2026-08-03",
+                "end": "2026-08-16"
+              }
+            ]
+          },
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": []
+          },
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Martínez Cannon",
+        "notes": []
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Melissa Nefertiti Martínez Márquez",
+            "vacations": []
+          },
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": []
+          },
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": [
+              {
+                "start": "2026-08-03",
+                "end": "2026-08-16"
+              }
+            ]
+          }
+        ],
+        "reviewer": "Dr. De la Mora",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Meneses",
+        "notes": []
+      }
+    },
+    {
+      "month": "2026-09",
+      "label": "Septiembre 2026",
+      "A": {
+        "members": [
+          {
+            "name": "Alberto Galeana Pavón",
+            "vacations": []
+          },
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": []
+          },
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Meneses",
+        "notes": []
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Roberto González Salazar",
+            "vacations": []
+          },
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": []
+          },
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dr. Sergio Contreras",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dr. Huitzil",
+        "notes": []
+      }
+    },
+    {
+      "month": "2026-10",
+      "label": "Octubre 2026",
+      "A": {
+        "members": [
+          {
+            "name": "Melissa Nefertiti Martínez Márquez",
+            "vacations": []
+          },
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": [
+              {
+                "start": "2026-10-19",
+                "end": "2026-11-01"
+              }
+            ]
+          },
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": [
+              {
+                "start": "2026-10-05",
+                "end": "2026-10-18"
+              }
+            ]
+          }
+        ],
+        "reviewer": "Dr. Sergio Contreras",
+        "notes": []
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Roberto González Salazar",
+            "vacations": []
+          },
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": []
+          },
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Bourlon",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dr. De la Mora",
+        "notes": []
+      }
+    },
+    {
+      "month": "2026-11",
+      "label": "Noviembre 2026",
+      "A": {
+        "members": [
+          {
+            "name": "Melissa Nefertiti Martínez Márquez",
+            "vacations": []
+          },
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": [
+              {
+                "start": "2026-11-02",
+                "end": "2026-11-13"
+              }
+            ]
+          },
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": [
+              {
+                "start": "2026-10-19",
+                "end": "2026-11-01"
+              }
+            ]
+          }
+        ],
+        "reviewer": "Dra. Martínez Cannon",
+        "notes": []
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Alberto Galeana Pavón",
+            "vacations": []
+          },
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": []
+          },
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Meneses",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": [
+              {
+                "start": "2026-11-30",
+                "end": "2026-12-13"
+              }
+            ]
+          }
+        ],
+        "reviewer": "Dra. Bourlon",
+        "notes": []
+      }
+    },
+    {
+      "month": "2026-12",
+      "label": "Diciembre 2026",
+      "A": {
+        "members": [
+          {
+            "name": "Roberto González Salazar",
+            "vacations": [
+              {
+                "start": "2026-12-07",
+                "end": "2026-12-20"
+              }
+            ]
+          },
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": []
+          },
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dr. Huitzil",
+        "notes": []
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Alberto Galeana Pavón",
+            "vacations": []
+          },
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": [
+              {
+                "start": "2026-11-30",
+                "end": "2026-12-13"
+              }
+            ]
+          },
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dra. Chávarri",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Dr. Sergio Contreras",
+        "notes": []
+      }
+    },
+    {
+      "month": "2027-01",
+      "label": "Enero 2027",
+      "A": {
+        "members": [
+          {
+            "name": "Melissa Nefertiti Martínez Márquez",
+            "vacations": [
+              {
+                "start": "2027-01-04",
+                "end": "2027-01-17"
+              }
+            ]
+          },
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": []
+          },
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Pendiente",
+        "notes": []
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Alberto Galeana Pavón",
+            "vacations": [
+              {
+                "start": "2027-01-18",
+                "end": "2027-01-29"
+              }
+            ]
+          },
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": []
+          },
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": [
+              {
+                "start": "2027-01-04",
+                "end": "2027-01-17"
+              }
+            ]
+          }
+        ],
+        "reviewer": "Pendiente",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Pendiente",
+        "notes": []
+      }
+    },
+    {
+      "month": "2027-02",
+      "label": "Febrero 2027",
+      "A": {
+        "members": [
+          {
+            "name": "Melissa Nefertiti Martínez Márquez",
+            "vacations": []
+          },
+          {
+            "name": "Lenny Nadia Gallardo Alvarado",
+            "vacations": []
+          },
+          {
+            "name": "Jorge Humberto Hernández Félix",
+            "vacations": [
+              {
+                "start": "2027-02-01",
+                "end": "2027-02-14"
+              }
+            ]
+          }
+        ],
+        "reviewer": "Pendiente",
+        "notes": []
+      },
+      "B": {
+        "members": [
+          {
+            "name": "Roberto González Salazar",
+            "vacations": []
+          },
+          {
+            "name": "Eduardo Gutiérrez León",
+            "vacations": []
+          },
+          {
+            "name": "César Adolfo Nieves Pérez",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Pendiente",
+        "notes": []
+      },
+      "U": {
+        "members": [
+          {
+            "name": "Abel Estuardo Pérez Mijangos",
+            "vacations": []
+          }
+        ],
+        "reviewer": "Pendiente",
+        "notes": []
+      }
+    }
+  ],
+  "vacations": [
+    {
+      "name": "Francisco Ángel Guadarrama Conzuelo",
+      "level": "R3",
+      "periods": [
+        {
+          "start": "2026-04-20",
+          "end": "2026-05-03"
+        },
+        {
+          "start": "2026-11-02",
+          "end": "2026-11-13"
+        }
+      ],
+      "rotations": {
+        "torax": "agosto",
+        "neuro": "octubre"
+      }
+    },
+    {
+      "name": "Cecilia Ximénez Camilli",
+      "level": "R3",
+      "periods": [
+        {
+          "start": "2026-04-06",
+          "end": "2026-04-17"
+        },
+        {
+          "start": "2026-10-19",
+          "end": "2026-11-01"
+        }
+      ],
+      "rotations": {
+        "torax": "mayo",
+        "neuro": "julio"
+      }
+    },
+    {
+      "name": "Brenda Jiménez Franco",
+      "level": "R3",
+      "periods": [
+        {
+          "start": "2026-05-04",
+          "end": "2026-05-17"
+        },
+        {
+          "start": "2026-11-02",
+          "end": "2026-11-13"
+        }
+      ],
+      "rotations": {
+        "torax": "septiembre",
+        "neuro": "agosto"
+      }
+    },
+    {
+      "name": "Juan Carlos Núñez Hernández",
+      "level": "R3",
+      "periods": [
+        {
+          "start": "2026-07-20",
+          "end": "2026-08-02"
+        },
+        {
+          "start": "2027-01-18",
+          "end": "2027-01-31"
+        }
+      ],
+      "rotations": {
+        "torax": "junio",
+        "neuro": "septiembre"
+      }
+    },
+    {
+      "name": "Luis Carlos Zambrano Amastha",
+      "level": "R3",
+      "periods": [
+        {
+          "start": "2026-06-15",
+          "end": "2026-06-26"
+        },
+        {
+          "start": "2026-08-31",
+          "end": "2026-09-11"
+        }
+      ],
+      "rotations": {
+        "torax": "julio",
+        "neuro": "noviembre"
+      }
+    },
+    {
+      "name": "Roberto González Salazar",
+      "level": "R2",
+      "periods": [
+        {
+          "start": "2026-07-06",
+          "end": "2026-07-19"
+        },
+        {
+          "start": "2026-12-07",
+          "end": "2026-12-20"
+        }
+      ],
+      "rotations": {
+        "torax": null,
+        "neuro": null
+      }
+    },
+    {
+      "name": "Melissa Nefertiti Martínez Márquez",
+      "level": "R2",
+      "periods": [
+        {
+          "start": "2026-05-18",
+          "end": "2026-05-31"
+        },
+        {
+          "start": "2027-01-04",
+          "end": "2027-01-17"
+        }
+      ],
+      "rotations": {
+        "torax": null,
+        "neuro": null
+      }
+    },
+    {
+      "name": "Alberto Galeana Pavón",
+      "level": "R2",
+      "periods": [
+        {
+          "start": "2026-08-03",
+          "end": "2026-08-16"
+        },
+        {
+          "start": "2027-01-18",
+          "end": "2027-01-29"
+        }
+      ],
+      "rotations": {
+        "torax": null,
+        "neuro": null
+      }
+    },
+    {
+      "name": "Eduardo Gutiérrez León",
+      "level": "R1",
+      "periods": [
+        {
+          "start": "2026-06-01",
+          "end": "2026-06-14"
+        },
+        {
+          "start": "2026-11-30",
+          "end": "2026-12-13"
+        }
+      ],
+      "rotations": {
+        "torax": null,
+        "neuro": null
+      }
+    },
+    {
+      "name": "Jorge Humberto Hernández Félix",
+      "level": "R1",
+      "periods": [
+        {
+          "start": "2026-08-03",
+          "end": "2026-08-16"
+        },
+        {
+          "start": "2027-02-01",
+          "end": "2027-02-14"
+        }
+      ],
+      "rotations": {
+        "torax": null,
+        "neuro": null
+      }
+    },
+    {
+      "name": "César Adolfo Nieves Pérez",
+      "level": "R1",
+      "periods": [
+        {
+          "start": "2026-05-18",
+          "end": "2026-05-31"
+        },
+        {
+          "start": "2026-11-02",
+          "end": "2026-11-13"
+        }
+      ],
+      "rotations": {
+        "torax": null,
+        "neuro": null
+      }
+    },
+    {
+      "name": "Lenny Nadia Gallardo Alvarado",
+      "level": "R1",
+      "periods": [
+        {
+          "start": "2026-06-01",
+          "end": "2026-06-14"
+        },
+        {
+          "start": "2026-10-19",
+          "end": "2026-11-01"
+        }
+      ],
+      "rotations": {
+        "torax": null,
+        "neuro": null
+      }
+    },
+    {
+      "name": "Abel Estuardo Pérez Mijangos",
+      "level": "R1",
+      "periods": [
+        {
+          "start": "2026-10-05",
+          "end": "2026-10-18"
+        },
+        {
+          "start": "2027-01-04",
+          "end": "2027-01-17"
+        }
+      ],
+      "rotations": {
+        "torax": null,
+        "neuro": null
+      }
+    }
+  ],
+  "units": [
+    {
+      "date": "2026-03-03",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-03-10",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": null
+    },
+    {
+      "date": "2026-03-17",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-03-24",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": null
+    },
+    {
+      "date": "2026-03-31",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-04-07",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": "Roberto González Salazar"
+    },
+    {
+      "date": "2026-04-14",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": null
+    },
+    {
+      "date": "2026-04-21",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": "Roberto González Salazar"
+    },
+    {
+      "date": "2026-04-28",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": null
+    },
+    {
+      "date": "2026-05-05",
+      "UFCM": "Roberto González Salazar",
+      "UFU": "Melissa Nefertiti Martínez Márquez"
+    },
+    {
+      "date": "2026-05-12",
+      "UFCM": "Roberto González Salazar",
+      "UFU": null
+    },
+    {
+      "date": "2026-05-19",
+      "UFCM": "Roberto González Salazar",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-05-26",
+      "UFCM": "Roberto González Salazar",
+      "UFU": null
+    },
+    {
+      "date": "2026-06-02",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-06-09",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": null
+    },
+    {
+      "date": "2026-06-16",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-06-23",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": null
+    },
+    {
+      "date": "2026-06-30",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-07-07",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": "Melissa Nefertiti Martínez Márquez"
+    },
+    {
+      "date": "2026-07-14",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": null
+    },
+    {
+      "date": "2026-07-21",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": "Roberto González Salazar"
+    },
+    {
+      "date": "2026-07-28",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": null
+    },
+    {
+      "date": "2026-08-04",
+      "UFCM": "Roberto González Salazar",
+      "UFU": "Melissa Nefertiti Martínez Márquez"
+    },
+    {
+      "date": "2026-08-11",
+      "UFCM": "Roberto González Salazar",
+      "UFU": null
+    },
+    {
+      "date": "2026-08-18",
+      "UFCM": "Roberto González Salazar",
+      "UFU": "Melissa Nefertiti Martínez Márquez"
+    },
+    {
+      "date": "2026-08-25",
+      "UFCM": "Roberto González Salazar",
+      "UFU": null
+    },
+    {
+      "date": "2026-09-01",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-09-08",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": null
+    },
+    {
+      "date": "2026-09-15",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-09-22",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": null
+    },
+    {
+      "date": "2026-09-29",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-10-06",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": "Roberto González Salazar"
+    },
+    {
+      "date": "2026-10-13",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": null
+    },
+    {
+      "date": "2026-10-20",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": "Roberto González Salazar"
+    },
+    {
+      "date": "2026-10-27",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": null
+    },
+    {
+      "date": "2026-11-03",
+      "UFCM": "Roberto González Salazar",
+      "UFU": "Melissa Nefertiti Martínez Márquez"
+    },
+    {
+      "date": "2026-11-10",
+      "UFCM": "Roberto González Salazar",
+      "UFU": null
+    },
+    {
+      "date": "2026-11-17",
+      "UFCM": "Roberto González Salazar",
+      "UFU": "Melissa Nefertiti Martínez Márquez"
+    },
+    {
+      "date": "2026-11-24",
+      "UFCM": "Roberto González Salazar",
+      "UFU": null
+    },
+    {
+      "date": "2026-12-01",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-12-08",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": null
+    },
+    {
+      "date": "2026-12-15",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2026-12-22",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": null
+    },
+    {
+      "date": "2026-12-29",
+      "UFCM": "Melissa Nefertiti Martínez Márquez",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2027-01-05",
+      "UFCM": "Roberto González Salazar",
+      "UFU": "Alberto Galeana Pavón"
+    },
+    {
+      "date": "2027-01-12",
+      "UFCM": "Roberto González Salazar",
+      "UFU": null
+    },
+    {
+      "date": "2027-01-19",
+      "UFCM": "Roberto González Salazar",
+      "UFU": "Melissa Nefertiti Martínez Márquez"
+    },
+    {
+      "date": "2027-01-26",
+      "UFCM": "Roberto González Salazar",
+      "UFU": null
+    },
+    {
+      "date": "2027-02-02",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": "Roberto González Salazar"
+    },
+    {
+      "date": "2027-02-09",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": null
+    },
+    {
+      "date": "2027-02-16",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": "Roberto González Salazar"
+    },
+    {
+      "date": "2027-02-23",
+      "UFCM": "Alberto Galeana Pavón",
+      "UFU": null
+    }
+  ],
+  "christmas": [
+    {
+      "label": "Navidad",
+      "start": "2026-12-21",
+      "end": "2026-12-26",
+      "members": [
+        {
+          "name": "Juan Carlos Núñez Hernández",
+          "role": "Equipo A"
+        },
+        {
+          "name": "Alberto Galeana Pavón",
+          "role": "Equipo A"
+        },
+        {
+          "name": "Melissa Nefertiti Martínez Márquez",
+          "role": "Equipo B"
+        },
+        {
+          "name": "Abel Estuardo Pérez Mijangos",
+          "role": "Equipo B"
+        },
+        {
+          "name": "Jorge Humberto Hernández Félix",
+          "role": "Urgencias"
+        },
+        {
+          "name": "Francisco Ángel Guadarrama Conzuelo",
+          "role": "HDD"
+        }
+      ]
+    },
+    {
+      "label": "Año Nuevo",
+      "start": "2026-12-28",
+      "end": "2027-01-01",
+      "members": [
+        {
+          "name": "Cecilia Ximénez Camilli",
+          "role": "Equipo A"
+        },
+        {
+          "name": "César Adolfo Nieves Pérez",
+          "role": "Equipo A"
+        },
+        {
+          "name": "Eduardo Gutiérrez León",
+          "role": "Equipo A"
+        },
+        {
+          "name": "Roberto González Salazar",
+          "role": "Equipo B"
+        },
+        {
+          "name": "Brenda Jiménez Franco",
+          "role": "Equipo B"
+        },
+        {
+          "name": "Lenny Nadia Gallardo Alvarado",
+          "role": "Urgencias"
+        },
+        {
+          "name": "Luis Carlos Zambrano Amastha",
+          "role": "HDD"
+        }
+      ]
+    }
+  ],
+  "consultations": [
+    {
+      "date": "2026-12-20",
+      "items": [
+        "Pisos: equipo de Navidad",
+        "Urgencias"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "items": [
+        "Dr. De la Mora 16",
+        "HDD",
+        "Dr. Huitzil 4",
+        "Dra. Martínez Cannon 4"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "items": [
+        "HDD",
+        "Urgencias",
+        "Pisos"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "items": [
+        "Dra. Bourlon agregados",
+        "Dr. De la Mora 0",
+        "Dr. Huitzil 0",
+        "HDD"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "Solo urgencias"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "items": [
+        "Solo urgencias"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "items": [
+        "Solo urgencias"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "items": [
+        "Pisos: equipo de Año Nuevo"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "items": [
+        "Dr. De la Mora 16",
+        "Dra. Martínez Cannon",
+        "HDD",
+        "Dr. Huitzil"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "items": [
+        "HDD",
+        "Urgencias",
+        "Pisos"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "Dra. Bourlon agregados",
+        "Dr. De la Mora",
+        "Dr. Huitzil",
+        "HDD"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "items": [
+        "Solo urgencias"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "items": [
+        "Solo urgencias"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "items": [
+        "Solo urgencias"
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "items": [
+        "Pisos: equipos habituales.",
+        "Lunes entrega"
+      ]
+    }
+  ]
+};
+function rolesMonth() { return acadToday().slice(0,7); }
+function rolesDate(date) {
+  return new Intl.DateTimeFormat('es-MX',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(`${date}T12:00:00Z`));
 }
+function rolesRange(p) { return `${rolesDate(p.start)} – ${rolesDate(p.end)}`; }
+function archiveHtml(content,label='Meses anteriores') {
+  return content ? `<details class="roles-archive"><summary>${label}</summary>${content}</details>` : '';
+}
+function floorCard(m) {
+  const teams=[['A','Equipo A'],['B','Equipo B'],['U','Urgencias']];
+  return `<article class="piso-month-card ${m.month===rolesMonth()?'roles-current':''}" data-month="${m.month}">
+    <div class="piso-month-name">${escapeAcad(m.label)}${m.month===rolesMonth()?'<span class="roles-current-label">Mes actual</span>':''}</div>
+    <div class="piso-teams">${teams.map(([id,label])=>`<div class="team-block team-${id}"><div class="team-title">${label}</div>
+      ${m[id].members.map((p,i)=>`<div class="${i?'team-member':'team-lead'}">${escapeAcad(p.name)}${p.vacations.map(v=>`<span class="vac-note">Vacaciones: ${escapeAcad(rolesRange(v))}</span>`).join('')}</div>`).join('')}
+      ${m[id].notes.map(n=>`<p class="team-note">${escapeAcad(n)}</p>`).join('')}
+      <div class="revisor-line">Revisor: <strong>${escapeAcad(m[id].reviewer)}</strong></div></div>`).join('')}</div></article>`;
+}
+function renderFloor() {
+  const month=rolesMonth();
+  const current=rolesData.floor.filter(m=>m.month>=month).map(floorCard).join('');
+  const past=rolesData.floor.filter(m=>m.month<month).map(floorCard).join('');
+  document.getElementById('piso-container').innerHTML=current+archiveHtml(past);
+}
+function renderVacations() {
+  document.getElementById('vacaciones-container').innerHTML=['R3','R2','R1'].map((level,i)=>`<div class="level-group">
+    <div class="level-heading"><span class="level-dot dot-r${3-i}"></span>${level}</div>
+    <div class="tbl-wrap"><table class="styled-table"><thead><tr><th>Residente</th><th>Periodo 1</th><th>Periodo 2</th>${level==='R3'?'<th>Rotaciones externas</th>':''}</tr></thead><tbody>
+    ${rolesData.vacations.filter(v=>v.level===level).map(v=>`<tr data-resident="${escapeAcad(v.name)}"><td class="td-name">${escapeAcad(v.name)}</td>${v.periods.map(p=>`<td><time datetime="${p.start}">${escapeAcad(rolesRange(p))}</time></td>`).join('')}${level==='R3'?`<td><div class="vac-tags"><span class="tag tag-torax">INCan Tórax · ${escapeAcad(v.rotations.torax)}</span><span class="tag tag-neuro">Neuro INNN · ${escapeAcad(v.rotations.neuro)}</span></div></td>`:''}</tr>`).join('')}
+    </tbody></table></div></div>`).join('');
+}
+function renderUnits() {
+  const month=rolesMonth();
+  document.getElementById('ufu-layout').innerHTML=[['UFCM','UFCM · Cáncer de mama','pink'],['UFU','UFU · Urooncología','blue']].map(([key,label,color])=>{
+    const groups=rolesData.floor.map(m=>{
+      const entries=rolesData.units.filter(r=>r.date.startsWith(m.month)&&r[key]);
+      return {month:m.month,html:`<div class="ufu-month-group ${color}-b" data-month="${m.month}"><div class="ufu-month-label ${color}-c">${escapeAcad(m.label)}</div>${entries.map(r=>`<div class="ufu-entry" data-date="${r.date}"><time class="ufu-date-badge ${color}-c" datetime="${r.date}">${escapeAcad(rolesDate(r.date))}</time><span>${escapeAcad(r[key])}</span></div>`).join('')}</div>`};
+    });
+    return `<div class="unit-column" data-unit="${key}"><div class="ufu-col-header ${color}">${label}</div>${groups.filter(g=>g.month>=month).map(g=>g.html).join('')}${archiveHtml(groups.filter(g=>g.month<month).map(g=>g.html).join(''))}</div>`;
+  }).join('');
+}
+function christmasActivity(item) {
+  if (!/^Dra?\.\s/.test(item)) return `<li data-source="${escapeAcad(item)}">${escapeAcad(item)}</li>`;
+  const match=item.match(/^(.*?)\s+(\d+|agregados)$/i);
+  const doctor=match?match[1]:item;
+  const count=match?match[2]:'—';
+  return `<li class="nav-consultation" data-source="${escapeAcad(item)}"><span class="nav-consult-doctor">${escapeAcad(doctor)}</span><span class="nav-patient-count"${match?'':' aria-label="Número de pacientes no indicado"'}><span>${count==='agregados'?'Agenda':'Pacientes'}</span><strong>${escapeAcad(count)}</strong></span></li>`;
+}
+function christmasTeamRows(members) {
+  const roles=[...new Set(members.map(p=>p.role))];
+  return roles.map(role=>{
+    const group=members.filter(p=>p.role===role);
+    return group.map((p,i)=>{
+      const shortName=/^(Luis Carlos|Juan Carlos)\b/.exec(p.name)?.[0] || p.name.split(' ')[0];
+      return `<tr class="nav-member" data-role="${escapeAcad(role)}">${i===0?`<th class="nav-role" scope="rowgroup" rowspan="${group.length}">${escapeAcad(role)}</th>`:''}<td>${escapeAcad(shortName)}</td></tr>`;
+    }).join('');
+  }).join('');
+}
+function renderChristmas() {
+  const dayfmt=new Intl.DateTimeFormat('es-MX',{weekday:'long',timeZone:'UTC'});
+  const weeks=[];
+  for(let i=0;i<rolesData.consultations.length;i+=7) weeks.push(rolesData.consultations.slice(i,i+7));
+  const calendar=weeks.map(week=>`<section class="nav-calendar-week" aria-label="${escapeAcad(rolesRange({start:week[0].date,end:week[week.length-1].date}))}">
+    <div class="nav-week-heading">${escapeAcad(week.length===1?rolesDate(week[0].date):rolesRange({start:week[0].date,end:week[week.length-1].date}))}</div>
+    <div class="nav-calendar-grid ${week.length===1?'nav-calendar-last':''}">${week.map(r=>{
+      const date=new Date(`${r.date}T12:00:00Z`);
+      const urgentOnly=r.items.length===1&&r.items[0]==='Solo urgencias';
+      const holiday={'2026-12-25':'Navidad','2027-01-01':'Año Nuevo'}[r.date];
+      return `<article class="nav-calendar-day ${urgentOnly?'nav-urgent-only':''} ${holiday?'nav-holiday':''}" data-date="${r.date}">
+        <header class="nav-day-heading"><span class="nav-weekday">${escapeAcad(dayfmt.format(date))}</span><time datetime="${r.date}" aria-label="${escapeAcad(rolesDate(r.date))}"><span class="nav-day-number">${date.getUTCDate()}</span><span class="nav-day-month">${date.getUTCMonth()===11?'dic':'ene'}</span></time>${holiday?`<span class="nav-holiday-label">${holiday}</span>`:''}</header>
+        <ul class="nav-day-activities">${r.items.map(christmasActivity).join('')}</ul>
+      </article>`;
+    }).join('')}</div></section>`).join('');
+  document.getElementById('navidad-container').innerHTML=`<div class="nav-teams-grid">${rolesData.christmas.map((g,i)=>`<div class="nav-team-card" data-holiday="${i}"><div class="nav-team-header ${i?'eqb':'eqa'}">${i?'Año Nuevo':'Navidad'} · ${escapeAcad(rolesRange(g))}</div><div class="nav-team-body"><table class="nav-team-table" aria-label="Equipo de ${i?'Año Nuevo':'Navidad'}"><tbody>${christmasTeamRows(g.members)}</tbody></table></div></div>`).join('')}</div>
+    <h3 class="roles-section-heading">Consultas y cobertura diaria</h3><div class="nav-calendar">${calendar}</div>`;
+}
+function syncSnow() {
+  document.getElementById('navidad').classList.toggle('snow-paused',document.hidden);
+}
+function buildSnow() {
+  const layer=document.querySelector('#navidad .nav-snow-layer');
+  const fragment=document.createDocumentFragment();
+  for(let i=0;i<96;i++){
+    const flake=document.createElement('span');
+    flake.className='nav-snow-flake';
+    flake.style.setProperty('--snow-x',`${(i*37+11)%100}%`);
+    flake.style.setProperty('--snow-size',`${3+i%4}px`);
+    flake.style.setProperty('--snow-duration',`${12+(i%3)*4}s`);
+    flake.style.setProperty('--snow-delay',`${-(i*7%20)}s`);
+    flake.style.setProperty('--snow-drift',`${(i%2?1:-1)*(16+i%5*8)}px`);
+    fragment.appendChild(flake);
+  }
+  layer.replaceChildren(fragment);
+  syncSnow();
+}
+// These calls run after the academic date/escaping helpers are initialized.
+document.addEventListener('DOMContentLoaded',()=>{renderFloor();renderVacations();renderUnits();renderChristmas();buildSnow();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderFloor();renderUnits();}});
+document.addEventListener('visibilitychange',syncSnow);
 
-const pisoC = document.getElementById('piso-container');
-pisoData.forEach(d => {
-  // For Urgencias: find leader (highest hierarchy = R2/R3 if present, else first R1)
-  const urgLeader = d.U.members.find(m => isR2R3(m)) || d.U.members[0];
-  const urgOthers = d.U.members.filter(m => m !== urgLeader);
-
-  // Max members across teams for alignment (team-lead counts as 1, r1s + lead = total)
-  const maxA = 1 + d.A.r1s.length;
-  const maxB = 1 + d.B.r1s.length;
-  const maxU = d.U.members.length;
-  const maxRows = Math.max(maxA, maxB, maxU);
-
-  // Pad r1s for A and B
-  const padA = padMembers(d.A.r1s, maxRows - 1);
-  const padB = padMembers(d.B.r1s, maxRows - 1);
-  const urgOthersPad = padMembers(urgOthers, maxRows - 1);
-
-  const el = document.createElement('div');
-  el.className = 'piso-month-card';
-  el.innerHTML = `
-    <div class="piso-month-name">${d.m}</div>
-    <div class="piso-teams">
-      <div class="team-block team-A">
-        <div class="team-title">Equipo A</div>
-        <div class="team-lead">${d.A.lead}</div>
-        ${padA.map(x => x ? `<div class="team-member">${x}</div>` : `<div class="team-member" style="visibility:hidden">—</div>`).join('')}
-        <div class="revisor-line">Revisor: <strong>${d.A.rev}</strong></div>
-      </div>
-      <div class="team-block team-B">
-        <div class="team-title">Equipo B</div>
-        <div class="team-lead">${d.B.lead}</div>
-        ${padB.map(x => x ? `<div class="team-member">${x}</div>` : `<div class="team-member" style="visibility:hidden">—</div>`).join('')}
-        <div class="revisor-line">Revisor: <strong>${d.B.rev}</strong></div>
-      </div>
-      <div class="team-block team-U">
-        <div class="team-title">Urgencias</div>
-        <div class="team-lead">${urgLeader}</div>
-        ${urgOthersPad.map(x => x ? `<div class="team-member">${x}</div>` : `<div class="team-member" style="visibility:hidden">—</div>`).join('')}
-        <div class="revisor-line">Revisor: <strong>${d.U.rev}</strong></div>
-      </div>
-    </div>`;
-  pisoC.appendChild(el);
-});
-
-// ══════════════════════════════════════════
-// UFU / UFCM — from Excel "UFU UFCM." sheet
-// ══════════════════════════════════════════
-const ufcmData = [
-  {m:'Marzo',    entries:[{d:'03 mar',p:'Melissa Martínez'},{d:'10 mar',p:'Melissa Martínez'},{d:'17 mar',p:'Melissa Martínez'},{d:'24 mar',p:'Melissa Martínez'},{d:'31 mar',p:'Melissa Martínez'}]},
-  {m:'Abril',    entries:[{d:'07 abr',p:'Alberto Galeana'},{d:'14 abr',p:'Alberto Galeana'},{d:'21 abr',p:'Alberto Galeana'},{d:'28 abr',p:'Alberto Galeana'}]},
-  {m:'Mayo',     entries:[{d:'05 may',p:'Roberto González'},{d:'12 may',p:'Roberto González'},{d:'19 may',p:'Roberto González'},{d:'26 may',p:'Roberto González'}]},
-  {m:'Junio',    entries:[{d:'02 jun',p:'Melissa Martínez'},{d:'09 jun',p:'Melissa Martínez'},{d:'16 jun',p:'Melissa Martínez'},{d:'23 jun',p:'Melissa Martínez'},{d:'30 jun',p:'Melissa Martínez'}]},
-  {m:'Julio',    entries:[{d:'07 jul',p:'Alberto Galeana'},{d:'14 jul',p:'Alberto Galeana'},{d:'21 jul',p:'Alberto Galeana'},{d:'28 jul',p:'Alberto Galeana'}]},
-  {m:'Agosto',   entries:[{d:'04 ago',p:'Roberto González'},{d:'11 ago',p:'Roberto González'},{d:'18 ago',p:'Roberto González'},{d:'25 ago',p:'Roberto González'}]},
-  {m:'Septiembre',entries:[{d:'01 sep',p:'Melissa Martínez'},{d:'08 sep',p:'Melissa Martínez'},{d:'15 sep',p:'Melissa Martínez'},{d:'22 sep',p:'Melissa Martínez'},{d:'29 sep',p:'Melissa Martínez'}]},
-  {m:'Octubre',  entries:[{d:'06 oct',p:'Alberto Galeana'},{d:'13 oct',p:'Alberto Galeana'},{d:'20 oct',p:'Alberto Galeana'},{d:'27 oct',p:'Alberto Galeana'}]},
-  {m:'Noviembre',entries:[{d:'03 nov',p:'Roberto González'},{d:'10 nov',p:'Roberto González'},{d:'17 nov',p:'Roberto González'},{d:'24 nov',p:'Roberto González'}]},
-  {m:'Diciembre',entries:[{d:'01 dic',p:'Melissa Martínez'},{d:'08 dic',p:'Melissa Martínez'},{d:'15 dic',p:'Melissa Martínez'},{d:'22 dic',p:'Melissa Martínez'},{d:'29 dic',p:'Melissa Martínez'}]},
-  {m:'Enero',    entries:[{d:'05 ene',p:'Roberto González'},{d:'12 ene',p:'Roberto González'},{d:'19 ene',p:'Roberto González'},{d:'26 ene',p:'Roberto González'}]},
-  {m:'Febrero',  entries:[{d:'02 feb',p:'Alberto Galeana'},{d:'09 feb',p:'Alberto Galeana'},{d:'16 feb',p:'Alberto Galeana'},{d:'23 feb',p:'Alberto Galeana'}]},
-];
-// UFU alternates: Roberto/Alberto/Melissa rotating biweekly
-const ufuData = [
-  {m:'Marzo',    entries:[{d:'03 mar',p:'Alberto Galeana'},{d:'17 mar',p:'Alberto Galeana'},{d:'31 mar',p:'Alberto Galeana'}]},
-  {m:'Abril',    entries:[{d:'07 abr',p:'Roberto González'},{d:'21 abr',p:'Roberto González'}]},
-  {m:'Mayo',     entries:[{d:'05 may',p:'Melissa Martínez'},{d:'19 may',p:'Alberto Galeana'}]},
-  {m:'Junio',    entries:[{d:'02 jun',p:'Alberto Galeana'},{d:'16 jun',p:'Alberto Galeana'},{d:'30 jun',p:'Alberto Galeana'}]},
-  {m:'Julio',    entries:[{d:'07 jul',p:'Melissa Martínez'},{d:'21 jul',p:'Roberto González'},{d:'28 jul',p:'Roberto González'}]},
-  {m:'Agosto',   entries:[{d:'04 ago',p:'Melissa Martínez'},{d:'18 ago',p:'Melissa Martínez'}]},
-  {m:'Septiembre',entries:[{d:'01 sep',p:'Alberto Galeana'},{d:'15 sep',p:'Alberto Galeana'},{d:'29 sep',p:'Alberto Galeana'}]},
-  {m:'Octubre',  entries:[{d:'06 oct',p:'Roberto González'},{d:'20 oct',p:'Roberto González'}]},
-  {m:'Noviembre',entries:[{d:'03 nov',p:'Melissa Martínez'},{d:'17 nov',p:'Melissa Martínez'}]},
-  {m:'Diciembre',entries:[{d:'01 dic',p:'Alberto Galeana'},{d:'15 dic',p:'Alberto Galeana'},{d:'29 dic',p:'Alberto Galeana'}]},
-  {m:'Enero',    entries:[{d:'05 ene',p:'Alberto Galeana'},{d:'19 ene',p:'Melissa Martínez'}]},
-  {m:'Febrero',  entries:[{d:'02 feb',p:'Roberto González'},{d:'16 feb',p:'Roberto González'}]},
-];
-
-const ufl = document.getElementById('ufu-layout');
-const ufcmCol = document.createElement('div');
-ufcmCol.innerHTML = '<div class="ufu-col-header pink">🌸 UFCM — Cáncer de Mama</div>';
-const ufuCol = document.createElement('div');
-ufuCol.innerHTML = '<div class="ufu-col-header blue">🔵 UFU — Urooncología</div>';
-
-ufcmData.forEach((mg,i) => {
-  const g1 = document.createElement('div');
-  g1.className = 'ufu-month-group pink-b';
-  g1.innerHTML = `<div class="ufu-month-label pink-c">${mg.m}</div>`;
-  mg.entries.forEach(e => {
-    g1.innerHTML += `<div class="ufu-entry"><span class="ufu-date-badge pink-c">${e.d}</span><span>${e.p}</span></div>`;
-  });
-  ufcmCol.appendChild(g1);
-
-  const uM = ufuData[i];
-  const g2 = document.createElement('div');
-  g2.className = 'ufu-month-group blue-b';
-  g2.innerHTML = `<div class="ufu-month-label blue-c">${uM.m}</div>`;
-  uM.entries.forEach(e => {
-    g2.innerHTML += `<div class="ufu-entry"><span class="ufu-date-badge blue-c">${e.d}</span><span>${e.p}</span></div>`;
-  });
-  ufuCol.appendChild(g2);
-});
-ufl.appendChild(ufcmCol);
-ufl.appendChild(ufuCol);
 
 // ══════════════════════════════════════════
 // CALENDAR
 // ══════════════════════════════════════════
-const holidays = {
+const congresses = [
+  {"name":"ASCO Annual Meeting 2026","short":"ASCO 2026","start":"2026-05-29","end":"2026-06-02","location":"Chicago, EUA","url":"https://www.asco.org/annual-meeting"},
+  {"name":"ESMO Gastrointestinal Cancers Congress 2026","short":"ESMO GI 2026","start":"2026-07-01","end":"2026-07-04","location":"Múnich, Alemania","url":"https://www.esmo.org/meeting-calendar/esmo-gastrointestinal-cancers-congress-2026/"},
+  {"name":"ESMO Congress 2026","short":"ESMO 2026","start":"2026-10-23","end":"2026-10-27","location":"Madrid, España","url":"https://www.esmo.org/meeting-calendar/esmo-congress-2026/exhibition"},
+  {"name":"44.º Congreso Nacional de Oncología y 13.º Internacional SMeO","short":"SMeO 2026","start":"2026-11-04","end":"2026-11-07","location":"Guadalajara, México","url":"https://www.smeo2026.mx/"},
+  {"name":"ESMO Asia Congress 2026","short":"ESMO Asia 2026","start":"2026-12-04","end":"2026-12-06","location":"Singapur","url":"https://www.esmo.org/meeting-calendar/esmo-asia-congress-2026"},
+  {"name":"San Antonio Breast Cancer Symposium 2026","short":"SABCS 2026","start":"2026-12-08","end":"2026-12-11","location":"San Antonio, EUA","url":"https://sabcs.org/"},
+  {"name":"ASH Annual Meeting & Exposition 2026","short":"ASH 2026","start":"2026-12-12","end":"2026-12-15","location":"Nueva Orleans, EUA","url":"https://www.hematology.org/Meetings/Annual-Meeting/Schedule-and-Program/Schedule-at-a-Glance"},
+  {"name":"ESMO Immuno-Oncology & Advanced Therapies Congress 2026","short":"ESMO IO 2026","start":"2026-12-14","end":"2026-12-16","location":"Londres, Reino Unido","url":"https://www.esmo.org/meeting-calendar/esmo-immuno-oncology-advanced-therapies-congress-2026/practical-information"},
+  {"name":"ESMO Genitourinary Cancers Asia 2027","short":"ESMO GU Asia 2027","start":"2027-01-15","end":"2027-01-17","location":"Hong Kong, China","url":"https://www.esmo.org/meeting-calendar/esmo-genitourinary-cancers-asia-2027"},
+  {"name":"ASCO Gastrointestinal Cancers Symposium 2027","short":"ASCO GI 2027","start":"2027-01-21","end":"2027-01-23","location":"San Francisco, EUA","url":"https://www.asco.org/gi/registration-hotels"},
+  {"name":"ASCO Genitourinary Cancers Symposium 2027","short":"ASCO GU 2027","start":"2027-02-11","end":"2027-02-13","location":"San Francisco, EUA","url":"https://www.asco.org/gu/exhibitors/exhibit-gu"},
+  {"name":"IASLC Targeted Therapies of Lung Cancer 2027","short":"IASLC TTLC 2027","start":"2027-02-17","end":"2027-02-20","location":"Huntington Beach, EUA","url":"https://conferences.iaslc.org/e/ttlc27/page/commercial-support"},
+  {"name":"ESMO Targeted Anticancer Therapies Congress 2027","short":"ESMO TAT 2027","start":"2027-02-22","end":"2027-02-24","location":"París, Francia","url":"https://www.esmo.org/meeting-calendar/esmo-targeted-anticancer-therapies-congress-2027"}
+]
+;
+// Service-calendar markers retained separately from meeting dates.
+const serviceDays = {
   '2026-03-16':'holiday-yellow','2026-03-30':'holiday-green','2026-03-31':'holiday-green',
   '2026-04-01':'holiday-green','2026-04-02':'holiday-yellow','2026-04-03':'holiday-yellow',
   '2026-04-04':'holiday-yellow','2026-05-01':'holiday-yellow','2026-05-05':'holiday-yellow',
-  '2026-05-10':'holiday-yellow',
-  '2026-05-29':'congress-asco','2026-05-30':'congress-asco','2026-05-31':'congress-asco',
-  '2026-06-01':'congress-asco','2026-06-02':'congress-asco',
-  '2026-06-11':'holiday-yellow','2026-09-16':'holiday-yellow','2026-10-12':'holiday-yellow',
-  '2026-10-23':'congress-blue','2026-10-24':'congress-blue','2026-10-25':'congress-blue',
-  '2026-10-26':'congress-blue','2026-10-27':'congress-blue','2026-10-28':'congress-blue',
-  '2026-11-02':'holiday-yellow',
-  '2026-11-04':'congress-orange','2026-11-05':'congress-orange','2026-11-06':'congress-orange','2026-11-07':'congress-orange',
-  '2026-11-16':'holiday-yellow',
+  '2026-05-10':'holiday-yellow','2026-06-11':'holiday-yellow','2026-09-16':'holiday-yellow',
+  '2026-10-12':'holiday-yellow','2026-11-02':'holiday-yellow','2026-11-16':'holiday-yellow',
   '2026-12-24':'holiday-yellow','2026-12-25':'holiday-yellow','2026-12-31':'holiday-yellow',
-  '2027-01-01':'holiday-yellow',
+  '2027-01-01':'holiday-yellow'
 };
-const calMonths=[
-  {y:2026,mo:2,n:'Marzo 2026'},{y:2026,mo:3,n:'Abril 2026'},{y:2026,mo:4,n:'Mayo 2026'},
-  {y:2026,mo:5,n:'Junio 2026'},{y:2026,mo:6,n:'Julio 2026'},{y:2026,mo:7,n:'Agosto 2026'},
-  {y:2026,mo:8,n:'Sep 2026'},{y:2026,mo:9,n:'Oct 2026'},{y:2026,mo:10,n:'Nov 2026'},
-  {y:2026,mo:11,n:'Dic 2026'},{y:2027,mo:0,n:'Enero 2027'},{y:2027,mo:1,n:'Feb 2027'},
-];
-const cg = document.getElementById('cal-grid');
-calMonths.forEach(cm => {
-  const div = document.createElement('div');
-  div.className = 'cal-month';
-  const fd = new Date(cm.y,cm.mo,1).getDay();
-  const dim = new Date(cm.y,cm.mo+1,0).getDate();
-  let h = `<div class="cal-month-name">${cm.n}</div>
-  <div class="cal-days-header">${['Do','Lu','Ma','Mi','Ju','Vi','Sa'].map(d=>`<div class="cal-day-label">${d}</div>`).join('')}</div>
-  <div class="cal-days">`;
-  for(let i=0;i<fd;i++) h+=`<div class="cal-day"></div>`;
-  for(let d=1;d<=dim;d++){
-    const ds=`${cm.y}-${String(cm.mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const dow=new Date(cm.y,cm.mo,d).getDay();
-    let cls='cal-day'+(dow===0||dow===6?' weekend':'');
-    if(holidays[ds]) cls+=' '+holidays[ds];
-    h+=`<div class="${cls}">${d}</div>`;
+const calendarEvents = congresses.filter(e=>e.start>='2026-03-01'&&e.end<'2027-02-28');
+function meetingsOn(date) { return calendarEvents.filter(e=>e.start<=date&&e.end>=date); }
+function congressRows(events) {
+  return events.map(e=>`<div class="congress-row" data-congress="${escapeAcad(e.short)}"><div><a href="${escapeAcad(e.url)}" target="_blank" rel="noopener noreferrer">${escapeAcad(e.name)}</a><div class="congress-date">${escapeAcad(rolesRange(e))} · ${escapeAcad(e.location)}</div></div></div>`).join('');
+}
+function showCongressDay(date) {
+  const panel=document.getElementById('cal-selected');
+  panel.hidden=false;
+  panel.innerHTML=`<strong>${escapeAcad(rolesDate(date))}</strong>${congressRows(meetingsOn(date))}`;
+}
+function calendarMonth(month) {
+  const [year,mo]=month.month.split('-').map(Number);
+  const first=new Date(Date.UTC(year,mo-1,1)).getUTCDay();
+  const days=new Date(Date.UTC(year,mo,0)).getUTCDate();
+  let html=`<div class="cal-month" data-month="${month.month}"><div class="cal-month-name">${escapeAcad(month.label)}</div><div class="cal-days-header">${['Do','Lu','Ma','Mi','Ju','Vi','Sa'].map(d=>`<div class="cal-day-label">${d}</div>`).join('')}</div><div class="cal-days">${'<div class="cal-day"></div>'.repeat(first)}`;
+  for(let day=1;day<=days;day++){
+    const date=`${month.month}-${String(day).padStart(2,'0')}`;
+    const events=meetingsOn(date);
+    const dow=new Date(Date.UTC(year,mo-1,day)).getUTCDay();
+    const cls=`cal-day ${dow===0||dow===6?'weekend ':''}${serviceDays[date]||''}${events.length?' congress-event':''}`;
+    const title=events.map(e=>e.short).join(' · ');
+    const current=date===acadToday()?' aria-current="date"':'';
+    html+=events.length?`<button type="button" class="${cls}" data-date="${date}" title="${escapeAcad(title)}" aria-label="${escapeAcad(rolesDate(date)+' · '+title)}"${current} onclick="showCongressDay('${date}')">${day}</button>`:`<div class="${cls}"${current}>${day}</div>`;
   }
-  h+='</div>';
-  div.innerHTML=h;
-  cg.appendChild(div);
-});
+  return html+'</div></div>';
+}
+function renderCalendar() {
+  const month=rolesMonth(), today=acadToday();
+  const future=rolesData.floor.filter(m=>m.month>=month).map(calendarMonth).join('');
+  const past=rolesData.floor.filter(m=>m.month<month).map(calendarMonth).join('');
+  document.getElementById('cal-grid').innerHTML=future;
+  const list=document.getElementById('congress-events');
+  list.innerHTML=`<div id="cal-selected" class="cal-selected" aria-live="polite" hidden></div>
+    <h3 class="congress-list-title">Próximas reuniones</h3><div class="congress-events">${congressRows(calendarEvents.filter(e=>e.end>=today))||'<p class="acad-empty">No hay reuniones pendientes en este periodo.</p>'}</div>
+    ${archiveHtml(`<div class="cal-grid">${past}</div><div class="congress-events">${congressRows(calendarEvents.filter(e=>e.end<today))}</div>`,'Meses y reuniones anteriores')}`;
+}
+document.addEventListener('DOMContentLoaded',renderCalendar);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderCalendar();});
+
 
 // ═══════════ DIRECTORIO JS ═══════════
 const dirData = {
@@ -1320,12 +2647,12 @@ const dirData = {
        {l:'Celular',v:'66 2229 8640'},
        {l:'Cédula profesional',v:'12659247 — UAG'},
      ], copy:'César Adolfo Nieves Pérez | Cédula profesional: 12659247 (UAG)'},
-    {name:'Lenny Nadia Gallardo Alvado', type:'resident',
+    {name:'Lenny Nadia Gallardo Alvarado', type:'resident',
      fields:[
        {l:'Correo',v:'<a href="mailto:dra.ngallardoal@gmail.com">dra.ngallardoal@gmail.com</a>'},
        {l:'Celular',v:'55 3702 1118'},
        {l:'Cédula profesional',v:'7177073 — Univ. de Cochabamba'},
-     ], copy:'Lenny Nadia Gallardo Alvado | Cédula profesional: 7177073 (Univ. de Cochabamba)'},
+     ], copy:'Lenny Nadia Gallardo Alvarado | Cédula profesional: 7177073 (Univ. de Cochabamba)'},
     {name:'Abel Estuardo Pérez Mijangos', type:'resident',
      fields:[
        {l:'Correo',v:'<a href="mailto:aeperezmed@gmail.com">aeperezmed@gmail.com</a>'},
@@ -1514,239 +2841,1534 @@ buildDir();
 
 // ═══════════ ACADÉMICO JS ═══════════
 const modules = [
-  {title: "Introducción y actividades transversales", rows: [
-    {"date": "03 mar 2026", "day": "Mar", "type": "seminario", "sem": "Introducción al curso", "ponente": "Cecilia Ximénez Camilli, Luis Carlos Zambrano Amastha, Francisco Guadarrama Conzuelo", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "04 mar 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": true, "asign": "", "note": "Taller para entrega de malas noticias (psicología) · 9:00–10:30 am"},
-    {"date": "05 mar 2026", "day": "Jue", "type": "especial", "note": "Taller de oncogeriatría (Dra. Patricia Navarrete) · 10:00 am"},
-    {"date": "10 mar 2026", "day": "Mar", "type": "seminario", "sem": "Radiooncología I: principios y generalidades", "ponente": "Equipo de radiooncología", "pato": "Patología", "pato_asign": "", "pato_cancelled": true},
-    {"date": "11 mar 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": true, "asign": "", "note": "Estadística 1"},
-    {"date": "17 mar 2026", "day": "Mar", "type": "seminario", "sem": "Urgencias oncológicas", "ponente": "Melissa Martínez Márquez", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "18 mar 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": true, "asign": "", "note": "Estadística 2"},
-    {"date": "19 mar 2026", "day": "Jue", "type": "especial", "note": "Programa \"Te acompañamos\" · 1:00–2:00 pm"},
-    {"date": "24 mar 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico en sarcomas de tejidos blandos y óseos", "ponente": "Francisco Guadarrama Conzuelo", "pato": "Patología", "pato_asign": "Alberto Galeana Pavón", "pato_cancelled": false},
-    {"date": "25 mar 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Eduardo Gutiérrez León", "note": "Radiooncología II: RT en urgencias · 10:00 am"},
-    {"date": "27 mar 2026", "day": "Vie", "type": "examen", "exam": "Examen: Radiooncología y urgencias"},
-  ]},
-  {title: "Módulo 1: Tumores de Tórax", rows: [
-    {"date": "31 mar 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico en CPCNP metastásico", "ponente": "Cecilia Ximénez Camilli", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "01 abr 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Lenny Nadia Gallardo Alvado", "note": ""},
-    {"date": "07 abr 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico de cáncer de células pequeñas pulmonar metastásico", "ponente": "Alberto Galeana Pavón", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "08 abr 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Abel Estuardo Pérez Mijangos", "note": ""},
-    {"date": "14 abr 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico de mesotelioma avanzado", "ponente": "Roberto González Salazar", "pato": "Patología", "pato_asign": "Melissa Martínez Márquez", "pato_cancelled": false},
-    {"date": "15 abr 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Roberto González Salazar", "note": ""},
-    {"date": "21 abr 2026", "day": "Mar", "type": "seminario", "sem": "Apoptosis y vías de muerte celular aplicado a cáncer de pulmón", "ponente": "Eduardo Gutiérrez León", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "22 abr 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Melissa Martínez Márquez", "note": ""},
-    {"date": "24 abr 2026", "day": "Vie", "type": "examen", "exam": "Examen: Tumores de tórax"},
-    {"date": "28 abr 2026", "day": "Mar", "type": "seminario", "sem": "Transición epitelio–mesénquima aplicado al cáncer de pulmón y su relación con EGFR mutado", "ponente": "Jorge Hernández Félix", "pato": "Patología", "pato_asign": "Eduardo Gutiérrez León", "pato_cancelled": false},
-    {"date": "29 abr 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Jorge Hernández Félix", "note": ""},
-  ]},
-  {title: "Módulo 2: Tumores de cabeza y cuello", rows: [
-    {"date": "05 may 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento de inducción y adyuvancia: tumores de cavidad oral y orofaringe", "ponente": "Juan Carlos Núñez Hernández", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "06 may 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Alberto Galeana Pavón", "note": ""},
-    {"date": "12 may 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico en tumores de cabeza y cuello metastásicos", "ponente": "Luis Carlos Zambrano Amastha", "pato": "Patología", "pato_asign": "Jorge Hernández Félix", "pato_cancelled": false},
-    {"date": "13 may 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Lenny Nadia Gallardo Alvado", "note": ""},
-    {"date": "19 may 2026", "day": "Mar", "type": "seminario", "sem": "Microambiente tumoral e inmunidad antitumoral en tumores de cabeza y cuello", "ponente": "Lenny Nadia Gallardo Alvado", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "20 may 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Roberto González Salazar", "note": ""},
-    {"date": "26 may 2026", "day": "Mar", "type": "seminario", "sem": "Protooncogenes con aplicación a tumores de cabeza y cuello asociados a VPH", "ponente": "Abel Estuardo Pérez Mijangos", "pato": "Patología", "pato_asign": "Lenny Nadia Gallardo Alvado", "pato_cancelled": false},
-    {"date": "27 may 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Eduardo Gutiérrez León", "note": ""},
-    {"date": "29 may 2026", "day": "Vie", "type": "examen", "exam": "Examen: Tumores de cabeza y cuello"},
-  ]},
-  {title: "Módulo 3: Cáncer de mama", rows: [
-    {"date": "02 jun 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico de cáncer de mama localizado y localmente avanzado RH+/HER2−", "ponente": "Brenda Jiménez Franco", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "03 jun 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Melissa Martínez Márquez", "note": ""},
-    {"date": "09 jun 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico de cáncer de mama avanzado RH+/HER2−", "ponente": "Roberto González Salazar", "pato": "Patología", "pato_asign": "César Nieves Pérez", "pato_cancelled": false},
-    {"date": "10 jun 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Alberto Galeana Pavón", "note": ""},
-    {"date": "16 jun 2026", "day": "Mar", "type": "seminario", "sem": "Ciclo celular y señalización del eje ER–Cyclin D–CDK4/6–RB aplicado a cáncer de mama", "ponente": "César Nieves Pérez", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "17 jun 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "César Nieves Pérez", "note": ""},
-    {"date": "23 jun 2026", "day": "Mar", "type": "seminario", "sem": "Radioterapia en cáncer de mama localizado / localmente avanzado", "ponente": "Equipo de radiooncología", "pato": "Patología", "pato_asign": "Abel Estuardo Pérez Mijangos", "pato_cancelled": false},
-    {"date": "24 jun 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Lenny Nadia Gallardo Alvado", "note": ""},
-    {"date": "30 jun 2026", "day": "Mar", "type": "seminario", "sem": "Vía ER–PI3K–AKT–mTOR aplicado a cáncer de mama", "ponente": "Eduardo Gutiérrez León", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "01 jul 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Eduardo Gutiérrez León", "note": ""},
-    {"date": "03 jul 2026", "day": "Vie", "type": "examen", "exam": "Examen: Cáncer de mama RH+/HER2−"},
-    {"date": "07 jul 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico de cáncer de mama localizado y localmente avanzado HER2+", "ponente": "Alberto Galeana Pavón", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "08 jul 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Jorge Hernández Félix", "note": ""},
-    {"date": "14 jul 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico de cáncer de mama avanzado HER2+", "ponente": "Melissa Martínez Márquez", "pato": "Patología", "pato_asign": "Alberto Galeana Pavón", "pato_cancelled": false},
-    {"date": "15 jul 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Eduardo Gutiérrez León", "note": ""},
-    {"date": "21 jul 2026", "day": "Mar", "type": "seminario", "sem": "Receptores tirosina-quinasa y señalización oncogénica enfocado a HER2", "ponente": "Jorge Hernández Félix", "pato": "Patología", "pato_asign": "Roberto González Salazar", "pato_cancelled": false},
-    {"date": "22 jul 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Abel Estuardo Pérez Mijangos", "note": ""},
-    {"date": "28 jul 2026", "day": "Mar", "type": "seminario", "sem": "Inmunología tumoral y anticuerpos conjugados", "ponente": "Lenny Nadia Gallardo Alvado", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "29 jul 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Roberto González Salazar", "note": ""},
-    {"date": "04 ago 2026", "day": "Mar", "type": "seminario", "sem": "Amplificación génica y adicción oncogénica", "ponente": "Abel Estuardo Pérez Mijangos", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "05 ago 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "César Nieves Pérez", "note": ""},
-    {"date": "07 ago 2026", "day": "Vie", "type": "examen", "exam": "Examen: Cáncer de mama HER2+"},
-    {"date": "11 ago 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico de cáncer de mama localizado y localmente avanzado TNBC", "ponente": "Juan Carlos Núñez Hernández", "pato": "Patología", "pato_asign": "Melissa Martínez Márquez", "pato_cancelled": false},
-    {"date": "12 ago 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Lenny Nadia Gallardo Alvado", "note": ""},
-    {"date": "18 ago 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico de cáncer de mama avanzado TNBC", "ponente": "Cecilia Ximénez Camilli", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "19 ago 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Melissa Martínez Márquez", "note": ""},
-    {"date": "25 ago 2026", "day": "Mar", "type": "seminario", "sem": "Defectos en reparación del ADN y recombinación homóloga (HRD) aplicado a cáncer de mama", "ponente": "Jorge Hernández Félix", "pato": "Patología", "pato_asign": "Eduardo Gutiérrez León", "pato_cancelled": false},
-    {"date": "26 ago 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Alberto Galeana Pavón", "note": ""},
-    {"date": "28 ago 2026", "day": "Vie", "type": "examen", "exam": "Examen: Cáncer de mama TNBC"},
-  ]},
-  {title: "Módulo 4: Gastrointestinales", rows: [
-    {"date": "01 sep 2026", "day": "Mar", "type": "seminario", "sem": "Cáncer de esófago localmente avanzado", "ponente": "Francisco Guadarrama Conzuelo", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "02 sep 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Eduardo Gutiérrez León", "note": ""},
-    {"date": "08 sep 2026", "day": "Mar", "type": "seminario", "sem": "Cáncer gástrico localmente avanzado", "ponente": "Roberto González Salazar", "pato": "Patología", "pato_asign": "Jorge Hernández Félix", "pato_cancelled": false},
-    {"date": "09 sep 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Abel Estuardo Pérez Mijangos", "note": ""},
-    {"date": "15 sep 2026", "day": "Mar", "type": "seminario", "sem": "Cáncer de vía biliar avanzado", "ponente": "Melissa Martínez Márquez", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "16 sep 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Jorge Hernández Félix", "note": ""},
-    {"date": "22 sep 2026", "day": "Mar", "type": "seminario", "sem": "Metaplasia, displasia y reprogramación epitelial aplicado a cáncer gastrointestinal", "ponente": "César Nieves Pérez", "pato": "Patología", "pato_asign": "César Nieves Pérez", "pato_cancelled": false},
-    {"date": "23 sep 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Melissa Martínez Márquez", "note": ""},
-    {"date": "29 sep 2026", "day": "Mar", "type": "seminario", "sem": "Inestabilidad genómica y reparación del ADN (biomarcadores: CPS, TMB, MSI) aplicado a tumores gastrointestinales", "ponente": "Abel Estuardo Pérez Mijangos", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "30 sep 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Roberto González Salazar", "note": ""},
-    {"date": "02 oct 2026", "day": "Vie", "type": "examen", "exam": "Examen: Tubo digestivo alto"},
-    {"date": "06 oct 2026", "day": "Mar", "type": "seminario", "sem": "Carcinogénesis multietapa: secuencia adenoma–carcinoma y vía RAS–RAF–MAPK", "ponente": "Lenny Nadia Gallardo Alvado", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "07 oct 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "César Nieves Pérez", "note": ""},
-    {"date": "13 oct 2026", "day": "Mar", "type": "seminario", "sem": "Cáncer de colon: tratamiento sistémico perioperatorio", "ponente": "Luis Carlos Zambrano Amastha", "pato": "Patología", "pato_asign": "Lenny Nadia Gallardo Alvado", "pato_cancelled": false},
-    {"date": "14 oct 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Jorge Hernández Félix", "note": ""},
-    {"date": "20 oct 2026", "day": "Mar", "type": "seminario", "sem": "Cáncer de colon avanzado: tratamiento sistémico", "ponente": "Brenda Jiménez Franco", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "21 oct 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Abel Estuardo Pérez Mijangos", "note": ""},
-    {"date": "27 oct 2026", "day": "Mar", "type": "seminario", "sem": "Neoadyuvancia en cáncer de recto localizado y localmente avanzado", "ponente": "Alberto Galeana Pavón", "pato": "Patología", "pato_asign": "Abel Estuardo Pérez Mijangos", "pato_cancelled": false},
-    {"date": "28 oct 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "César Nieves Pérez", "note": ""},
-    {"date": "30 oct 2026", "day": "Vie", "type": "examen", "exam": "Examen: Cáncer de colon, recto y páncreas"},
-    {"date": "03 nov 2026", "day": "Mar", "type": "especial", "note": "SMeO — Congreso Nacional (Guadalajara) · sin sesión académica"},
-    {"date": "04 nov 2026", "day": "Mié", "type": "especial", "note": "SMeO — Congreso Nacional (Guadalajara) · sin sesión académica"},
-    {"date": "10 nov 2026", "day": "Mar", "type": "seminario", "sem": "Terapia locorregional en cáncer de hígado", "ponente": "Dr. Gabutti", "pato": "Patología", "pato_asign": "Roberto González Salazar", "pato_cancelled": false},
-    {"date": "11 nov 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Melissa Martínez Márquez", "note": ""},
-    {"date": "17 nov 2026", "day": "Mar", "type": "seminario", "sem": "Cáncer de páncreas localmente avanzado: tratamiento sistémico", "ponente": "Roberto González Salazar", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "18 nov 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Alberto Galeana Pavón", "note": ""},
-    {"date": "24 nov 2026", "day": "Mar", "type": "seminario", "sem": "Cáncer de páncreas avanzado: tratamiento sistémico", "ponente": "Eduardo Gutiérrez León", "pato": "Patología", "pato_asign": "Melissa Martínez Márquez", "pato_cancelled": false},
-    {"date": "25 nov 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Eduardo Gutiérrez León", "note": ""},
-    {"date": "01 dic 2026", "day": "Mar", "type": "seminario", "sem": "Tratamiento sistémico en hepatocarcinoma BCLC B y C (incluye indicaciones de trasplante de hígado)", "ponente": "Jorge Hernández Félix", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "02 dic 2026", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "César Nieves Pérez", "note": ""},
-    {"date": "08 dic 2026", "day": "Mar", "type": "seminario", "sem": "Melanoma avanzado", "ponente": "César Nieves Pérez", "pato": "Patología", "pato_asign": "Melissa Martínez Márquez", "pato_cancelled": false},
-    {"date": "09 dic 2026", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Abel Estuardo Pérez Mijangos", "note": ""},
-    {"date": "11 dic 2026", "day": "Vie", "type": "examen", "exam": "Examen: Cáncer de colon, recto y páncreas · hepatocarcinoma"},
-    {"date": "16 dic 2026", "day": "Mié", "type": "especial", "note": "Tratamiento sistémico en tumores de SNC · Lenny Nadia Gallardo Alvado"},
-    {"date": "29 dic 2026", "day": "Mar", "type": "especial", "note": "Festivos de fin de año"},
-  ]},
-  {title: "Módulo 5: Uro-Oncología", rows: [
-    {"date": "12 ene 2027", "day": "Mar", "type": "seminario", "sem": "Cáncer de próstata resistente a la castración: tratamiento sistémico", "ponente": "Alberto Galeana Pavón", "pato": "Patología", "pato_asign": "Jorge Hernández Félix", "pato_cancelled": false},
-    {"date": "13 ene 2027", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Alberto Galeana Pavón", "note": ""},
-    {"date": "19 ene 2027", "day": "Mar", "type": "seminario", "sem": "Tumor germinal no seminoma EC III: tratamiento sistémico y quirúrgico", "ponente": "Abel Estuardo Pérez Mijangos", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "20 ene 2027", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "César Nieves Pérez", "note": ""},
-    {"date": "26 ene 2027", "day": "Mar", "type": "seminario", "sem": "Cáncer renal de células claras en enfermedad avanzada: tratamiento sistémico", "ponente": "Melissa Martínez Márquez", "pato": "Patología", "pato_asign": "César Nieves Pérez", "pato_cancelled": false},
-    {"date": "27 ene 2027", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Eduardo Gutiérrez León", "note": ""},
-    {"date": "29 ene 2027", "day": "Vie", "type": "examen", "exam": "Examen: Uro-oncología"},
-  ]},
-  {title: "Módulo 6: Gineco-Oncología", rows: [
-    {"date": "02 feb 2027", "day": "Mar", "type": "seminario", "sem": "Cáncer de endometrio avanzado: tratamiento sistémico", "ponente": "Eduardo Gutiérrez León", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "03 feb 2027", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "Roberto González Salazar", "note": ""},
-    {"date": "09 feb 2027", "day": "Mar", "type": "seminario", "sem": "CaCU avanzado: tratamiento sistémico", "ponente": "César Nieves Pérez", "pato": "Patología", "pato_asign": "Lenny Nadia Gallardo Alvado", "pato_cancelled": false},
-    {"date": "10 feb 2027", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Abel Estuardo Pérez Mijangos", "note": ""},
-    {"date": "16 feb 2027", "day": "Mar", "type": "seminario", "sem": "Cáncer de ovario: tratamiento sistémico perioperatorio", "ponente": "Lenny Nadia Gallardo Alvado", "pato": "", "pato_asign": "", "pato_cancelled": false},
-    {"date": "17 feb 2027", "day": "Mié", "type": "biblio", "biblio": "Tarea", "cancelled": false, "asign": "César Nieves Pérez", "note": ""},
-    {"date": "23 feb 2027", "day": "Mar", "type": "seminario", "sem": "Neoplasia trofoblástica gestacional", "ponente": "Abel Estuardo Pérez Mijangos", "pato": "Patología", "pato_asign": "Alberto Galeana Pavón", "pato_cancelled": false},
-    {"date": "24 feb 2027", "day": "Mié", "type": "biblio", "biblio": "Sesión bibliográfica", "cancelled": false, "asign": "Melissa Martínez Márquez", "note": ""},
-    {"date": "26 feb 2027", "day": "Vie", "type": "examen", "exam": "Examen: Gineco-oncología"},
-  ]},
+  {
+    "title": "Introducción y actividades transversales",
+    "rows": [
+      {
+        "iso": "2026-03-03",
+        "sourceRow": 4,
+        "type": "seminario",
+        "title": "Introducción al curso",
+        "people": "Cecilia Ximénez Camilli, Luis Carlos Zambrano Amastha, Francisco Ángel Guadarrama Conzuelo",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-03-04",
+        "sourceRow": 5,
+        "type": "especial",
+        "title": "Taller para la entrega de malas noticias (psicología)",
+        "people": "",
+        "time": "9:00–10:30 a. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-03-04",
+        "sourceRow": 5,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "",
+        "time": "9:00 a. m.",
+        "cancelled": true,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-03-10",
+        "sourceRow": 6,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "",
+        "time": "9:00 a. m.",
+        "cancelled": true,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-03-10",
+        "sourceRow": 6,
+        "type": "seminario",
+        "title": "Radiooncología I: principios y generalidades",
+        "people": "",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-03-11",
+        "sourceRow": 7,
+        "type": "especial",
+        "title": "Estadística 1",
+        "people": "",
+        "time": "9:00 a. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-03-11",
+        "sourceRow": 7,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "",
+        "time": "9:00 a. m.",
+        "cancelled": true,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-03-17",
+        "sourceRow": 8,
+        "type": "seminario",
+        "title": "Urgencias oncológicas",
+        "people": "Melissa Nefertiti Martínez Márquez",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-03-18",
+        "sourceRow": 9,
+        "type": "especial",
+        "title": "Estadística 2",
+        "people": "",
+        "time": "9:00 a. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-03-18",
+        "sourceRow": 9,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "",
+        "time": "9:00 a. m.",
+        "cancelled": true,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-03-19",
+        "sourceRow": 10,
+        "type": "especial",
+        "title": "Taller de oncogeriatría",
+        "people": "Dra. Paty Navarrete",
+        "time": "10:00 a. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-03-24",
+        "sourceRow": 11,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-03-24",
+        "sourceRow": 11,
+        "type": "seminario",
+        "title": "Radiooncología II: radioterapia en urgencias",
+        "people": "Dra. Christian Flores",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-03-25",
+        "sourceRow": 12,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Eduardo Gutiérrez León · César Adolfo Nieves Pérez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-03-26",
+        "sourceRow": 13,
+        "type": "especial",
+        "title": "Te acompañamos",
+        "people": "",
+        "time": "1:00–2:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-03-27",
+        "sourceRow": 14,
+        "type": "examen",
+        "title": "Examen de radiooncología y urgencias",
+        "people": "",
+        "time": "",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "title": "Módulo 1: Tumores de tórax",
+    "rows": [
+      {
+        "iso": "2026-03-31",
+        "sourceRow": 16,
+        "type": "seminario",
+        "title": "Avances en investigación de ciencias básicas",
+        "people": "Dr. Zentella",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-04-01",
+        "sourceRow": 17,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Lenny Nadia Gallardo Alvarado · Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-04-07",
+        "sourceRow": 18,
+        "type": "seminario",
+        "title": "Tratamiento sistémico del cáncer pulmonar de células pequeñas metastásico",
+        "people": "Alberto Galeana Pavón",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-04-08",
+        "sourceRow": 19,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Abel Estuardo Pérez Mijangos · Jorge Humberto Hernández Félix",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-04-14",
+        "sourceRow": 20,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Melissa Nefertiti Martínez Márquez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-04-14",
+        "sourceRow": 20,
+        "type": "seminario",
+        "title": "Tratamiento sistémico del mesotelioma avanzado",
+        "people": "Roberto González Salazar",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-04-15",
+        "sourceRow": 21,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Roberto González Salazar · Eduardo Gutiérrez León",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-04-21",
+        "sourceRow": 22,
+        "type": "seminario",
+        "title": "Apoptosis y vías de muerte celular aplicadas al cáncer de pulmón",
+        "people": "Eduardo Gutiérrez León",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-04-22",
+        "sourceRow": 23,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Melissa Nefertiti Martínez Márquez · Lenny Nadia Gallardo Alvarado",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-04-28",
+        "sourceRow": 24,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Eduardo Gutiérrez León",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-04-28",
+        "sourceRow": 24,
+        "type": "seminario",
+        "title": "Transición epitelio-mesénquima aplicada al cáncer de pulmón y su relación con EGFR mutado",
+        "people": "Jorge Humberto Hernández Félix",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-04-29",
+        "sourceRow": 25,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Jorge Humberto Hernández Félix · César Adolfo Nieves Pérez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-04-30",
+        "sourceRow": 26,
+        "type": "especial",
+        "title": "Te acompañamos",
+        "people": "",
+        "time": "1:00–2:00 p. m.",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "title": "Módulo 2: Tumores de cabeza y cuello",
+    "rows": [
+      {
+        "iso": "2026-05-05",
+        "sourceRow": 28,
+        "type": "especial",
+        "title": "Día festivo",
+        "people": "",
+        "time": "",
+        "note": ""
+      },
+      {
+        "iso": "2026-05-06",
+        "sourceRow": 29,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Alberto Galeana Pavón · Lenny Nadia Gallardo Alvarado",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-05-08",
+        "sourceRow": 30,
+        "type": "examen",
+        "title": "Examen de tumores de tórax",
+        "people": "",
+        "time": "",
+        "note": ""
+      },
+      {
+        "iso": "2026-05-12",
+        "sourceRow": 31,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Jorge Humberto Hernández Félix",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-05-12",
+        "sourceRow": 31,
+        "type": "seminario",
+        "title": "Cuidados paliativos",
+        "people": "Dra. Paola García",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-05-13",
+        "sourceRow": 32,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Roberto González Salazar · Abel Estuardo Pérez Mijangos",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-05-19",
+        "sourceRow": 33,
+        "type": "seminario",
+        "title": "Tratamiento de inducción y adyuvancia en tumores de cavidad oral y orofaringe",
+        "people": "Juan Carlos Núñez Hernández",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-05-20",
+        "sourceRow": 34,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Roberto González Salazar · Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-05-26",
+        "sourceRow": 35,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Lenny Nadia Gallardo Alvarado",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-05-26",
+        "sourceRow": 35,
+        "type": "seminario",
+        "title": "Microambiente tumoral e inmunidad antitumoral en tumores de cabeza y cuello",
+        "people": "Lenny Nadia Gallardo Alvarado",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-05-27",
+        "sourceRow": 36,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Eduardo Gutiérrez León · Jorge Humberto Hernández Félix",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-06-02",
+        "sourceRow": 37,
+        "type": "especial",
+        "title": "Sin seminario: ASCO",
+        "people": "",
+        "time": "",
+        "note": ""
+      },
+      {
+        "iso": "2026-06-03",
+        "sourceRow": 38,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Melissa Nefertiti Martínez Márquez · Jorge Humberto Hernández Félix",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      }
+    ]
+  },
+  {
+    "title": "Módulo 3: Cáncer de mama",
+    "rows": [
+      {
+        "iso": "2026-04-09",
+        "sourceRow": 70,
+        "type": "examen",
+        "title": "Examen de cáncer de mama triple negativo y HER2+",
+        "people": "",
+        "time": "",
+        "note": "Fecha por confirmar: el archivo indica 9 de abril de 2026, aunque esta evaluación aparece en el bloque de septiembre."
+      },
+      {
+        "iso": "2026-05-29",
+        "sourceRow": 44,
+        "type": "examen",
+        "title": "Examen de tumores de cabeza y cuello",
+        "people": "",
+        "time": "",
+        "note": ""
+      },
+      {
+        "iso": "2026-06-09",
+        "sourceRow": 40,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "César Adolfo Nieves Pérez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-06-09",
+        "sourceRow": 40,
+        "type": "seminario",
+        "title": "Protooncogenes: aplicación a tumores de cabeza y cuello asociados al VPH",
+        "people": "Abel Estuardo Pérez Mijangos",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-06-10",
+        "sourceRow": 41,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Alberto Galeana Pavón · Abel Estuardo Pérez Mijangos",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": "La participación de Abel Estuardo Pérez Mijangos se pospuso."
+      },
+      {
+        "iso": "2026-06-16",
+        "sourceRow": 42,
+        "type": "seminario",
+        "title": "Tratamiento sistémico del cáncer de mama localizado y localmente avanzado RH+/HER2−",
+        "people": "Brenda Jiménez Franco",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-06-17",
+        "sourceRow": 43,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "César Adolfo Nieves Pérez · Lenny Nadia Gallardo Alvarado",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-06-23",
+        "sourceRow": 45,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Abel Estuardo Pérez Mijangos",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-06-23",
+        "sourceRow": 45,
+        "type": "seminario",
+        "title": "Tratamiento sistémico del cáncer de mama avanzado RH+/HER2−",
+        "people": "Roberto González Salazar",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-06-24",
+        "sourceRow": 46,
+        "type": "tarea",
+        "title": "Tarea especial",
+        "people": "Eduardo Gutiérrez León · Roberto González Salazar",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-06-25",
+        "sourceRow": 47,
+        "type": "especial",
+        "title": "Radioterapia en cáncer de mama localizado y localmente avanzado",
+        "people": "Dra. Christian Flores",
+        "time": "",
+        "note": ""
+      },
+      {
+        "iso": "2026-06-30",
+        "sourceRow": 48,
+        "type": "seminario",
+        "title": "Ciclo celular y señalización del eje ER–ciclina D–CDK4/6–RB aplicados al cáncer de mama",
+        "people": "César Adolfo Nieves Pérez",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-07-01",
+        "sourceRow": 49,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Abel Estuardo Pérez Mijangos · Melissa Nefertiti Martínez Márquez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-07-07",
+        "sourceRow": 51,
+        "type": "seminario",
+        "title": "Vía ER–PI3K–AKT–mTOR aplicada al cáncer de mama",
+        "people": "Eduardo Gutiérrez León",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-07-08",
+        "sourceRow": 52,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Lenny Nadia Gallardo Alvarado · Abel Estuardo Pérez Mijangos",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-07-14",
+        "sourceRow": 53,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-07-14",
+        "sourceRow": 53,
+        "type": "especial",
+        "title": "Seminario suspendido",
+        "people": "",
+        "time": "",
+        "note": ""
+      },
+      {
+        "iso": "2026-07-15",
+        "sourceRow": 54,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Eduardo Gutiérrez León · César Adolfo Nieves Pérez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-07-21",
+        "sourceRow": 55,
+        "type": "seminario",
+        "title": "Tratamiento sistémico del cáncer de mama avanzado HER2+",
+        "people": "Melissa Nefertiti Martínez Márquez",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-07-22",
+        "sourceRow": 56,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Lenny Nadia Gallardo Alvarado · Melissa Nefertiti Martínez Márquez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-07-28",
+        "sourceRow": 55,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Roberto González Salazar",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-07-28",
+        "sourceRow": 57,
+        "type": "seminario",
+        "title": "Receptores tirosina cinasa y señalización oncogénica enfocada en HER2",
+        "people": "Jorge Humberto Hernández Félix",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-07-29",
+        "sourceRow": 58,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Roberto González Salazar · Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-08-04",
+        "sourceRow": 59,
+        "type": "seminario",
+        "title": "Células madre tumorales: mecanismos de metástasis, resistencia y terapias dirigidas con conjugados anticuerpo-fármaco",
+        "people": "Lenny Nadia Gallardo Alvarado",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-08-05",
+        "sourceRow": 60,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "César Adolfo Nieves Pérez · Roberto González Salazar",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-08-11",
+        "sourceRow": 62,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Melissa Nefertiti Martínez Márquez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-08-11",
+        "sourceRow": 62,
+        "type": "seminario",
+        "title": "Amplificación génica y adicción oncogénica",
+        "people": "Abel Estuardo Pérez Mijangos",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-08-12",
+        "sourceRow": 63,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Lenny Nadia Gallardo Alvarado · Abel Estuardo Pérez Mijangos",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-08-18",
+        "sourceRow": 64,
+        "type": "seminario",
+        "title": "Tratamiento sistémico del cáncer de mama localizado y localmente avanzado HER2+",
+        "people": "Alberto Galeana Pavón",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-08-19",
+        "sourceRow": 65,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Melissa Nefertiti Martínez Márquez · Jorge Humberto Hernández Félix",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-08-25",
+        "sourceRow": 66,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Melissa Nefertiti Martínez Márquez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-08-25",
+        "sourceRow": 66,
+        "type": "seminario",
+        "title": "Tratamiento sistémico del cáncer de mama triple negativo avanzado",
+        "people": "Cecilia Ximénez Camilli",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-08-26",
+        "sourceRow": 67,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Alberto Galeana Pavón · Roberto González Salazar",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-09-01",
+        "sourceRow": 68,
+        "type": "seminario",
+        "title": "Defectos en la reparación del ADN y recombinación homóloga (HRD) aplicados al cáncer de mama",
+        "people": "Jorge Humberto Hernández Félix",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-09-02",
+        "sourceRow": 69,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Eduardo Gutiérrez León · Lenny Nadia Gallardo Alvarado",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      }
+    ]
+  },
+  {
+    "title": "Módulo 4: Tumores gastrointestinales",
+    "rows": [
+      {
+        "iso": "2026-09-08",
+        "sourceRow": 72,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Jorge Humberto Hernández Félix",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-09-08",
+        "sourceRow": 72,
+        "type": "seminario",
+        "title": "Cáncer de esófago localmente avanzado",
+        "people": "Francisco Ángel Guadarrama Conzuelo",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-09-09",
+        "sourceRow": 73,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Abel Estuardo Pérez Mijangos · Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-09-15",
+        "sourceRow": 74,
+        "type": "seminario",
+        "title": "Cáncer gástrico localmente avanzado",
+        "people": "Roberto González Salazar",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-09-16",
+        "sourceRow": 75,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "César Adolfo Nieves Pérez · Eduardo Gutiérrez León",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Artículo de elección libre; enviarlo por correo con dos días de anticipación."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2026-09-22",
+        "sourceRow": 76,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "César Adolfo Nieves Pérez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-09-22",
+        "sourceRow": 76,
+        "type": "seminario",
+        "title": "Cáncer de vía biliar avanzado",
+        "people": "Melissa Nefertiti Martínez Márquez",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-09-23",
+        "sourceRow": 77,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Lenny Nadia Gallardo Alvarado · Abel Estuardo Pérez Mijangos",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-09-29",
+        "sourceRow": 78,
+        "type": "seminario",
+        "title": "Inestabilidad genómica y reparación del ADN aplicadas a tumores gastrointestinales; biomarcadores, incluido CPS",
+        "people": "Abel Estuardo Pérez Mijangos",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-09-30",
+        "sourceRow": 79,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Melissa Nefertiti Martínez Márquez · César Adolfo Nieves Pérez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Artículo de elección libre; enviarlo por correo con dos días de anticipación."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2026-10-06",
+        "sourceRow": 81,
+        "type": "seminario",
+        "title": "Metaplasia, displasia y reprogramación epitelial aplicadas al cáncer gastrointestinal",
+        "people": "César Adolfo Nieves Pérez",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-10-07",
+        "sourceRow": 82,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Jorge Humberto Hernández Félix · Melissa Nefertiti Martínez Márquez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-10-13",
+        "sourceRow": 83,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Roberto González Salazar",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-10-13",
+        "sourceRow": 83,
+        "type": "seminario",
+        "title": "Carcinogénesis multietapa: secuencia adenoma–carcinoma y vía RAS–RAF–MAPK",
+        "people": "Lenny Nadia Gallardo Alvarado",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-10-14",
+        "sourceRow": 84,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "César Adolfo Nieves Pérez · Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Artículo de elección libre; enviarlo por correo con dos días de anticipación."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2026-10-20",
+        "sourceRow": 85,
+        "type": "seminario",
+        "title": "Medicina nuclear aplicada a tumores neuroendocrinos",
+        "people": "Dr. Rodrigo",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-10-21",
+        "sourceRow": 86,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Analy Mora · Eduardo Gutiérrez León",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-10-27",
+        "sourceRow": 87,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Abel Estuardo Pérez Mijangos",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-10-27",
+        "sourceRow": 87,
+        "type": "seminario",
+        "title": "Cáncer de colon: tratamiento sistémico perioperatorio",
+        "people": "Luis Carlos Zambrano Amastha",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-10-28",
+        "sourceRow": 88,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Jorge Humberto Hernández Félix · Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Artículo de elección libre; enviarlo por correo con dos días de anticipación."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2026-11-03",
+        "sourceRow": 90,
+        "type": "especial",
+        "title": "SMEO",
+        "people": "",
+        "time": "",
+        "note": ""
+      },
+      {
+        "iso": "2026-11-04",
+        "sourceRow": 91,
+        "type": "especial",
+        "title": "SMEO",
+        "people": "",
+        "time": "",
+        "note": ""
+      },
+      {
+        "iso": "2026-11-10",
+        "sourceRow": 93,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Roberto González Salazar",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-11-10",
+        "sourceRow": 93,
+        "type": "seminario",
+        "title": "Terapia locorregional en cáncer de hígado",
+        "people": "Dr. Gabutti",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-11-11",
+        "sourceRow": 94,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Melissa Nefertiti Martínez Márquez · Roberto González Salazar",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-11-12",
+        "sourceRow": 95,
+        "type": "especial",
+        "title": "Presentación de protocolo",
+        "people": "Haydée Verduzco",
+        "time": "1:00 p. m.",
+        "note": "Auditorio confirmado."
+      },
+      {
+        "iso": "2026-11-17",
+        "sourceRow": 96,
+        "type": "seminario",
+        "title": "Neoadyuvancia en cáncer de recto localizado y localmente avanzado",
+        "people": "Alberto Galeana Pavón",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-11-18",
+        "sourceRow": 97,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Eduardo Gutiérrez León · Abel Estuardo Pérez Mijangos",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Artículo de elección libre; enviarlo por correo con dos días de anticipación."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2026-11-24",
+        "sourceRow": 98,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Lenny Nadia Gallardo Alvarado",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-11-24",
+        "sourceRow": 98,
+        "type": "seminario",
+        "title": "Medicina nuclear aplicada a tumores neuroendocrinos",
+        "people": "Dr. Rodrigo",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-11-25",
+        "sourceRow": 99,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "César Adolfo Nieves Pérez · Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2026-12-01",
+        "sourceRow": 100,
+        "type": "seminario",
+        "title": "Cáncer de páncreas localmente avanzado: tratamiento sistémico",
+        "people": "Roberto González Salazar",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-12-02",
+        "sourceRow": 101,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Melissa Nefertiti Martínez Márquez · Lenny Nadia Gallardo Alvarado",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Artículo de elección libre; enviarlo por correo con dos días de anticipación."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2026-12-08",
+        "sourceRow": 102,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Melissa Nefertiti Martínez Márquez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Revisión de patología: diagnóstico diferencial entre hepatocarcinoma y angiosarcoma hepático; interpretación de la elevación de AFP."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2026-12-09",
+        "sourceRow": 103,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Abel Estuardo Pérez Mijangos · Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "¿El uso de carboplatino frente a cisplatino modifica la eficacia de la inmunoterapia? Fundamento fisiopatológico.",
+          "Tema tentativo: diagnóstico diferencial de lesiones con captación en PET sin correlato morfológico."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2026-12-09",
+        "sourceRow": 103,
+        "type": "seminario",
+        "title": "Tratamiento sistémico del hepatocarcinoma BCLC B y C; indicaciones de trasplante de hígado si el tiempo lo permite",
+        "people": "Jorge Humberto Hernández Félix",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-12-11",
+        "sourceRow": 104,
+        "type": "examen",
+        "title": "Examen de oncología gastrointestinal",
+        "people": "",
+        "time": "",
+        "note": ""
+      },
+      {
+        "iso": "2026-12-15",
+        "sourceRow": 105,
+        "type": "seminario",
+        "title": "Melanoma avanzado",
+        "people": "César Adolfo Nieves Pérez",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2026-12-16",
+        "sourceRow": 106,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Jorge Humberto Hernández Félix · Eduardo Gutiérrez León",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Artículo de elección libre; enviarlo por correo con dos días de anticipación."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2026-12-29",
+        "sourceRow": 109,
+        "type": "especial",
+        "title": "Días festivos de fin de año",
+        "people": "",
+        "time": "",
+        "note": ""
+      },
+      {
+        "iso": "2027-01-05",
+        "sourceRow": 111,
+        "type": "seminario",
+        "title": "Cáncer de páncreas avanzado: tratamiento sistémico",
+        "people": "Eduardo Gutiérrez León",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2027-01-12",
+        "sourceRow": 113,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "César Adolfo Nieves Pérez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": "Tema: tumor gigante, presentado en Mayéutica el 11 de mayo de 2026."
+      },
+      {
+        "iso": "2027-01-12",
+        "sourceRow": 113,
+        "type": "seminario",
+        "title": "Tratamiento sistémico de los gliomas de bajo grado",
+        "people": "Lenny Nadia Gallardo Alvarado",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2027-01-13",
+        "sourceRow": 114,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "César Adolfo Nieves Pérez · Jorge Humberto Hernández Félix",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Artículo de elección libre; enviarlo por correo con dos días de anticipación."
+        ],
+        "note": ""
+      }
+    ]
+  },
+  {
+    "title": "Módulo 5: Urooncología",
+    "rows": [
+      {
+        "iso": "2027-01-19",
+        "sourceRow": 116,
+        "type": "seminario",
+        "title": "Cáncer renal de células claras avanzado: tratamiento sistémico",
+        "people": "Melissa Nefertiti Martínez Márquez",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2027-01-20",
+        "sourceRow": 117,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Melissa Nefertiti Martínez Márquez · Roberto González Salazar",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Incidencia y manejo de la esofagitis por radioterapia de mama.",
+          "¿Qué proporción de los cánceres diagnosticados se cura?"
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2027-01-26",
+        "sourceRow": 118,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Jorge Humberto Hernández Félix",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2027-01-26",
+        "sourceRow": 118,
+        "type": "seminario",
+        "title": "Tumor germinal no seminomatoso en estadio clínico III: tratamiento sistémico y quirúrgico",
+        "people": "Abel Estuardo Pérez Mijangos",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2027-01-27",
+        "sourceRow": 119,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "César Adolfo Nieves Pérez · Lenny Nadia Gallardo Alvarado",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Artículo de elección libre; enviarlo por correo con dos días de anticipación."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2027-02-02",
+        "sourceRow": 120,
+        "type": "seminario",
+        "title": "Cáncer de próstata resistente a la castración: tratamiento sistémico",
+        "people": "Alberto Galeana Pavón",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2027-02-03",
+        "sourceRow": 121,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Roberto González Salazar · Eduardo Gutiérrez León",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Evidencia del beneficio de la inmunoterapia adyuvante iniciada después de las 12 semanas posoperatorias.",
+          "Factores de riesgo de los tumores germinales primarios mediastinales."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2027-02-05",
+        "sourceRow": 122,
+        "type": "examen",
+        "title": "Examen de urooncología",
+        "people": "",
+        "time": "",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "title": "Módulo 6: Ginecooncología",
+    "rows": [
+      {
+        "iso": "2027-02-09",
+        "sourceRow": 124,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Lenny Nadia Gallardo Alvarado",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2027-02-09",
+        "sourceRow": 124,
+        "type": "seminario",
+        "title": "Cáncer de endometrio avanzado: tratamiento sistémico",
+        "people": "Eduardo Gutiérrez León",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2027-02-10",
+        "sourceRow": 125,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Abel Estuardo Pérez Mijangos · Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Artículo de elección libre; enviarlo por correo con dos días de anticipación."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2027-02-16",
+        "sourceRow": 126,
+        "type": "seminario",
+        "title": "Cáncer de cuello uterino avanzado: tratamiento sistémico",
+        "people": "César Adolfo Nieves Pérez",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2027-02-17",
+        "sourceRow": 127,
+        "type": "tarea",
+        "title": "Tarea",
+        "people": "Roberto González Salazar · Jorge Humberto Hernández Félix",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Radioterapia frente a cistectomía en cáncer urotelial de vejiga con invasión muscular localizado.",
+          "Tema por definir."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2027-02-23",
+        "sourceRow": 128,
+        "type": "patologia",
+        "title": "Sesión de patología",
+        "people": "Alberto Galeana Pavón",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [],
+        "note": ""
+      },
+      {
+        "iso": "2027-02-23",
+        "sourceRow": 128,
+        "type": "seminario",
+        "title": "Cáncer de ovario: tratamiento sistémico perioperatorio",
+        "people": "Lenny Nadia Gallardo Alvarado",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2027-02-24",
+        "sourceRow": 129,
+        "type": "biblio",
+        "title": "Sesión bibliográfica",
+        "people": "Melissa Nefertiti Martínez Márquez · César Adolfo Nieves Pérez",
+        "time": "9:00 a. m.",
+        "cancelled": false,
+        "topics": [
+          "Artículo de elección libre; enviarlo por correo con dos días de anticipación."
+        ],
+        "note": ""
+      },
+      {
+        "iso": "2027-02-25",
+        "sourceRow": 129,
+        "type": "seminario",
+        "title": "Neoplasia trofoblástica gestacional",
+        "people": "Abel Estuardo Pérez Mijangos",
+        "time": "1:00 p. m.",
+        "note": ""
+      },
+      {
+        "iso": "2027-02-26",
+        "sourceRow": 130,
+        "type": "examen",
+        "title": "Examen de ginecooncología",
+        "people": "",
+        "time": "",
+        "note": ""
+      }
+    ]
+  }
 ];
 
-function badgeHtml(tipo) {
-  if (!tipo) return '';
-  if (tipo==='EXAMEN') return '<span class="badge badge-examen">⚠️ Examen</span>';
-  if (tipo==='Bibliográfica') return '<span class="badge badge-bib">📚 Bibliográfica</span>';
-  if (tipo==='Tarea') return '<span class="badge badge-tarea">✏️ Tarea</span>';
-  if (tipo==='Patología') return '<span class="badge badge-pato">🔬 Patología</span>';
-  return '';
+let acadView = 'upcoming';
+function acadToday() {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date());
+  const part = type => parts.find(p => p.type === type).value;
+  return `${part('year')}-${part('month')}-${part('day')}`;
 }
-
+function escapeAcad(value) {
+  return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function setAcadView(view) {
+  acadView = view === 'past' ? 'past' : 'upcoming';
+  buildAcad();
+}
 function buildAcad() {
   const c = document.getElementById('acad-container');
   if (!c) return;
-
-  const dayLabel = {Mar:'Martes', Mié:'Miércoles', Jue:'Jueves', Vie:'Viernes'};
-  const dayClass = {Mar:'day-mar', Mié:'day-mie', Jue:'day-jue', Vie:'day-vie'};
-
-  modules.forEach(mod => {
+  const today = acadToday();
+  c.replaceChildren();
+  for (const view of ['upcoming','past']) {
+    const button = document.getElementById(`acad-${view}`);
+    button.classList.toggle('active', acadView === view);
+    button.setAttribute('aria-pressed', String(acadView === view));
+  }
+  const filtered = modules.map(mod => ({...mod, rows: mod.rows.filter(r => acadView === 'past' ? r.iso < today : r.iso >= today)})).filter(mod => mod.rows.length);
+  const count = filtered.reduce((n,mod) => n + mod.rows.length, 0);
+  if (!count) {
+    c.innerHTML = `<p class="acad-empty">${acadView === 'past' ? 'Todavía no hay actividades pasadas.' : 'No hay próximas actividades programadas. Puedes consultar las actividades pasadas.'}</p>`;
+    return;
+  }
+  const labels = {seminario:'🎓 Seminario',patologia:'🔬 Patología',biblio:'📖 Bibliográfica',tarea:'📝 Tarea',examen:'Examen',especial:'Actividad especial'};
+  const classes = {seminario:'badge-sem',patologia:'badge-pato',biblio:'badge-bib',tarea:'badge-tarea',examen:'badge-examen',especial:'badge-esp'};
+  const fmt = new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeZone:'UTC'});
+  const weekday = new Intl.DateTimeFormat('es-MX',{weekday:'long',timeZone:'UTC'});
+  filtered.forEach(mod => {
     const wrap = document.createElement('div');
     wrap.className = 'acad-module';
-
-    const rows = mod.rows.map(r => {
-      const isExam    = r.type === 'examen';
-      const isSem     = r.type === 'seminario';
-      const isBiblio  = r.type === 'biblio';
-      const isEsp     = r.type === 'especial';
-
-      const dayBadge = r.day
-        ? `<span class="day-badge ${dayClass[r.day]||''}">${dayLabel[r.day]||r.day}</span>`
-        : '';
-
-      let semCell = '';
-      let actCell = '';
-      let asignCell = '';
-      let rowClass = '';
-
-      if (isExam) {
-        rowClass = 'acad-row-exam';
-        semCell = `<strong>${r.exam}</strong>`;
-        actCell = '<span class="badge-examen">⚠️ Examen</span>';
-        asignCell = '';
-      } else if (isSem) {
-        // Seminario: siempre martes 1 pm
-        semCell = r.sem
-          ? `<div class="sem-text">${r.sem}</div>`
-          : '<span style="color:#9ca3af;font-style:italic">Por definir</span>';
-        const ponenteHtml = r.ponente
-          ? `<div style="font-size:11.5px;color:#374151;margin-top:4px">👤 ${r.ponente}</div>`
-          : '';
-        actCell = '<span class="badge-sem">🎓 Seminario · 1:00 pm</span>';
-        asignCell = ponenteHtml;
-        if (r.pato) {
-          // Patología es actividad SEPARADA a las 9:00 am con ponente distinto
-          const patoCancelBadge = r.pato_cancelled
-            ? ' <span class="badge-cancel">🚫 Cancelada</span>' : '';
-          actCell = `<div style="padding-bottom:6px;margin-bottom:6px;border-bottom:2px solid #e5e7eb">
-            <span style="font-size:10.5px;font-weight:700;color:#64748b;letter-spacing:.04em;display:block;margin-bottom:3px">9:00 AM</span>
-            <span class="badge-pato">🔬 Sesión de patología</span>${patoCancelBadge}
-          </div>
-          <div>
-            <span style="font-size:10.5px;font-weight:700;color:#64748b;letter-spacing:.04em;display:block;margin-bottom:3px">1:00 PM</span>
-            <span class="badge-sem">🎓 Seminario</span>
-          </div>`;
-          const patoAsignHtml = (r.pato_asign && !r.pato_cancelled)
-            ? `<div style="padding-bottom:6px;margin-bottom:6px;border-bottom:2px solid #e5e7eb;min-height:36px"><span style="font-size:11px;color:#374151">🔬 ${r.pato_asign}</span></div>`
-            : `<div style="padding-bottom:6px;margin-bottom:6px;border-bottom:2px solid #e5e7eb;min-height:36px"><span style="font-size:11px;color:#9ca3af;font-style:italic">—</span></div>`;
-          asignCell = patoAsignHtml + (r.ponente ? `<div><span style="font-size:11px;color:#374151">🎓 ${r.ponente}</span></div>` : '');
-        }
-      } else if (isBiblio) {
-        const cancelBadge = r.cancelled ? ' <span class="badge-cancel">🚫 Cancelada</span>' : '';
-        const isBib = r.biblio === 'Sesión bibliográfica';
-        const badge = isBib
-          ? `<span class="badge-bib">📖 Sesión bibliográfica · 9:00 am</span>${cancelBadge}`
-          : `<span class="badge-tarea">📝 Tarea · 9:00 am</span>${cancelBadge}`;
-        actCell = badge;
-        asignCell = (!r.cancelled && r.asign) ? r.asign : '';
-        if (r.note) {
-          semCell = `<span style="font-size:11.5px;font-style:italic;color:#374151">${r.note}</span>`;
-        }
-      } else if (isEsp) {
-        actCell = '<span class="badge-esp">📌 Actividad especial</span>';
-        semCell = `<span style="font-size:11.5px;color:#374151">${r.note||''}</span>`;
-      }
-
-      return `<tr class="${rowClass}">
-        <td class="acad-date">${dayBadge}<br><span style="font-size:11px;color:#6b7280">${r.date}</span></td>
-        <td>${semCell}</td>
-        <td>${actCell}</td>
-        <td>${asignCell}</td>
-      </tr>`;
-    }).join('');
-
-    wrap.innerHTML = `
-      <div class="acad-module-title">${mod.title}</div>
-      <table class="acad-table">
-        <thead><tr>
-          <th style="min-width:100px">Día</th>
-          <th>Contenido</th>
-          <th style="min-width:195px">Tipo de actividad</th>
-          <th style="min-width:140px">Asignado a</th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
-      </table>`;
+    wrap.innerHTML = `<div class="acad-module-title">${escapeAcad(mod.title)}</div>
+      <div class="acad-scroll"><table class="acad-table"><thead><tr>
+      <th>Fecha</th><th>Contenido</th><th>Tipo de actividad</th><th>Ponentes</th>
+      </tr></thead><tbody>${mod.rows.map(r => {
+        const d = new Date(`${r.iso}T12:00:00Z`);
+        const topics = (r.topics || []).map((topic,i) => {
+          const people = r.people.split(' · ');
+          const who = r.topics.length > 1 ? `${people[i] || ''}: ` : '';
+          return `<div class="acad-topic">${escapeAcad(who + topic)}</div>`;
+        }).join('');
+        return `<tr class="${r.type === 'examen' ? 'acad-row-exam' : ''} ${r.iso === today ? 'acad-today' : ''}">
+          <td class="acad-date"><span class="day-badge">${escapeAcad(weekday.format(d))}</span><br><time datetime="${r.iso}">${escapeAcad(fmt.format(d))}</time>${r.iso === today ? '<span class="acad-status">Hoy</span>' : ''}</td>
+          <td><strong>${escapeAcad(r.title)}</strong>${topics}${r.note ? `<div class="acad-topic">${escapeAcad(r.note)}</div>` : ''}</td>
+          <td><span class="${classes[r.type]}">${labels[r.type]}</span>${r.time ? `<div class="acad-topic">${escapeAcad(r.time)}</div>` : ''}${r.cancelled ? '<span class="badge-cancel">Cancelada</span>' : ''}</td>
+          <td>${escapeAcad(r.people) || '—'}</td></tr>`;
+      }).join('')}</tbody></table></div>`;
     c.appendChild(wrap);
   });
 }
 buildAcad();
+// Re-evaluate the date when returning to a tab left open overnight.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) buildAcad(); });
+setInterval(buildAcad, 60000);
+
 
 </script>
 <script>
