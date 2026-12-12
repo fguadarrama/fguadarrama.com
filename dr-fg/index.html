@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeebde">
+  <title>Dr. Francisco Guadarrama · Aurora</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=cobalt-1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&amp;family=Cormorant+Upright:wght@300;400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Jost:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=close-frame-review-4">
+  <link rel="stylesheet" href="bar.css?v=svg-brand-6">
+  <link rel="stylesheet" href="fonts.css?v=close-frame-review-4">
+  <link rel="stylesheet" href="word-typography.css?v=close-frame-review-4">
+  <script src="presets/movement-cool.js?v=1" defer></script>
+  <script src="presets/current-bar-style.js?v=1" defer></script>
+  <script src="shader.js?v=close-frame-review-4" defer></script>
+  <script src="motion-envelope.js?v=close-frame-review-4" defer></script>
+  <script src="aurora.js?v=close-frame-review-4" defer></script>
+  <script src="demo.js?v=close-frame-review-4" defer></script>
+  <script src="bar.js?v=close-frame-review-4" defer></script>
+  <script src="word-typography.js?v=svg-brand-6" defer></script>
+  <script src="section-navigation.js?v=close-frame-review-4" defer></script>
+  <script src="motion-debug.js?v=close-review-2" defer></script>
+</head>
+<body>
+  <main class="stage" aria-label="Fondo aurora animado en marfil, azul difuso y azul intenso">
+    <canvas id="aurora" aria-hidden="true"></canvas>
+    <img id="reference" src="assets/reference.jpg" width="1344" height="756" alt="Imagen estática original de referencia" hidden>
+  </main>
+  <header class="masthead" id="masthead" data-typography="">
+    <a class="brand" href="#inicio" aria-label="Dr. Francisco Guadarrama, volver al inicio"><img class="brand-mark" src="assets/logo-horizontal-white.svg" width="303.88" height="125.62" alt="Dr. Francisco Guadarrama"></a>
+    <h1 class="doctor-name"><a href="#inicio"><img class="specialty-mark" src="assets/specialty-white.svg" width="380.62" height="38.88" alt="Oncología y medicina interna"></a></h1>
+    <nav class="section-nav" aria-label="Navegación principal">
+      <a href="#tratamientos"><span class="bar-word" data-word="treatments">Tratamientos</span></a>
+      <a href="#preguntas"><span class="bar-word" data-word="questions">Preguntas</span></a>
+      <a href="#acerca-de"><span class="bar-word" data-word="about-first">Acerca</span> <span class="bar-word" data-word="about-second">de</span></a>
+      <button type="button" data-booking><span class="bar-word" data-word="booking-first">Agendar</span> <span class="bar-word" data-word="booking-second">consulta</span></button>
+    </nav>
+  </header>
+  <div class="bar-scroll-scene" id="inicio" aria-hidden="true"></div>
+  <aside class="panel movement-panel" aria-label="Ajustes del movimiento">
+  <details class="panel-main" id="movement-drawer">
+    <summary class="drawer-handle" aria-label="Abrir o cerrar controles de movimiento"><span class="handle-label">Movimiento</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></summary>
+    <div class="settings">
+      <button type="button" id="restore-movement-cool" class="preset-button">Restaurar movement cool</button>
+      <label class="toggle-line"><input id="auto-motion" type="checkbox" role="switch" checked>Animación automática</label>
+      <div class="setting"><label for="speed">Velocidad</label><output for="speed" id="speed-value">1.00×</output><input id="speed" type="range" min="0" max="2" step="0.05" value="1"></div>
+      <div class="setting"><label for="scale">Escala</label><output for="scale" id="scale-value">1.20×</output><input id="scale" type="range" min="0.5" max="3" step="0.05" value="1.2"></div>
+      <div class="setting"><label for="noise">Ruido / grano</label><output for="noise" id="noise-value">0.00</output><input id="noise" type="range" min="0" max="0.5" step="0.01" value="0"></div>
+      <div class="setting"><label for="intensity">Amplitud del movimiento</label><output for="intensity" id="intensity-value">1.00×</output><input id="intensity" type="range" min="0" max="2" step="0.05" value="1"></div>
+      <div class="setting"><label for="direction">Dirección</label><select id="direction"><option value="organic">Orgánica (actual)</option value="0">→ Derecha</option><option value="45">↘ Abajo y derecha</option><option value="90">↓ Abajo</option><option value="135">↙ Abajo e izquierda</option><option value="180">← Izquierda</option><option value="225">↖ Arriba e izquierda</option><option value="270">↑ Arriba</option><option value="315">↗ Arriba y derecha</option><option value="custom">Ángulo libre</option></select></div>
+      <div class="setting"><label for="angle">Ángulo</label><output for="angle" id="angle-value">0°</output><input id="angle" type="range" min="0" max="360" step="1" value="0" disabled><small>0° derecha · 90° abajo · 180° izquierda · 270° arriba</small></div>
+      <div class="setting"><label for="transition">Transición de ajustes</label><output for="transition" id="transition-value">700 ms</output><input id="transition" type="range" min="0" max="2000" step="50" value="700"><small>En pausa, los ajustes se muestran al instante.</small></div>
+      <details class="control-section">
+        <summary>Componentes del movimiento <span aria-hidden="true">⌃</span></summary>
+        <div class="setting"><label class="toggle-line"><input id="deformation-on" type="checkbox" role="switch" checked>Deformación orgánica</label><output for="deformation" id="deformation-value">1.00×</output><input aria-label="Fuerza de la deformación" id="deformation" type="range" min="0" max="2" step="0.05" value="1"></div>
+        <div class="setting"><label class="toggle-line"><input id="drift-on" type="checkbox" role="switch" checked>Desplazamiento</label><output for="drift" id="drift-value">1.00×</output><input aria-label="Amplitud del desplazamiento" id="drift" type="range" min="0" max="2" step="0.05" value="1"></div>
+        <div class="setting"><label class="toggle-line"><input id="breathing-on" type="checkbox" role="switch" checked>Respiración</label><output for="breathing" id="breathing-value">1.00×</output><input aria-label="Amplitud de la respiración" id="breathing" type="range" min="0" max="2" step="0.05" value="1"><small>Expansión y contracción de las manchas de color.</small></div>
+      </details>
+      <details class="control-section" open>
+        <summary>Puntero <span aria-hidden="true">⌃</span></summary>
+        <label class="toggle-line"><input id="interactive" type="checkbox" role="switch">Seguir el puntero</label>
+        <div class="setting"><label for="pointerStrength">Fuerza del tracking</label><output for="pointerStrength" id="pointerStrength-value">1.00×</output><input id="pointerStrength" type="range" min="0" max="2" step="0.05" value="1"></div>
+        <div class="setting"><label for="pointerRadius">Radio de influencia</label><output for="pointerRadius" id="pointerRadius-value">38 %</output><input id="pointerRadius" type="range" min="0.1" max="1" step="0.01" value="0.38"></div>
+        <div class="setting"><label for="pointerSmoothing">Suavizado del seguimiento</label><output for="pointerSmoothing" id="pointerSmoothing-value">80 ms</output><input id="pointerSmoothing" type="range" min="0" max="800" step="10" value="80"><small>0 ms responde al instante; valores altos añaden inercia.</small></div>
+        <label class="toggle-line"><input id="pointer-invert" type="checkbox" role="switch">Invertir el efecto</label>
+      </details>
+      <fieldset><legend>Presencia de cada color</legend>
+        <div class="setting color-setting"><label class="color-label"><input id="ivory-on" type="checkbox" role="switch" checked>Marfil</label><output for="ivory" id="ivory-value">1.00×</output><input aria-label="Color marfil" id="ivory-color" type="color" value="#eeebde"><span class="color-code" id="ivory-code">#eeebde</span><input aria-label="Densidad de marfil" id="ivory" type="range" min="0.1" max="2" step="0.05" value="1"><small id="ivory-rgb">rgb(238, 235, 222)</small></div>
+        <div class="setting color-setting"><label class="color-label"><input id="pale-on" type="checkbox" role="switch" checked>Azul claro</label><output for="pale" id="pale-value">1.00×</output><input aria-label="Color azul claro" id="pale-color" type="color" value="#cbd9e3"><span class="color-code" id="pale-code">#cbd9e3</span><input aria-label="Densidad de azul claro" id="pale" type="range" min="0.1" max="2" step="0.05" value="1"></div>
+        <div class="setting color-setting"><label class="color-label"><input id="cobalt-on" type="checkbox" role="switch" checked>Azul intenso</label><output for="cobalt" id="cobalt-value">1.00×</output><input aria-label="Color azul intenso" id="cobalt-color" type="color" value="#073dac"><span class="color-code" id="cobalt-code">#073dac</span><input aria-label="Densidad de azul intenso" id="cobalt" type="range" min="0.1" max="2" step="0.05" value="1"></div>
+      </fieldset>
+      <button type="button" id="reset">Restablecer e ir al inicio</button>
+    </div>
+  <div class="controls" role="group" aria-label="Controles del fondo">
+    <button type="button" id="motion" aria-pressed="false"><span class="pause-icon" aria-hidden="true"></span><span id="motion-label">Pausar</span></button>
+    <span class="divider" aria-hidden="true"></span>
+    <button type="button" id="compare" aria-pressed="false">Ver original</button>
+  </div>
+  </details>
+  </aside>
+  <aside class="panel typography-panel" aria-label="Ajustes tipográficos de la barra">
+  <details class="panel-main" id="typography-drawer">
+    <summary class="drawer-handle" aria-label="Abrir o cerrar controles de tipografía"><span class="handle-label">Tipografía</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></summary>
+    <div class="settings">
+      <fieldset class="word-editor"><legend>Editar una palabra</legend>
+      <div class="word-choices"><button type="button" class="word-choice" data-word-target="treatments" aria-pressed="false" aria-label="Editar palabra Tratamientos">Tratamientos</button><button type="button" class="word-choice" data-word-target="questions" aria-pressed="false" aria-label="Editar palabra Preguntas">Preguntas</button><button type="button" class="word-choice" data-word-target="about-first" aria-pressed="false" aria-label="Editar palabra Acerca">Acerca</button><button type="button" class="word-choice" data-word-target="about-second" aria-pressed="false" aria-label="Editar palabra de">de</button><button type="button" class="word-choice" data-word-target="booking-first" aria-pressed="false" aria-label="Editar palabra Agendar">Agendar</button><button type="button" class="word-choice" data-word-target="booking-second" aria-pressed="false" aria-label="Editar palabra consulta">consulta</button></div>
+      <p id="word-selection" class="editor-note">Palabra seleccionada: Tratamientos</p>
+      <label class="toggle-line"><input id="word-custom" type="checkbox" role="switch">Personalizar esta palabra</label>
+      <div id="word-fields">
+        <details class="control-section"><summary>Fuente de esta palabra <span aria-hidden="true">⌃</span></summary><div class="font-choices"><label><input type="radio" name="word-font" value="inherit" checked><span>Del grupo</span></label><label><input type="radio" name="word-font" value="jost"><span>Jost</span></label><label><input type="radio" name="word-font" value="davinci"><span>TRJN DaVinci</span></label><label><input type="radio" name="word-font" value="cormorant"><span>Cormorant</span></label><label><input type="radio" name="word-font" value="upright"><span>Cormorant Upright</span></label><label><input type="radio" name="word-font" value="instrument"><span>Instrument Serif</span></label></div></details>
+<div class="setting"><label for="word-weight">Peso de la palabra</label><output for="word-weight" id="word-weight-value">350</output><input id="word-weight" type="range" min="100" max="900" step="1" value="350"></div>
+      <div class="setting" id="word-static-weight-field" hidden><label for="word-static-weight">Peso de la palabra</label><select id="word-static-weight"></select></div>
+<div class="setting"><label for="word-size">Tamaño de la palabra</label><output for="word-size" id="word-size-value">18</output><input id="word-size" type="range" min="8" max="64" step="1" value="18"></div><div class="setting"><label for="word-leading">Interlineado de la palabra</label><output for="word-leading" id="word-leading-value">1.2</output><input id="word-leading" type="range" min="0.8" max="2.2" step="0.05" value="1.2"></div><div class="setting"><label for="word-tracking">Interletraje de la palabra</label><output for="word-tracking" id="word-tracking-value">-0.02</output><input id="word-tracking" type="range" min="-0.08" max="0.2" step="0.005" value="-0.02"></div>
+      <label class="toggle-line"><input id="word-italic" type="checkbox" role="switch">Itálica</label>
+      <fieldset><legend>Sombra de esta palabra</legend><label class="toggle-line"><input id="word-shadow-on" type="checkbox" role="switch" checked>Activar sombra</label>
+      <div class="setting"><label for="word-shadow-color">Color de sombra de la palabra</label><input id="word-shadow-color" type="color" value="#10284f"></div>
+<div class="setting"><label for="word-shadow-opacity">Opacidad de sombra de la palabra</label><output for="word-shadow-opacity" id="word-shadow-opacity-value">0.35</output><input id="word-shadow-opacity" type="range" min="0" max="1" step="0.01" value="0.35"></div><div class="setting"><label for="word-shadow-x">Sombra horizontal de la palabra</label><output for="word-shadow-x" id="word-shadow-x-value">0</output><input id="word-shadow-x" type="range" min="-12" max="12" step="1" value="0"></div><div class="setting"><label for="word-shadow-y">Sombra vertical de la palabra</label><output for="word-shadow-y" id="word-shadow-y-value">1</output><input id="word-shadow-y" type="range" min="-12" max="12" step="1" value="1"></div><div class="setting"><label for="word-shadow-blur">Difuminado de sombra de la palabra</label><output for="word-shadow-blur" id="word-shadow-blur-value">8</output><input id="word-shadow-blur" type="range" min="0" max="30" step="1" value="8"></div>
+      </fieldset></div><button type="button" id="reset-word" class="preset-button">Restablecer esta palabra</button>
+      </fieldset>
+      <details class="control-section"><summary>Base de toda la barra <span aria-hidden="true">⌃</span></summary>
+<div class="setting"><label for="bar-weight">Peso</label><output id="bar-weight-value" for="bar-weight">350</output><input id="bar-weight" type="range" min="100" max="900" step="1" value="350"></div><div class="setting"><label for="bar-leading">Interlineado</label><output id="bar-leading-value" for="bar-leading">1.2</output><input id="bar-leading" type="range" min="0.8" max="2.2" step="0.05" value="1.2"></div><div class="setting"><label for="bar-tracking">Interletraje</label><output id="bar-tracking-value" for="bar-tracking">-0.02</output><input id="bar-tracking" type="range" min="-0.08" max="0.2" step="0.005" value="-0.02"></div><div class="setting"><label for="bar-name-size">Tamaño de la especialidad</label><output id="bar-name-size-value" for="bar-name-size">18</output><input id="bar-name-size" type="range" min="14" max="36" step="1" value="18"></div><div class="setting"><label for="bar-nav-size">Tamaño de las secciones</label><output id="bar-nav-size-value" for="bar-nav-size">16</output><input id="bar-nav-size" type="range" min="10" max="24" step="1" value="16"></div>
+    <label class="toggle-line"><input id="bar-uppercase" type="checkbox" role="switch" checked>Secciones en mayúsculas</label>
+    <fieldset><legend>Sombra del texto y del logo</legend>
+    <label class="toggle-line"><input id="bar-shadow-on" type="checkbox" role="switch" checked>Activar sombra</label>
+    <div class="setting"><label for="bar-shadow-color">Color de la sombra</label><input id="bar-shadow-color" type="color" value="#10284f"></div>
+<div class="setting"><label for="bar-shadow-opacity">Opacidad de la sombra</label><output id="bar-shadow-opacity-value" for="bar-shadow-opacity">0.35</output><input id="bar-shadow-opacity" type="range" min="0" max="1" step="0.01" value="0.35"></div><div class="setting"><label for="bar-shadow-x">Desplazamiento horizontal</label><output id="bar-shadow-x-value" for="bar-shadow-x">0</output><input id="bar-shadow-x" type="range" min="-12" max="12" step="1" value="0"></div><div class="setting"><label for="bar-shadow-y">Desplazamiento vertical</label><output id="bar-shadow-y-value" for="bar-shadow-y">1</output><input id="bar-shadow-y" type="range" min="-12" max="12" step="1" value="1"></div><div class="setting"><label for="bar-shadow-blur">Difuminado de la sombra</label><output id="bar-shadow-blur-value" for="bar-shadow-blur">8</output><input id="bar-shadow-blur" type="range" min="0" max="30" step="1" value="8"></div>
+    </fieldset><button type="button" id="reset-bar" class="preset-button">Restablecer tipografía</button></details>
+</div>
+  </details></aside>
+  <section class="inline-section" id="section-content" role="region" aria-labelledby="section-title" hidden inert>
+    <div class="section-heading-row"><h2 id="section-title" tabindex="-1"></h2><button type="button" id="close-section" aria-label="Cerrar sección"><span>Cerrar</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <div id="section-copy"></div>
+  </section>
+  <p id="status" class="status" role="status" hidden>Este navegador no puede mostrar la animación WebGL.</p>
+</body>
+</html>
