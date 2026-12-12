@@ -22,6 +22,24 @@
   function barFrames(){return [{transform:`translate3d(0,${innerHeight*.5}px,0)`},{transform:'translate3d(0,0px,0)'}];}
   function copyFrames(){return [{opacity:0,transform:reduced.matches?'translate3d(0,0,0)':'translate3d(0,8px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}];}
   const barMotion=header.animate(barFrames(),{duration:travelDuration,easing:travelEasing,fill:'both'});
+  // Identity and travel share one reversible set of clocks, including the slower
+  // return. Aligned SVG layers blend the original into the supplied heavier mark.
+  const identityMotions=[
+    ...header.querySelectorAll('.brand-white')
+  ].map(layer=>layer.animate([{opacity:0},{opacity:1}],{duration:travelDuration,easing:travelEasing,fill:'both'}));
+  identityMotions.push(header.querySelector('.brand-name').animate([
+    {opacity:1,transform:'translate3d(0,0,0)'},
+    {opacity:0,transform:reduced.matches?'translate3d(0,0,0)':'translate3d(-8px,0,0)'}
+  ],{duration:travelDuration,easing:travelEasing,fill:'both'}));
+  identityMotions.push(header.querySelector('.brand-original').animate([
+    {opacity:1},{opacity:0}
+  ],{duration:travelDuration,easing:travelEasing,fill:'both'}));
+  // Keep the circle's left edge and vertical axis anchored as it becomes compact.
+  // The original's ivory shadow fades with it; the compact white mark has none.
+  identityMotions.push(header.querySelector('.brand-symbol').animate([
+    {transform:'scale(1)'},{transform:'scale(.75)'}
+  ],{duration:travelDuration,easing:travelEasing,fill:'both'}));
+  identityMotions.forEach(animation=>{animation.pause();animation.currentTime=0;});
   const copyMotion=article.animate(copyFrames(),{duration:copyDuration,easing:copyEasing,fill:'both'});
   barMotion.pause();barMotion.currentTime=0;copyMotion.pause();copyMotion.currentTime=0;
   function record(state){
@@ -45,6 +63,9 @@
     animation.updatePlaybackRate((open?1:-1)*speed);animation.play();
     return animation.finished.catch(()=>{});
   }
+  function driveBar(open,animate,speed=1){
+    return Promise.all([barMotion,...identityMotions].map(animation=>drive(animation,open,travelDuration,animate,speed)));
+  }
   function updateExpanded(){
     triggers.forEach(trigger=>{
       const expanded=key(trigger)===requested;
@@ -62,10 +83,22 @@
     rendered=hash;
     article.dataset.section=hash;
     heading.textContent=triggerFor(hash).textContent.trim();
-    copy.replaceChildren(...[
+    if(hash==='#acerca-de'){
+      copy.tabIndex=0;
+      copy.setAttribute('role','region');
+      copy.setAttribute('aria-label','Biografía y enfoque del Dr. Guadarrama');
+      copy.replaceChildren(document.querySelector('#about-content').content.cloneNode(true));
+    }else{
+    for(const attribute of ['tabindex','role','aria-label'])copy.removeAttribute(attribute);
+    const prose=document.createElement('div');prose.className='section-prose';
+    prose.append(...[
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
       'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
     ].map(text=>{const paragraph=document.createElement('p');paragraph.textContent=text;return paragraph;}));
+    copy.replaceChildren(prose);
+    }
+    copy.scrollTop=0;
+    document.dispatchEvent(new CustomEvent('sectioncontentchange',{detail:{section:hash}}));
     article.scrollTop=0;syncTypography();
   }
   async function hideText(animate){
@@ -96,8 +129,9 @@
       if(drawer.id!=='paragraph-drawer'||!document.querySelector('#paragraph-preview')?.checked)drawer.open=false;
     });
     updateExpanded();record('moving-up');
+    const portraitReady=window.SectionPortrait?.prepare(hash)||Promise.resolve();
     const oldText=hideText(animate);
-    await Promise.all([oldText,drive(barMotion,true,travelDuration,animate&&!reduced.matches)]);
+    await Promise.all([oldText,driveBar(true,animate&&!reduced.matches),portraitReady]);
     if(token!==revision)return;
     article.hidden=true;resetTextEntry();renderText(hash);
     article.hidden=false;article.inert=false;article.style.pointerEvents='auto';
@@ -123,7 +157,7 @@
     // switching a still-decelerating background straight back to acceleration.
     const timing={duration:travelDuration};
     document.dispatchEvent(new CustomEvent('sectionreturntiming',{detail:timing}));
-    await drive(barMotion,false,travelDuration,animate&&!reduced.matches,travelDuration/timing.duration);
+    await driveBar(false,animate&&!reduced.matches,travelDuration/timing.duration);
     if(token!==revision)return;
     holdBackground(false);record('idle');
     if(focusTrigger)lastTrigger?.focus({preventScroll:true});
@@ -153,7 +187,7 @@
     header.dataset.reducedMotion=String(reduced.matches);
     ++revision;copyExit?.cancel();copyExit=null;copyMotion.effect.setKeyframes(copyFrames());
     const open=!!requested;
-    drive(barMotion,open,travelDuration,false);
+    driveBar(open,false);
     holdBackground(open);
     if(open){renderText(requested);article.hidden=false;article.inert=false;article.style.pointerEvents='auto';drive(copyMotion,true,copyDuration,false);record('open');}
     else{article.hidden=true;article.inert=true;drive(copyMotion,false,copyDuration,false);record('idle');}

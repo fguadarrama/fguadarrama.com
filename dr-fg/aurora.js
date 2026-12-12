@@ -26,6 +26,7 @@ window.createReferenceAurora = (canvas, options = {}) => {
   const paragraphResumeLead=1200;
   let paragraphPosition=0,paragraphTarget=0;
   let paragraphReturning=false;
+  let reportedParagraphMix=0;
   const paragraphMoving=()=>paragraphPosition!==paragraphTarget;
   const paragraphMix=()=> (1-Math.cos(Math.PI*paragraphPosition))/2;
   let transportTime=0, configTime=0;
@@ -138,6 +139,8 @@ window.createReferenceAurora = (canvas, options = {}) => {
     canvas.dataset.paragraphMix=amount.toFixed(5);
     canvas.dataset.paragraphPosition=paragraphPosition.toFixed(5);
     canvas.dataset.paragraphTarget=String(paragraphTarget);
+    if(reading||reportedParagraphMix!==amount)canvas.dispatchEvent(new CustomEvent('paragraphtransitionframe',{detail:{progress:amount,target:paragraphTarget}}));
+    reportedParagraphMix=amount;
     if(report)canvas.dataset.paragraphSettings=reading?JSON.stringify(reading):'';
     if(report||performance.now()-lastPointerReport>500){
       canvas.dataset.pointer=JSON.stringify({x:+pointer.x.toFixed(3),y:+pointer.y.toFixed(3),strength:+(pointer.strength*current.interactive*current.pointerStrength).toFixed(3)});

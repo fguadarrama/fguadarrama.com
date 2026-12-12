@@ -63,6 +63,14 @@ html{scroll-behavior:auto}html,body{overflow:hidden;height:100%;min-height:100%}
 .masthead{grid-template-columns:minmax(130px,16.666%) minmax(0,1fr) 48%}
 .masthead .brand{width:clamp(130px,14vw,190px);max-width:100%}
 .brand-mark{display:block;width:100%;height:auto}
+#masthead .brand .brand-lockup{display:block;width:100%;height:auto;overflow:visible}
+#masthead .brand{filter:none}
+.brand-original,.brand-name{filter:drop-shadow(0px 1px 3px rgba(238,235,222,.55))}
+.brand-small{filter:none}
+.brand-symbol{transform-box:fill-box;transform-origin:left center}
+.brand-blue{color:#073dac}
+.brand-white{color:#fff;opacity:0}
+.brand-name{transform-box:fill-box;transform-origin:left center}
 .doctor-name{min-width:0}
 .doctor-name>a{display:flex;align-items:center;min-width:0}
 .specialty-mark{display:block;width:auto;height:calc(var(--bar-name-size)*1.5);max-width:100%;object-fit:contain;object-position:left center;filter:var(--logo-shadow)}

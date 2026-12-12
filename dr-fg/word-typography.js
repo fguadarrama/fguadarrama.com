@@ -86,7 +86,7 @@
     refreshLayout();markSelection();
   }
   function markSelection(){
-    const open=document.querySelector('#typography-drawer').open;
+    const open=document.querySelector('#typography-drawer').open&&!document.querySelector('#bar-typography-controls')?.disabled;
     words.forEach(word=>word.classList.toggle('is-word-selected',open&&word.dataset.word===selected));
   }
   function syncEditor(){
@@ -117,6 +117,7 @@
     markSelection();
   }
   choices.forEach(button=>button.addEventListener('click',()=>{
+    const prose=document.querySelector('#prose-controls');if(prose)prose.open=false;
     selected=button.dataset.wordTarget;
     if(!states[selected].enabled)states[selected]=base(selected);
     syncEditor();
@@ -150,6 +151,8 @@
     words.forEach(word=>{states[word.dataset.word]=base(word.dataset.word);});render();syncEditor();
   });
   document.querySelector('#typography-drawer').addEventListener('toggle',markSelection);
+  document.querySelector('#prose-controls')?.addEventListener('toggle',markSelection);
+  header.addEventListener('typographymodechange',markSelection);
   words.forEach(word=>{states[word.dataset.word]={...base(word.dataset.word),...window.CURRENT_BAR_STYLE?.words?.[word.dataset.word]};});
   const initialFamily=document.querySelector(`input[name="name-font"][value="${nameFont}"]`);
   if(initialFamily)initialFamily.checked=true;

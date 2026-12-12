@@ -22,6 +22,7 @@
   }
   function queueHeader(){if(!queued){queued=true;requestAnimationFrame(updateHeader);}}
   function applyTypography(){
+    if(document.querySelector('#bar-typography-controls')?.disabled)return;
     const values=Object.fromEntries(controls.map(input=>[input.id,input.type==='checkbox'?input.checked:input.type==='color'?input.value:Number(input.value)]));
     const style=document.documentElement.style;
     style.setProperty('--bar-weight',values['bar-weight']);
