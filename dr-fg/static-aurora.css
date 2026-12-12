@@ -1,0 +1,74 @@
+/* The original vector composition, over the unmodified movement cool aurora. */
+:root {
+  --bg: #eeebde;
+  --fg: #fff;
+  --logo: #fff;
+  --vector-shadow: drop-shadow(0 1px 2px rgba(16,40,79,.55)) drop-shadow(0 1px 8px rgba(16,40,79,.35));
+  color-scheme: light;
+}
+html { width:100%; overflow-x:clip; }
+body {
+  position:relative;
+  isolation:isolate;
+  min-height:100svh;
+  min-height:100dvh;
+  background:transparent;
+  color:#fff;
+  font-size:clamp(20px,min(2vw + 10px,3.8svh),42px);
+  padding: max(clamp(24px,5svh,64px),env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(clamp(24px,5svh,64px),env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+}
+.static-aurora {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+  background:#eeebde url('assets/reference.jpg') center/cover no-repeat;
+}
+.static-aurora canvas { display:block; width:100%; height:100%; opacity:0; transition:opacity 400ms cubic-bezier(.23,1,.32,1); }
+.static-aurora.is-ready canvas { opacity:1; }
+.static-aurora img[hidden] { display:none; }
+main { gap:clamp(24px,5svh,72px); }
+.lockup { width:clamp(150px,5.337em,240px); max-width:100%; color:#fff; filter:var(--vector-shadow); }
+.lockup .mark { color:#fff; }
+.lockup .name,.w { fill:#fff; }
+.w { filter:var(--vector-shadow); }
+.static-motion {
+  position:fixed;
+  right:max(12px,env(safe-area-inset-right));
+  bottom:max(12px,env(safe-area-inset-bottom));
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  padding:10px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:#fff;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.static-motion svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; filter:var(--vector-shadow); }
+.static-motion:focus-visible { outline:2px solid #fff; outline-offset:2px; box-shadow:0 0 0 4px #10284f80; }
+[hidden] { display:none!important; }
+@media(max-width:760px) { .static-aurora { background-position:58% center; } }
+@media(max-height:740px) {
+  body { padding-block:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-bottom)); }
+  .lockup { width:clamp(104px,20svh,140px); }
+  main { gap:clamp(20px,4svh,32px); }
+}
+@media(max-height:500px) and (min-width:600px) {
+  .lockup { width:clamp(76px,20svh,100px); }
+  main { gap:16px; }
+  body { padding-block:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom)); }
+}
+/* Keep the lettering readable on phones, even if a compact screen must scroll. */
+@media(max-width:600px) {
+  body { font-size:clamp(24px,5.8vw,28px); padding-inline:max(24px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-right)); padding-bottom:max(68px,env(safe-area-inset-bottom)); }
+  .lockup { width:clamp(160px,43vw,190px); }
+  main { gap:clamp(28px,4svh,40px); }
+  .static-motion { position:absolute; }
+}
+@media(hover:hover) and (pointer:fine) { .static-motion:hover { background:#ffffff18; } }
+@media(prefers-reduced-motion:reduce) { .static-aurora canvas { transition:none; } }
