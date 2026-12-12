@@ -21,6 +21,7 @@
   function triggerFor(hash){return triggers.find(trigger=>key(trigger)===hash);}
   function barFrames(){return [{transform:`translate3d(0,${innerHeight*.5}px,0)`},{transform:'translate3d(0,0px,0)'}];}
   function copyFrames(){return [{opacity:0,transform:reduced.matches?'translate3d(0,0,0)':'translate3d(0,8px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}];}
+  function mobileIdentityFrames(){return [{transform:`translate3d(0,${-innerHeight*.3}px,0)`},{transform:'translate3d(0,0px,0)'}];}
   const barMotion=header.animate(barFrames(),{duration:travelDuration,easing:travelEasing,fill:'both'});
   // Identity and travel share one reversible set of clocks, including the slower
   // return. Aligned SVG layers blend the original into the supplied heavier mark.
@@ -39,6 +40,19 @@
   identityMotions.push(header.querySelector('.brand-symbol').animate([
     {transform:'scale(1)'},{transform:'scale(.75)'}
   ],{duration:travelDuration,easing:travelEasing,fill:'both'}));
+  // Mobile has an independent, readable white identity in the upper fifth.
+  // Its offset and compact state follow the same reversible travel clock.
+  const mobilePositionMotion=header.querySelector('.brand-mobile').animate(mobileIdentityFrames(),{
+    duration:travelDuration,easing:travelEasing,fill:'both'
+  });
+  identityMotions.push(mobilePositionMotion,
+    header.querySelector('.brand-mobile-symbol').animate([
+      {transform:'scale(1)'},{transform:'scale(.75)'}
+    ],{duration:travelDuration,easing:travelEasing,fill:'both'}),
+    header.querySelector('.brand-mobile-name').animate([
+      {opacity:1},{opacity:0}
+    ],{duration:travelDuration,easing:travelEasing,fill:'both'})
+  );
   identityMotions.forEach(animation=>{animation.pause();animation.currentTime=0;});
   const copyMotion=article.animate(copyFrames(),{duration:copyDuration,easing:copyEasing,fill:'both'});
   barMotion.pause();barMotion.currentTime=0;copyMotion.pause();copyMotion.currentTime=0;
@@ -178,6 +192,7 @@
   });
   function reflow(){
     barMotion.effect.setKeyframes(barFrames());
+    mobilePositionMotion.effect.setKeyframes(mobileIdentityFrames());
     syncTypography();
   }
   addEventListener('resize',reflow);
