@@ -92,7 +92,9 @@
     requested=hash;lastTrigger=trigger;focusOnReturn=focusContent;
     // Lock background controls now; keep its normal motion through bar + text entry.
     holdBackground(true,false);
-    document.querySelectorAll('.panel>.panel-main').forEach(drawer=>{drawer.open=false;});
+    document.querySelectorAll('.panel>.panel-main').forEach(drawer=>{
+      if(drawer.id!=='paragraph-drawer'||!document.querySelector('#paragraph-preview')?.checked)drawer.open=false;
+    });
     updateExpanded();record('moving-up');
     const oldText=hideText(animate);
     await Promise.all([oldText,drive(barMotion,true,travelDuration,animate&&!reduced.matches)]);
@@ -131,6 +133,9 @@
     trigger.addEventListener('click',event=>{event.preventDefault();openSection(key(trigger),trigger,true,event.detail===0);});
   });
   close.addEventListener('click',event=>closeSection(true,event.detail===0||focusOnReturn));
+  document.addEventListener('paragraphpreviewrequest',()=>{
+    if(!requested)openSection('#tratamientos',triggerFor('#tratamientos'));
+  });
   header.querySelectorAll('.brand,.doctor-name>a').forEach(link=>link.addEventListener('click',event=>{
     event.preventDefault();closeSection(true,event.detail===0||focusOnReturn);
   }));

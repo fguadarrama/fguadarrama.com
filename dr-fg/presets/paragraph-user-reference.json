@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "kind": "dr-fg-paragraph-background",
+  "model": "reference-smoke-v1",
+  "reference": {
+    "path": "assets/reference.jpg",
+    "anchor": [
+      0.735,
+      0.315
+    ]
+  },
+  "parameters": {
+    "name": "Azul intenso · modo párrafo",
+    "expandX": 1.65,
+    "expandY": 1.9,
+    "centerX": 0.45,
+    "centerY": 0.51,
+    "rotation": -39,
+    "falloff": 1.25,
+    "exposure": 1,
+    "noise": 0.15,
+    "blur": 6,
+    "cobalt": "#073dac",
+    "cobaltDensity": 2.65,
+    "ivory": "#eeebde",
+    "ivoryOn": true,
+    "ivoryDensity": 1.66,
+    "pale": "#cbd9e3",
+    "paleOn": true,
+    "paleDensity": 2
+  },
+  "rendering": {
+    "phase": 0,
+    "paused": true,
+    "pointerTracking": false
+  },
+  "viewport": {
+    "width": 1470,
+    "height": 754
+  },
+  "transition": {
+    "status": "pending-user-selection"
+  }
+}

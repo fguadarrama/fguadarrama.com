@@ -30,6 +30,12 @@ uniform float u_has_reference;
 uniform vec3 u_effects; // organic deformation, drift, breathing
 uniform float u_pointerRadius;
 uniform float u_pointerMode;
+uniform float u_reading;
+uniform vec4 u_readingGeometry; // viewport center x/y, expansion x/y
+uniform float u_readingRotation;
+uniform float u_readingFalloff;
+uniform vec2 u_readingBlur;
+uniform float u_exposure;
 varying vec2 vUv;
   float noise(vec2 st) {
     return fract(sin(dot(st, vec2(12.9898, 78.233))) * 43758.5453);
@@ -82,6 +88,14 @@ void main() {
   vec2 visibleArea = vec2(min(1.0, ratio / sourceRatio), min(1.0, sourceRatio / ratio));
   vec2 p = uv * visibleArea + (vec2(1.0) - visibleArea) * vec2(u_anchor, 0.5);
   p = (p - vec2(0.5)) * (u_scale / 1.2) + vec2(0.5);
+  if (u_reading > 0.5) {
+    // Enlarge and reposition the reference's actual blue smoke, in viewport space.
+    // This is a still endpoint editor, not a solid overlay over the background.
+    vec2 d = uv - u_readingGeometry.xy;
+    float a = u_readingRotation;
+    vec2 rotatedUv = vec2(d.x*cos(a)-d.y*sin(a),d.x*sin(a)+d.y*cos(a));
+    p = vec2(0.735,0.315) + rotatedUv / u_readingGeometry.zw;
+  }
   vec3 flow = auroraFlow(p, u_time);
   vec3 origin = auroraFlow(p, 0.0);
   // Visible drifting and breathing, with independent amplitude and clock speed.
@@ -99,6 +113,7 @@ void main() {
   vec2 deepDistance = rotated / (vec2(0.276491695, 0.256171603) * spread * breathing * sqrt(max(u_density.z, 0.01)));
   float deep = 1.025775623 * exp(-pow(dot(deepDistance, deepDistance), 1.512433829));
   deep = clamp(deep * u_density.z * (1.0 + (flow.z - origin.z) * 0.18 * u_motion), 0.0, 1.0);
+  if (u_reading > 0.5) deep = pow(deep,u_readingFalloff);
   vec2 lightCenter = vec2(0.359451544, 0.589414548) + vec2(sin(u_time * 0.38), cos(u_time * 0.43) - 1.0) * 0.035 * u_motion;
   vec2 lightDelta = mod(p - lightCenter + 1.0, 2.0) - 1.0;
   vec2 lightDistance = lightDelta / (vec2(0.250342622, 0.499809176) * spread * sqrt(max(u_density.y, 0.01)));
@@ -115,6 +130,15 @@ void main() {
     vec2 samplePoint = (p - vec2(0.662920099, 0.331507346)) / breathing + vec2(0.662920099, 0.331507346);
     vec2 sampleUv = 1.0 - abs(mod(samplePoint, 2.0) - 1.0);
     vec3 source = texture2D(u_reference, sampleUv).rgb;
+    if (u_reading > 0.5) {
+      // Smooth the enlarged reference grain without blurring text or the UI.
+      vec2 b = u_readingBlur;
+      source = source * 0.25;
+      source += (texture2D(u_reference,sampleUv+vec2(b.x,0.)).rgb+texture2D(u_reference,sampleUv-vec2(b.x,0.)).rgb+
+        texture2D(u_reference,sampleUv+vec2(0.,b.y)).rgb+texture2D(u_reference,sampleUv-vec2(0.,b.y)).rgb)*0.125;
+      source += (texture2D(u_reference,sampleUv+b).rgb+texture2D(u_reference,sampleUv-b).rgb+
+        texture2D(u_reference,sampleUv+vec2(b.x,-b.y)).rgb+texture2D(u_reference,sampleUv+vec2(-b.x,b.y)).rgb)*0.0625;
+    }
     vec3 sourceCream = vec3(238.0,234.0,222.0) / 255.0;
     vec3 sourceCobalt = vec3(7.0,61.0,172.0) / 255.0;
     vec3 sourcePale = vec3(203.0,217.0,227.0) / 255.0;
@@ -127,14 +151,18 @@ void main() {
     weights /= max(1.0, weights.x + weights.y);
     vec3 originalWeights = vec3(max(0.0,1.0-weights.x-weights.y),weights.y,weights.x);
     vec3 adjusted = originalWeights * u_density;
+    if (u_reading > 0.5) adjusted.z = pow(originalWeights.z,u_readingFalloff) * u_density.z;
     float total = dot(adjusted,vec3(1.0));
     adjusted = total > 0.00001 ? adjusted/total : u_density/max(dot(u_density,vec3(1.0)),0.00001);
     vec3 residual = source - (sourceCream*originalWeights.x + sourcePale*originalWeights.y + sourceCobalt*originalWeights.z);
-    color = cream*adjusted.x + pale*adjusted.y + cobalt*adjusted.z + residual;
+    // Reading preview keeps the fitted smoke field, with grain controlled below;
+    // magnifying the photograph's residual would also magnify compression speckle.
+    color = cream*adjusted.x + pale*adjusted.y + cobalt*adjusted.z + residual*(u_reading>0.5?0.0:1.0);
   }
   // GradFlow grain, stationary to avoid flicker at high densities.
   float grain = noise(gl_FragCoord.xy);
   color *= 1.0 - u_noise * 0.4 + u_noise * grain * 0.4;
+  color *= u_exposure;
   gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
 `

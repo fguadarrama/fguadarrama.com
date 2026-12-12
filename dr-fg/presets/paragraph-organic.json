@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "kind": "dr-fg-paragraph-background",
+  "model": "reference-smoke-v2",
+  "reference": {
+    "path": "assets/reference.jpg",
+    "anchor": [
+      0.735,
+      0.315
+    ]
+  },
+  "parameters": {
+    "name": "Párrafo · humo orgánico suave",
+    "expandX": 1.65,
+    "expandY": 1.9,
+    "centerX": 0.45,
+    "centerY": 0.51,
+    "rotation": -39,
+    "falloff": 0.95,
+    "exposure": 1,
+    "noise": 0.25,
+    "blur": 18,
+    "cobalt": "#073dac",
+    "cobaltDensity": 2.65,
+    "ivory": "#eeebde",
+    "ivoryOn": true,
+    "ivoryDensity": 1.3,
+    "pale": "#cbd9e3",
+    "paleOn": true,
+    "paleDensity": 1.6,
+    "mode": "organic",
+    "organic": 0.55
+  },
+  "rendering": {
+    "phase": 0,
+    "paused": true,
+    "pointerTracking": false
+  },
+  "viewport": {
+    "width": 1470,
+    "height": 754
+  },
+  "transition": {
+    "status": "pending-user-selection"
+  }
+}

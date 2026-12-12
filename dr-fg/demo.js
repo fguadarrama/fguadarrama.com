@@ -144,11 +144,19 @@
     sectionActive=active;
     // Reading controls lock on click; braking waits for the paragraph reveal.
     if(active&&((event.detail.brake??true)||renderer.frozen))renderer.freeze();
-    else if(!active)renderer.thaw();
+    else if(!active){
+      if(canvas.dataset.paragraphPreview==='true')renderer.setParagraphPreview(null);
+      renderer.thaw();
+      document.dispatchEvent(new Event('paragraphpreviewended'));
+    }
     if(changed)update();
   });
   document.addEventListener('sectionreturntiming',event=>{
-    event.detail.duration=Math.max(event.detail.duration,renderer.brakingRemaining);
+    event.detail.duration=Math.max(event.detail.duration,renderer.brakingRemaining,renderer.returnFromParagraph());
+  });
+  document.addEventListener('paragraphappearancechange',event=>{
+    if(event.detail.active&&comparing){comparing=false;update();}
+    renderer.setParagraphPreview(event.detail.active?event.detail.parameters:null,{animate:Boolean(event.detail.animate)});
   });
   update();
 })();

@@ -13,16 +13,22 @@
   <link rel="stylesheet" href="bar.css?v=svg-brand-6">
   <link rel="stylesheet" href="fonts.css?v=close-frame-review-4">
   <link rel="stylesheet" href="word-typography.css?v=close-frame-review-4">
+  <link rel="stylesheet" href="paragraph-editor.css?v=paragraph-editor-2">
   <script src="presets/movement-cool.js?v=1" defer></script>
   <script src="presets/current-bar-style.js?v=1" defer></script>
-  <script src="shader.js?v=close-frame-review-4" defer></script>
+  <script src="presets/paragraph-comparison.js?v=grain-025" defer></script>
+  <script src="paragraph-state.js?v=organic-1" defer></script>
+  <script src="paragraph-organic.js?v=morph-2" defer></script>
+  <script src="shader.js?v=paragraph-editor-3" defer></script>
+  <script src="paragraph-transition.js?v=morph-2" defer></script>
   <script src="motion-envelope.js?v=close-frame-review-4" defer></script>
-  <script src="aurora.js?v=close-frame-review-4" defer></script>
-  <script src="demo.js?v=close-frame-review-4" defer></script>
+  <script src="aurora.js?v=continuous-return-1" defer></script>
+  <script src="demo.js?v=morph-2" defer></script>
   <script src="bar.js?v=close-frame-review-4" defer></script>
   <script src="word-typography.js?v=svg-brand-6" defer></script>
-  <script src="section-navigation.js?v=close-frame-review-4" defer></script>
-  <script src="motion-debug.js?v=close-review-2" defer></script>
+  <script src="section-navigation.js?v=paragraph-editor-2" defer></script>
+  <script src="motion-debug.js?v=morph-2" defer></script>
+  <script src="paragraph-editor.js?v=morph-2" defer></script>
 </head>
 <body>
   <main class="stage" aria-label="Fondo aurora animado en marfil, azul difuso y azul intenso">
@@ -110,6 +116,27 @@
     </fieldset><button type="button" id="reset-bar" class="preset-button">Restablecer tipografía</button></details>
 </div>
   </details></aside>
+  <aside class="panel paragraph-panel" aria-label="Diseñar fondo del modo párrafo">
+    <details class="panel-main" id="paragraph-drawer">
+      <summary class="drawer-handle" aria-label="Abrir o cerrar el editor del modo párrafo"><span class="handle-label">Párrafo</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></summary>
+      <div class="settings">
+        <label class="toggle-line"><input id="paragraph-preview" type="checkbox" role="switch">Previsualizar estado final</label>
+        <p class="editor-note" id="paragraph-preview-note"></p>
+        <div class="minor-actions"><button id="paragraph-proposal" type="button">Propuesta suave</button><button id="paragraph-reference" type="button">Tus parámetros</button></div>
+        <label class="toggle-line"><input id="paragraph-smooth" type="checkbox" role="switch" checked>Suavizado orgánico</label>
+        <div class="setting"><label for="paragraph-organic">Deformación orgánica</label><output id="paragraph-organic-value" for="paragraph-organic"></output><input id="paragraph-organic" data-paragraph-param="organic" type="range" min="0" max="1" step="0.05" value="0.55"></div>
+        <details class="control-section" open><summary>Cobertura y posición <span aria-hidden="true">⌃</span></summary><div class="setting"><label for="paragraph-expandX">Cobertura horizontal</label><output id="paragraph-expandX-value" for="paragraph-expandX"></output><input id="paragraph-expandX" data-paragraph-param="expandX" type="range" min="1" max="10" step="0.05" value="3.6"></div><div class="setting"><label for="paragraph-expandY">Cobertura vertical</label><output id="paragraph-expandY-value" for="paragraph-expandY"></output><input id="paragraph-expandY" data-paragraph-param="expandY" type="range" min="1" max="10" step="0.05" value="3"></div><div class="setting"><label for="paragraph-centerX">Posición horizontal</label><output id="paragraph-centerX-value" for="paragraph-centerX"></output><input id="paragraph-centerX" data-paragraph-param="centerX" type="range" min="0" max="1" step="0.01" value="0.5"></div><div class="setting"><label for="paragraph-centerY">Posición vertical</label><output id="paragraph-centerY-value" for="paragraph-centerY"></output><input id="paragraph-centerY" data-paragraph-param="centerY" type="range" min="0" max="1" step="0.01" value="0.5"></div><div class="setting"><label for="paragraph-rotation">Orientación</label><output id="paragraph-rotation-value" for="paragraph-rotation"></output><input id="paragraph-rotation" data-paragraph-param="rotation" type="range" min="-180" max="180" step="1" value="0"></div><div class="setting"><label for="paragraph-falloff">Mezcla de los bordes</label><output id="paragraph-falloff-value" for="paragraph-falloff"></output><input id="paragraph-falloff" data-paragraph-param="falloff" type="range" min="0.35" max="2.5" step="0.05" value="0.75"></div></details>
+        <details class="control-section"><summary>Colores y presencia <span aria-hidden="true">⌃</span></summary><div class="setting"><label for="paragraph-cobalt">Azul intenso</label><input id="paragraph-cobalt" data-paragraph-param="cobalt" type="color" value="#073dac"><output id="paragraph-cobalt-value" for="paragraph-cobalt">#073dac</output></div><div class="setting"><label for="paragraph-cobaltDensity">Presencia del azul intenso</label><output id="paragraph-cobaltDensity-value" for="paragraph-cobaltDensity"></output><input id="paragraph-cobaltDensity" data-paragraph-param="cobaltDensity" type="range" min="0.25" max="8" step="0.05" value="2"></div><label class="toggle-line"><input id="paragraph-ivoryOn" data-paragraph-param="ivoryOn" type="checkbox" role="switch" checked>Marfil</label><div class="setting"><label for="paragraph-ivory">Color marfil</label><input id="paragraph-ivory" data-paragraph-param="ivory" type="color" value="#eeebde"><output id="paragraph-ivory-value" for="paragraph-ivory">#eeebde</output></div><div class="setting"><label for="paragraph-ivoryDensity">Presencia de marfil</label><output id="paragraph-ivoryDensity-value" for="paragraph-ivoryDensity"></output><input id="paragraph-ivoryDensity" data-paragraph-param="ivoryDensity" type="range" min="0" max="2" step="0.01" value="0.08"></div><label class="toggle-line"><input id="paragraph-paleOn" data-paragraph-param="paleOn" type="checkbox" role="switch" checked>Azul claro</label><div class="setting"><label for="paragraph-pale">Color azul claro</label><input id="paragraph-pale" data-paragraph-param="pale" type="color" value="#cbd9e3"><output id="paragraph-pale-value" for="paragraph-pale">#cbd9e3</output></div><div class="setting"><label for="paragraph-paleDensity">Presencia de azul claro</label><output id="paragraph-paleDensity-value" for="paragraph-paleDensity"></output><input id="paragraph-paleDensity" data-paragraph-param="paleDensity" type="range" min="0" max="2" step="0.01" value="0.12"></div></details>
+        <details class="control-section"><summary>Acabado <span aria-hidden="true">⌃</span></summary><div class="setting"><label for="paragraph-blur">Suavidad de la textura</label><output id="paragraph-blur-value" for="paragraph-blur"></output><input id="paragraph-blur" data-paragraph-param="blur" type="range" min="0" max="30" step="1" value="6"></div><div class="setting"><label for="paragraph-exposure">Brillo del fondo</label><output id="paragraph-exposure-value" for="paragraph-exposure"></output><input id="paragraph-exposure" data-paragraph-param="exposure" type="range" min="0.45" max="1.2" step="0.01" value="1"></div><div class="setting"><label for="paragraph-noise">Grano</label><output id="paragraph-noise-value" for="paragraph-noise"></output><input id="paragraph-noise" data-paragraph-param="noise" type="range" min="0" max="0.5" step="0.01" value="0.15"></div></details>
+        <label class="paragraph-name" for="paragraph-name">Nombre del estado<input id="paragraph-name" type="text" maxlength="100" value="Azul intenso · modo párrafo"></label>
+        <div class="minor-actions"><button id="paragraph-reset" type="button">Restablecer</button><button id="paragraph-import" type="button">Importar JSON</button></div>
+        <input id="paragraph-file" type="file" accept="application/json,.json,.txt" hidden>
+        <details class="control-section" id="paragraph-json-details"><summary>Ver parámetros JSON <span aria-hidden="true">⌃</span></summary><textarea id="paragraph-json" aria-label="Parámetros del estado final en JSON" readonly spellcheck="false"></textarea></details>
+      </div>
+      <div class="paragraph-actions"><button id="paragraph-export" type="button">Exportar JSON</button><button id="paragraph-copy" type="button">Copiar JSON</button></div>
+      <p id="paragraph-feedback" role="status" aria-live="polite"></p>
+    </details>
+  </aside>
   <section class="inline-section" id="section-content" role="region" aria-labelledby="section-title" hidden inert>
     <div class="section-heading-row"><h2 id="section-title" tabindex="-1"></h2><button type="button" id="close-section" aria-label="Cerrar sección"><span>Cerrar</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
     <div id="section-copy"></div>

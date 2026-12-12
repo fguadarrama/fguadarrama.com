@@ -16,10 +16,12 @@
       opacity:+text.opacity,textY:+article.getBoundingClientRect().top.toFixed(3),hidden:article.hidden,
       nav:header.dataset.sectionState,bg:canvas.dataset.state,gain:+canvas.dataset.sceneGain,
       phase:+canvas.dataset.renderTime,pointer:JSON.parse(canvas.dataset.pointer||'{}'),
+      paragraphMix:+canvas.dataset.paragraphMix,paragraphPosition:+canvas.dataset.paragraphPosition,
       barTime:bar?.currentTime,barRate:bar?.playbackRate,barState:bar?.playState,
       copyTime:copy?.currentTime,copyRate:copy?.playbackRate,
       focus:document.activeElement?.id||document.activeElement?.tagName});
-    const settled=header.dataset.sectionState==='idle'&&['running','paused'].includes(canvas.dataset.state);
+    const settled=(header.dataset.sectionState==='idle'&&['running','paused'].includes(canvas.dataset.state))||
+      (header.dataset.sectionState==='open'&&canvas.dataset.state==='preview');
     if((settled&&now-start>1800)||now-start>8500){
       recording=false;output.textContent=JSON.stringify({viewport:[innerWidth,innerHeight],frames});
       output.dataset.state='complete';return;
@@ -27,7 +29,7 @@
     requestAnimationFrame(frame);
   }
   new MutationObserver(()=>{
-    if(header.dataset.sectionState!=='hiding'||recording)return;
+    if(!['hiding','moving-up'].includes(header.dataset.sectionState)||recording)return;
     recording=true;start=null;frames=[];output.dataset.state='recording';
     requestAnimationFrame(frame);
   }).observe(header,{attributes:true,attributeFilter:['data-section-state']});
