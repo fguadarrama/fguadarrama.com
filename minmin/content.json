@@ -1,0 +1,366 @@
+{
+  "es": {
+    "home": [
+      "Hola, soy Francisco. Soy médico y actualmente trato a pacientes con cáncer, pero durante gran parte de mi carrera me ha interesado una pregunta que va más allá: ¿por qué un tratamiento eficaz llega a algunos pacientes y a otros no?",
+      "Esta interrogante me ha seguido desde una clínica en las montañas del estado más pobre de México hasta un hospital nacional de referencia. Define mi trabajo en torno al acceso a medicamentos, la distribución de los recursos y los sistemas de salud capaces de dar atención de alto valor a pesar de las limitaciones.",
+      "Me niego a aceptar una atención médica inferior como una consecuencia inevitable de la escasez."
+    ],
+    "experience": [
+      {
+        "date": "mar 2024 – presente",
+        "meta": "INCMNSZ",
+        "title": "Residente de Oncología Médica y jefe de residentes",
+        "paragraphs": [
+          "Instituto Nacional de Ciencias Médicas y Nutrición Salvador Zubirán. Tlalpan, Ciudad de México.",
+          "Participo en la coordinación académica y la supervisión de residentes en un centro nacional de referencia. Mi trabajo abarca la atención multidisciplinaria de pacientes con cáncer, la toma de decisiones clínicas complejas y la planeación cotidiana de servicios y recursos."
+        ],
+        "links": []
+      },
+      {
+        "date": "mar 2020 – feb 2024",
+        "meta": "HRAEB",
+        "title": "Residente de Medicina Interna",
+        "paragraphs": [
+          "Hospital Regional de Alta Especialidad del Bajío. León, Guanajuato.",
+          "Completé mi residencia en Medicina Interna en un hospital universitario de tercer nivel y estuve en la primera línea de atención durante la pandemia de COVID-19."
+        ],
+        "links": []
+      },
+      {
+        "date": "mar 2020 – feb 2024",
+        "meta": "UG",
+        "title": "Instructor clínico de Medicina Interna",
+        "paragraphs": [
+          "Universidad de Guanajuato. León, Guanajuato.",
+          "Supervisé y acompañé a estudiantes de medicina durante sus rotaciones hospitalarias. Coordiné su integración con los servicios clínicos y contribuí a mantener la calidad de su formación."
+        ],
+        "links": []
+      },
+      {
+        "date": "sep 2019 – mar 2020",
+        "meta": "PIH México",
+        "title": "Enlace de investigación clínica",
+        "paragraphs": [
+          "Compañeros en Salud · Partners In Health México. Capitán Luis A. Vidal, Chiapas.",
+          "Colaboré como enlace local en un estudio liderado por la Escuela de Salud Pública T.H. Chan de Harvard sobre consultas médicas grupales en una comunidad rural, facilitando la traducción, transcripción de entrevistas y la interpretación cultural de los hallazgos."
+        ],
+        "links": []
+      },
+      {
+        "date": "mar 2019 – mar 2020",
+        "meta": "UAEMéx",
+        "title": "Asistente de investigación",
+        "paragraphs": [
+          "UAEMéx. Toluca, Estado de México.",
+          "Trabajé directamente con modelos murinos en un proyecto de neuroquímica de posgrado, realizando evaluaciones conductuales mediante paradigmas de memoria en laberintos."
+        ],
+        "links": []
+      },
+      {
+        "date": "jul 2017 – ago 2018",
+        "meta": "PIH México",
+        "title": "Médico",
+        "paragraphs": [
+          "Compañeros en Salud · Partners In Health México. Capitán Luis A. Vidal, Chiapas.",
+          "Tuve la responsabilidad clínica y operativa de un centro de salud rural en las montañas de Chiapas. Brindé más de 3,100 consultas, dirigí campañas comunitarias y supervisé al personal local, manteniendo altos estándares de atención basada en evidencia a pesar de una profunda limitación de recursos."
+        ],
+        "links": []
+      },
+      {
+        "date": "oct 2015 – jul 2017",
+        "meta": "Figure 1",
+        "title": "Contratista independiente",
+        "paragraphs": [
+          "Figure 1. Toronto, Canadá.",
+          "Traduje y adapté contenido clínico e interfaces digitales para usuarios hispanohablantes en una startup internacional de salud digital."
+        ],
+        "links": []
+      },
+      {
+        "date": "ago 2014 – dic 2015",
+        "meta": "ITESM",
+        "title": "Instructor de laboratorio de Biología Tisular",
+        "paragraphs": [
+          "Tecnológico de Monterrey. Monterrey, Nuevo León.",
+          "Diseñé prácticas de laboratorio y evaluaciones novedosas para estudiantes de medicina, además de facilitar la transición hacia la enseñanza híbrida y virtual."
+        ],
+        "links": []
+      }
+    ],
+    "education": [
+      {
+        "date": "mar 2020 – feb 2024",
+        "meta": "UNAM",
+        "title": "Especialidad en Medicina Interna",
+        "paragraphs": [
+          "Universidad Nacional Autónoma de México. Ciudad de México.",
+          "Especialista certificado por el Consejo Mexicano de Medicina Interna. Mi tesis examinó el impacto de la pandemia de COVID-19 en la atención de pacientes con tumores de células germinales en un hospital de tercer nivel."
+        ],
+        "links": []
+      },
+      {
+        "date": "ago 2011 – ago 2018",
+        "meta": "ITESM",
+        "title": "Médico cirujano",
+        "paragraphs": [
+          "Tecnológico de Monterrey. Monterrey, Nuevo León.",
+          "Estudié la carrera con una beca por mérito académico, desarrollé mi práctica clínica en hospitales de alto volumen en las principales ciudades del país y completé una estancia médica internacional. Participé regularmente en brigadas de salud comunitaria."
+        ],
+        "links": []
+      }
+    ],
+    "publications": [
+      {
+        "date": "2026",
+        "meta": "Resumen",
+        "title": "Oncology drug shortages and disruptions to cancer treatment delivery in Mexico: A national oncologist survey.",
+        "paragraphs": [
+          "Guadarrama-Conzuelo F, Barragán Ortega J, Leon-Rodriguez E, Demichelis R, Chavarri Guerra Y. Oncology drug shortages and disruptions to cancer treatment delivery in Mexico: A national oncologist survey. J Clin Oncol. 2026;44(16_suppl):1599. doi:10.1200/JCO.2026.44.16_suppl.1599."
+        ],
+        "links": [
+          {
+            "href": "https://doi.org/10.1200/JCO.2026.44.16_suppl.1599",
+            "label": "doi:10.1200/JCO.2026.44.16_suppl.1599"
+          }
+        ]
+      },
+      {
+        "date": "2025",
+        "meta": "Editorial",
+        "title": "Breast cancer and health inequalities: Another never ending story?",
+        "paragraphs": [
+          "Guadarrama F, Ulloa-Aguirre A, Chavarri-Guerra Y. Breast cancer and health inequalities: Another never ending story? Rev Invest Clin. 2025;77(4):100014. doi:10.1016/j.ric.2025.100014."
+        ],
+        "links": [
+          {
+            "href": "https://doi.org/10.1016/j.ric.2025.100014",
+            "label": "doi:10.1016/j.ric.2025.100014"
+          }
+        ]
+      },
+      {
+        "date": "2020",
+        "meta": "Artículo",
+        "title": "Euthanasia and physician-assisted suicide: a systematic review of medical students' attitudes in the last 10 years.",
+        "paragraphs": [
+          "Gutiérrez Castillo A, Gutiérrez Castillo J, Guadarrama F. Euthanasia and physician-assisted suicide: a systematic review of medical students' attitudes in the last 10 years. Journal of Medical Ethics and History of Medicine. 2020. doi:10.18502/jmehm.v13i22.4864."
+        ],
+        "links": [
+          {
+            "href": "https://doi.org/10.18502/jmehm.v13i22.4864",
+            "label": "doi:10.18502/jmehm.v13i22.4864"
+          }
+        ]
+      },
+      {
+        "date": "2019",
+        "meta": "Política pública",
+        "title": "Integración de servicios de salud mental al nivel primario de atención: una propuesta basada en un modelo escalonado implementado en áreas rurales de Chiapas.",
+        "paragraphs": [
+          "Rodríguez Cuevas FG, Guadarrama F. Integración de servicios de salud mental al nivel primario de atención: una propuesta basada en un modelo escalonado implementado en áreas rurales de Chiapas. Hablemos de Salud. FUNSALUD. México, 2019."
+        ],
+        "links": []
+      },
+      {
+        "date": "2021",
+        "meta": "Capítulo",
+        "title": "Hipertensión durante la hospitalización.",
+        "paragraphs": [
+          "Martínez Navarro LJ, Guadarrama F, Ortiz-Ledesma CI. Hipertensión durante la hospitalización. Manual de Medicina Interna Hospitalaria. Zarpra Ediciones. 2021. ISBN: 9786078795086."
+        ],
+        "links": []
+      },
+      {
+        "date": "2021",
+        "meta": "Capítulo",
+        "title": "Debilidad en el paciente hospitalizado.",
+        "paragraphs": [
+          "Bermúdez Maldonado L, Guadarrama F. Debilidad en el paciente hospitalizado. Manual de Medicina Interna Hospitalaria. Zarpra Ediciones. 2021. ISBN: 9786078795086."
+        ],
+        "links": []
+      }
+    ]
+  },
+  "en": {
+    "home": [
+      "Hi. I'm Francisco. I currently treat people with cancer, but for much of my career I have been drawn to a question that sits one level upstream: why does effective treatment reach some patients and not others?",
+      "That question has followed me from a remote clinic in Mexico’s poorest state to a national oncology referral center, shaping my focus on drug access, resource allocation, and health systems that can deliver high-value care under real constraints.",
+      "I refuse to accept inferior care as an unavoidable consequence of scarcity."
+    ],
+    "experience": [
+      {
+        "date": "Mar 2024 – Present",
+        "meta": "INCMNSZ",
+        "title": "Medical Oncology Fellow & Chief Resident",
+        "paragraphs": [
+          "Instituto Nacional de Ciencias Médicas y Nutrición Salvador Zubirán. Tlalpan, Ciudad de México.",
+          "I help coordinate academic training and supervise junior residents at a national referral center. My work spans multidisciplinary cancer care, complex clinical decisions, and the day-to-day planning of services and resources."
+        ],
+        "links": []
+      },
+      {
+        "date": "Mar 2020 – Feb 2024",
+        "meta": "HRAEB",
+        "title": "Internal Medicine Residency",
+        "paragraphs": [
+          "Hospital Regional de Alta Especialidad del Bajío. León, Guanajuato.",
+          "I trained in Internal Medicine at a tertiary academic hospital and provided frontline care during the COVID-19 pandemic."
+        ],
+        "links": []
+      },
+      {
+        "date": "Mar 2020 – Feb 2024",
+        "meta": "UG",
+        "title": "Clinical Instructor in Internal Medicine",
+        "paragraphs": [
+          "Universidad de Guanajuato. León, Guanajuato.",
+          "I supervised and mentored medical students throughout their hospital rotations. I coordinated their integration into clinical teams and helped ensure the quality of their training."
+        ],
+        "links": []
+      },
+      {
+        "date": "Sep 2019 – Mar 2020",
+        "meta": "PIH Mexico",
+        "title": "Clinical Research Liaison",
+        "paragraphs": [
+          "Compañeros en Salud · Partners In Health Mexico. Capitán Luis A. Vidal, Chiapas.",
+          "I served as a local liaison on a Harvard T.H. Chan School of Public Health study evaluating shared medical appointments in a rural setting, providing field translation, interview transcription, and contextual interpretation of the data."
+        ],
+        "links": []
+      },
+      {
+        "date": "Mar 2019 – Mar 2020",
+        "meta": "UAEMéx",
+        "title": "Research Assistant",
+        "paragraphs": [
+          "UAEMéx. Toluca, Estado de México.",
+          "I worked directly with mouse models, assisting neurochemistry graduate students by evaluating memory and behavior through maze paradigms."
+        ],
+        "links": []
+      },
+      {
+        "date": "Jul 2017 – Aug 2018",
+        "meta": "PIH Mexico",
+        "title": "Physician",
+        "paragraphs": [
+          "Compañeros en Salud · Partners In Health Mexico. Capitán Luis A. Vidal, Chiapas.",
+          "I led the clinical and operational work of a rural clinic in the mountains of Chiapas. I delivered more than 3,100 consultations, ran community health campaigns, and supervised local staff while maintaining high-quality, evidence-based care under severe resource constraints."
+        ],
+        "links": []
+      },
+      {
+        "date": "Oct 2015 – Jul 2017",
+        "meta": "Figure 1",
+        "title": "Independent Contractor",
+        "paragraphs": [
+          "Figure 1. Toronto, Canada.",
+          "I translated and localized clinical content and digital interfaces for Spanish-speaking users at an international digital health startup."
+        ],
+        "links": []
+      },
+      {
+        "date": "Aug 2014 – Dec 2015",
+        "meta": "ITESM",
+        "title": "Tissue Biology Laboratory Instructor",
+        "paragraphs": [
+          "Tecnológico de Monterrey. Monterrey, Nuevo León.",
+          "I designed innovative lab sessions and assessments for medical students, while facilitating the transition to hybrid and virtual learning."
+        ],
+        "links": []
+      }
+    ],
+    "education": [
+      {
+        "date": "Mar 2020 – Feb 2024",
+        "meta": "UNAM",
+        "title": "Specialist Training in Internal Medicine",
+        "paragraphs": [
+          "Universidad Nacional Autónoma de México. Ciudad de México.",
+          "Board-certified Internal Medicine specialist. My graduate thesis investigated the impact of the COVID-19 pandemic on germ cell tumor care at a tertiary referral center."
+        ],
+        "links": []
+      },
+      {
+        "date": "Aug 2011 – Aug 2018",
+        "meta": "ITESM",
+        "title": "Medical Degree",
+        "paragraphs": [
+          "Tecnológico de Monterrey. Monterrey, Nuevo León.",
+          "I earned my medical degree on a merit-based scholarship, trained in high-volume hospitals across the country’s major cities, and completed an international medical rotation. I regularly volunteered in community health outreach."
+        ],
+        "links": []
+      }
+    ],
+    "publications": [
+      {
+        "date": "2026",
+        "meta": "Abstract",
+        "title": "Oncology drug shortages and disruptions to cancer treatment delivery in Mexico: A national oncologist survey.",
+        "paragraphs": [
+          "Guadarrama-Conzuelo F, Barragán Ortega J, Leon-Rodriguez E, Demichelis R, Chavarri Guerra Y. Oncology drug shortages and disruptions to cancer treatment delivery in Mexico: A national oncologist survey. J Clin Oncol. 2026;44(16_suppl):1599. doi:10.1200/JCO.2026.44.16_suppl.1599."
+        ],
+        "links": [
+          {
+            "href": "https://doi.org/10.1200/JCO.2026.44.16_suppl.1599",
+            "label": "doi:10.1200/JCO.2026.44.16_suppl.1599"
+          }
+        ]
+      },
+      {
+        "date": "2025",
+        "meta": "Editorial",
+        "title": "Breast cancer and health inequalities: Another never ending story?",
+        "paragraphs": [
+          "Guadarrama F, Ulloa-Aguirre A, Chavarri-Guerra Y. Breast cancer and health inequalities: Another never ending story? Rev Invest Clin. 2025;77(4):100014. doi:10.1016/j.ric.2025.100014."
+        ],
+        "links": [
+          {
+            "href": "https://doi.org/10.1016/j.ric.2025.100014",
+            "label": "doi:10.1016/j.ric.2025.100014"
+          }
+        ]
+      },
+      {
+        "date": "2020",
+        "meta": "Article",
+        "title": "Euthanasia and physician-assisted suicide: a systematic review of medical students' attitudes in the last 10 years.",
+        "paragraphs": [
+          "Gutiérrez Castillo A, Gutiérrez Castillo J, Guadarrama F. Euthanasia and physician-assisted suicide: a systematic review of medical students' attitudes in the last 10 years. Journal of Medical Ethics and History of Medicine. 2020. doi:10.18502/jmehm.v13i22.4864."
+        ],
+        "links": [
+          {
+            "href": "https://doi.org/10.18502/jmehm.v13i22.4864",
+            "label": "doi:10.18502/jmehm.v13i22.4864"
+          }
+        ]
+      },
+      {
+        "date": "2019",
+        "meta": "Policy",
+        "title": "Integración de servicios de salud mental al nivel primario de atención: una propuesta basada en un modelo escalonado implementado en áreas rurales de Chiapas.",
+        "paragraphs": [
+          "Rodríguez Cuevas FG, Guadarrama F. Integración de servicios de salud mental al nivel primario de atención: una propuesta basada en un modelo escalonado implementado en áreas rurales de Chiapas. Hablemos de Salud. FUNSALUD. México, 2019."
+        ],
+        "links": []
+      },
+      {
+        "date": "2021",
+        "meta": "Book Chapter",
+        "title": "Hipertensión durante la hospitalización.",
+        "paragraphs": [
+          "Martínez Navarro LJ, Guadarrama F, Ortiz-Ledesma CI. Hipertensión durante la hospitalización. Manual de Medicina Interna Hospitalaria. Zarpra Ediciones. 2021. ISBN: 9786078795086."
+        ],
+        "links": []
+      },
+      {
+        "date": "2021",
+        "meta": "Book Chapter",
+        "title": "Debilidad en el paciente hospitalizado.",
+        "paragraphs": [
+          "Bermúdez Maldonado L, Guadarrama F. Debilidad en el paciente hospitalizado. Manual de Medicina Interna Hospitalaria. Zarpra Ediciones. 2021. ISBN: 9786078795086."
+        ],
+        "links": []
+      }
+    ]
+  }
+}
