@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jabberwocky — a storybook</title>
-<meta name="description" content="Jabberwocky by Lewis Carroll (1871), told as an animated picture-book, with walking borogoves and John Tenniel’s borogove.">
+<meta name="description" content="Jabberwocky by Lewis Carroll (1871), told as an animated picture-book: each stanza arrives on a little tornado, with walking borogoves and John Tenniel’s borogove.">
 <link rel="canonical" href="https://fguadarrama.com/borogovios/">
 <meta property="og:title" content="Jabberwocky — a storybook">
-<meta property="og:description" content="Jabberwocky by Lewis Carroll (1871), told as an animated picture-book, with walking borogoves and John Tenniel’s borogove.">
+<meta property="og:description" content="Jabberwocky by Lewis Carroll (1871), told as an animated picture-book: each stanza arrives on a little tornado, with walking borogoves and John Tenniel’s borogove.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fguadarrama.com/borogovios/">
 <meta name="theme-color" content="rgb(253, 251, 246)">
@@ -237,13 +237,17 @@ button{ font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
 .stanza .in{ text-indent: -1.3em; }
 .stanza .hang{ text-indent: calc(-2.6em - 0.4em); }
 .stanza .l.reading{ color: var(--read); transform: translateX(0.25em); }
-.wd{ display: inline-block; text-indent: 0; }
+.wd{ display: inline-block; white-space: nowrap; text-indent: 0; }
+/* Tornado letters: invisible until the tornado drops them (no will-change on purpose) */
+.t-char{ display: inline-block; text-indent: 0; }
+.js .t-char{ opacity: 0; }
+.tornado-canvas{ position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
 
 /* Tappable funny words */
 .w{
   border: 0; padding: 0; margin: 0; background: none; cursor: pointer;
-  text-decoration: underline dotted 0.07em; text-underline-offset: 0.2em;
-  transition: color 0.3s var(--ease);
+  text-decoration: none; border-bottom: 0.07em dotted currentColor; line-height: 1.15;
+  transition: color 0.3s var(--ease), border-color 0.6s var(--ease);
 }
 .w:hover{ color: var(--read); }
 .w.pop{ animation: wordpop 0.55s var(--spring); }
@@ -251,7 +255,7 @@ button{ font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
 
 /* The borogoves: pink, highlighted, a little mop-like wobble */
 .w.boro{
-  color: var(--c-rose); text-decoration: none;
+  color: var(--c-rose); text-decoration: none; border-bottom: 0;
   background-image: linear-gradient(var(--c-hl), var(--c-hl));
   background-repeat: no-repeat; background-position: 0 85%; background-size: 100% 0.95em;
   padding: 0 0.12em; margin: 0 -0.12em; border-radius: 0.12em;
@@ -259,24 +263,25 @@ button{ font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
 }
 .w.boro:hover{ color: var(--c-rose); }
 @keyframes mop{ 0%,100%{ transform: rotate(-2deg); } 50%{ transform: rotate(2deg) translateY(-0.04em); } }
-.js .page:not(.seen) .w.boro{ background-size: 0% 0.95em; }
-.js .w.boro{ transition: background-size 1s var(--ease) 1.4s; }
+.js .page:not(.landed) .w.boro{ background-size: 0% 0.95em; }
+.js .w.boro{ transition: background-size 1s var(--ease) 0.2s; }
+.js .page:not(.landed) .w:not(.boro){ border-bottom-color: transparent; }
 
 .snack{ color: var(--c-kachi); }
 .hlpart{ background: var(--c-yellow); color: var(--c-kachi); padding: 0 0.16em; margin: 0 -0.16em; cursor: pointer; }
-.js .page:not(.seen) .hlpart{ background: transparent; color: inherit; }
-.js .hlpart{ transition: background-color 0.8s var(--ease) 1.4s, color 0.8s var(--ease) 1.4s; }
+.js .page:not(.landed) .hlpart{ background: transparent; color: inherit; }
+.js .hlpart{ transition: background-color 0.8s var(--ease) 0.2s, color 0.8s var(--ease) 0.2s; }
 .galumph.go{ animation: gallop 0.5s var(--spring) 4 alternate; }
 @keyframes gallop{ from{ transform: translateY(0); } to{ transform: translateY(-0.35em) rotate(3deg); } }
 
-/* Reveal: words pop in one after another */
-.js .page .mark, .js .page .wd{
+/* Reveal: the stanza mark fades in; the words arrive on the tornado (script) */
+.js .page .mark{
   opacity: 0; transform: translateY(0.6em) rotate(-3deg) scale(0.92); filter: blur(4px);
   transition: opacity 0.6s var(--ease), transform 0.7s var(--spring), filter 0.6s var(--ease);
   transition-delay: calc(var(--d, 0) * 55ms + 250ms);
 }
 .js .page .mark{ transition-delay: 0ms; }
-.js .page.seen .mark, .js .page.seen .wd{ opacity: 1; transform: none; filter: none; }
+.js .page.seen .mark{ opacity: 1; transform: none; filter: none; }
 
 /* Plates (Tenniel's pictures) */
 .plate{ position: absolute; inset: 7% 15% 12%; margin: 0; display: grid; place-items: center; }
@@ -466,8 +471,9 @@ button{ font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior: auto; }
   *,*::before,*::after{ animation: none !important; transition: none !important; }
-  .js .page .mark, .js .page .wd, .js .page .plate, .js .page .sun, .js .end h2 .ch{ opacity: 1; transform: none; filter: none; }
-  .js .page:not(.seen) .w.boro{ background-size: 100% 0.95em; }
+  .js .page .mark, .js .t-char, .js .page .plate, .js .page .sun, .js .end h2 .ch{ opacity: 1; transform: none; filter: none; }
+  .js .page:not(.landed) .w.boro{ background-size: 100% 0.95em; } .js .page:not(.landed) .w:not(.boro){ border-bottom-color: currentColor; }
+  .js .page:not(.landed) .hlpart{ background: var(--c-yellow); }
   .slash{ stroke-dashoffset: 0; } .spark{ opacity: 1; }
   .js .page .walker, .js .gallery .gtitle, .js .gallery .gsub{ opacity: 1; transform: none; filter: none; }
   .bird .blink{ transform: scaleY(0); } .bird-c .tear{ opacity: 1; }
@@ -917,7 +923,7 @@ button{ font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
     more: function(){ later(function(){ $$('#more .bird').forEach(function(b, i){ setTimeout(function(){ tickle(b); }, i * 220); }); }, 900); },
     s5: function(){
       later(function(){ var p = $('#s5'); p.classList.remove('shake'); void p.offsetWidth; if (!reduced) p.classList.add('shake'); }, 1000);
-      later(function(){ var g = $('.galumph'); g.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); }, 2100);
+      later(function(){ var g = $('.galumph'); g.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); }, 10500);
     },
     s6: function(){ later(function(){ confetti(); }, 1300); },
     end: function(){ confetti(); }
@@ -926,6 +932,7 @@ button{ font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
     es.forEach(function(e){
       if (e.isIntersecting && !e.target.classList.contains('seen')){
         e.target.classList.add('seen');
+        tornadoStart(e.target);
         var f = onEnter[e.target.id]; if (f) f();
       }
     });
@@ -980,7 +987,8 @@ button{ font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
     $('#s1').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   });
   $('#againBtn').addEventListener('click', function(){
-    $$('.page, .end').forEach(function(p){ p.classList.remove('seen'); revealIO.observe(p); });
+    tornadoReset();
+    $$('.page, .end').forEach(function(p){ p.classList.remove('seen', 'landed'); revealIO.observe(p); });
     $$('.galumph').forEach(function(g){ g.classList.remove('go'); });
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   });
@@ -1137,6 +1145,188 @@ button{ font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
   } else {
     flock.forEach(function(b){ var c = b.w.parentElement.clientWidth, bw = b.w.offsetWidth; b.w.style.transform = 'translateX(' + ((c - bw) * parseFloat(b.w.dataset.home || .5)) + 'px)'; });
   }
+
+  /* ---------- A stanza, delivered by tornado ----------
+     Ported from "a paragraph, delivered by tornado" (Motion / React) to plain JavaScript.
+     The motion, timing and constants are kept as written; letters fly on one shared
+     canvas in page coordinates (so scrolling mid-flight stays true) and land in the DOM. */
+  var T_DELAY = 0.3, SPAWN = 1.3, T_PASS = 1.6, SWEEP = 6.4;
+  var SPIN = 4.6, TILT = 0.24, FLARE = 0.55, DUST = 0.09, UPDRAFT = 0.085, STREAK = 26, GOLDEN = 2.39996, DEG = 180 / Math.PI;
+  var LAND = 1.15, HANDOFF = 0.7, SOFT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  function clamp01(t){ return clamp(t, 0, 1); }
+  function hash(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+  // every character of every stanza becomes its own atomic box, inside its word
+  $$('.stanza .wd').forEach(function(wd){
+    var walker = document.createTreeWalker(wd, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(tn){
+      var frag = document.createDocumentFragment();
+      Array.from(tn.textContent).forEach(function(ch){
+        if (/\s/.test(ch)) { frag.appendChild(document.createTextNode(ch)); return; }
+        var sp = document.createElement('span'); sp.className = 't-char'; sp.textContent = ch; frag.appendChild(sp);
+      });
+      tn.parentNode.replaceChild(frag, tn);
+    });
+  });
+
+  var tcv = document.createElement('canvas'); tcv.className = 'tornado-canvas'; tcv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(tcv);
+  var tctx = tcv.getContext('2d'), truns = [], tflights = [], tdrew = false, fontsReady = false;
+  if (!document.fonts || document.fonts.status === 'loaded') fontsReady = true;
+  else { document.fonts.ready.then(function(){ fontsReady = true; }); setTimeout(function(){ fontsReady = true; }, 1200); }
+
+  function tornadoStart(page){
+    var para = page.querySelector('.stanza');
+    if (!para || reduced){ page.classList.add('landed'); return; }
+    var spans = $$('.t-char', para), all = [];
+    spans.forEach(function(el, i){
+      el.style.transform = ''; el.style.opacity = '';
+      all.push({ ch: el.textContent, el: el, cell: null, dx: 0, dy: 0, dw: 0, fx: 0, fy: 0, ox: 0, oy: 0, drop: 0,
+        h0: (i * 0.7548776662) % 1, th0: i * GOLDEN,
+        rj: hash(i + 7) < 0.22 ? 0.28 + hash(i + 17) * 0.4 : 0.74 + hash(i + 7) * 0.34,
+        wj: 0.86 + hash(i + 13) * 0.3, bp: hash(i + 3) * 6.283, sway: 0.7 + hash(i + 31) * 0.6, dust: hash(i + 41) < DUST,
+        vx: 0, vy: 0, pvx: 0, pvy: 0, rot: 0, sc: 0.55, al: 0, gone: false, rel: -1, dur: LAND,
+        dx0: 0, dy0: 0, rot0: 0, sc0: 1, al0: 0, ax: 0, ay: 0, ar: 0 });
+    });
+    truns.push({ page: page, para: para, letters: all, running: false, start: 0, onCanvas: 0, stage: null, atlas: null });
+  }
+  function tornadoReset(){
+    truns = []; tflights.forEach(function(a){ a.cancel(); }); tflights = [];
+    $$('.t-char').forEach(function(el){ el.style.transform = ''; el.style.opacity = ''; });
+  }
+
+  // reads the font and where every letter belongs, in page coordinates
+  function tmeasure(run){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+    if (tcv.width !== w) tcv.width = w;
+    if (tcv.height !== h) tcv.height = h;
+    var cs = getComputedStyle(run.para), family = cs.fontStyle + ' ' + cs.fontWeight;
+    tctx.font = family + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    tctx.imageSmoothingQuality = 'medium';
+    var fs = parseFloat(cs.fontSize) || 19, m = tctx.measureText('Hxdgp');
+    var asc = m.fontBoundingBoxAscent || fs * 0.95, desc = m.fontBoundingBoxDescent || fs * 0.25, ratio = asc / (asc + desc);
+    // rasterise every distinct glyph (and colour) once
+    var S = clamp(dpr * 1.6, 2, 3.5), pad = Math.ceil(2 * S);
+    var img = document.createElement('canvas'), actx = img.getContext('2d');
+    actx.font = family + ' ' + fs * S + 'px ' + cs.fontFamily;
+    var am = actx.measureText('Hxdgp'), aAsc = am.fontBoundingBoxAscent || asc * S, aDesc = am.fontBoundingBoxDescent || desc * S;
+    var cellH = Math.ceil(aAsc + aDesc) + pad * 2, cells = new Map(), x = 0, all = run.letters;
+    all.forEach(function(l){ l.col = getComputedStyle(l.el).color; l.key = l.col + '|' + l.ch;
+      if (cells.has(l.key)) return; var sw = Math.ceil(actx.measureText(l.ch).width) + pad * 2; cells.set(l.key, { sx: x, sw: sw, ch: l.ch, col: l.col }); x += sw; });
+    img.width = Math.max(1, x); img.height = cellH;
+    actx.font = family + ' ' + fs * S + 'px ' + cs.fontFamily; actx.textAlign = 'left'; actx.textBaseline = 'alphabetic';
+    cells.forEach(function(c){ actx.fillStyle = c.col; actx.fillText(c.ch, c.sx + pad, pad + aAsc); });
+    run.atlas = { img: img, h: cellH, inv: 1 / S };
+    var pr = run.para.getBoundingClientRect(); if (!pr.width) return false;
+    var sx0 = scrollX, sy0 = scrollY;
+    for (var i = 0; i < all.length; i++){
+      var l = all[i]; l.cell = cells.get(l.key) || null;
+      var r = l.el.getBoundingClientRect();
+      l.fx = r.left + sx0 + r.width / 2; l.fy = r.top + sy0 + r.height / 2;
+      l.ox = -r.width / 2; l.oy = r.height * ratio - r.height / 2;
+      l.dx = l.ox - pad / S; l.dy = l.oy - (pad + aAsc) / S; l.dw = (l.cell ? l.cell.sw : 0) / S;
+      var col = (r.left + r.width / 2 - pr.left) / pr.width, reading = i / (all.length - 1 || 1);
+      l.drop = clamp01(0.78 * col + 0.22 * reading + (hash(i) - 0.5) * 0.05);
+    }
+    run.stage = { x0: pr.left + sx0 - pr.width * 0.14, span: pr.width * 1.28, cy: pr.top + sy0 + pr.height / 2,
+      height: Math.min(innerHeight * 1.15, 980), radius: Math.min(pr.width * 0.42, 330), dpr: dpr };
+    return true;
+  }
+  addEventListener('resize', function(){ truns.forEach(function(r){ if (r.running) tmeasure(r); }); });
+
+  function trelease(l, t){
+    l.rel = t; l.dx0 = l.vx - l.fx; l.dy0 = l.vy - l.fy; l.rot0 = l.rot; l.sc0 = l.sc; l.al0 = l.al;
+    var reach = Math.abs(l.dx0) + Math.abs(l.dy0);
+    l.ax = clamp(reach * 0.016, 1, 4.5) * l.sway; l.ay = clamp(reach * 0.006, 0.5, 2) * l.sway;
+    l.ar = (0.014 + 0.028 * l.sway) * (l.bp > 3.14 ? 1 : -1);
+    l.dur = LAND * (0.9 + l.sway * 0.16);
+  }
+  function thandoff(run, l){
+    l.gone = true; run.onCanvas -= 1;
+    var dx = l.vx - l.fx, dy = l.vy - l.fy, rot = l.rot * DEG;
+    var from = 'translate(' + dx + 'px,' + dy + 'px) scale(' + l.sc + ') rotate(' + rot + 'deg)';
+    l.el.style.opacity = String(l.al); l.el.style.transform = from;   // paint the handover frame by hand
+    if (!l.el.animate){ l.el.style.opacity = '1'; l.el.style.transform = ''; return; }
+    var a = l.el.animate([{ transform: from, opacity: l.al }, { transform: 'translate(0px,0px) scale(1) rotate(0deg)', opacity: 1 }],
+      { duration: l.dur * (1 - HANDOFF) * 1000, easing: SOFT, fill: 'forwards' });
+    tflights.push(a);
+    a.onfinish = function(){ l.el.style.opacity = '1'; l.el.style.transform = ''; a.cancel(); };
+  }
+
+  function tframe(now){
+    requestAnimationFrame(tframe);
+    if (tdrew){ tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.clearRect(0, 0, tcv.width, tcv.height); tdrew = false; }
+    if (!truns.length) return;
+    for (var q = truns.length - 1; q >= 0; q--){
+      var run = truns[q], all = run.letters;
+      if (!run.running){
+        if (!fontsReady || !tmeasure(run)) continue;
+        run.running = true; run.start = 0; run.onCanvas = all.length;
+      }
+      if (!run.onCanvas){
+        truns.splice(q, 1);
+        (function(pg){ setTimeout(function(){ pg.classList.add('landed'); }, 380); })(run.page);
+        continue;
+      }
+      if (!run.start) run.start = now;
+      var t = (now - run.start) / 1000 - T_DELAY;
+      if (t < 0) continue;
+      var s = run.stage;
+      var pass = (t - T_PASS) / SWEEP, axisX = s.x0 + s.span * pass;
+      var sway = 14 * Math.sin(t * 0.7), bend = 58 * Math.sin(t * 0.34 + 0.6), breathe = 1 + 0.06 * Math.sin(t * 0.5);
+      var power = 0.8 + 0.35 * Math.sin(clamp01(pass) * Math.PI), tipY = s.cy + s.height * 0.3;
+      for (var i = 0; i < all.length; i++){
+        var l = all[i];
+        if (l.gone) continue;
+        if (l.rel >= 0){
+          var p = clamp01((t - l.rel) / l.dur);
+          if (p >= HANDOFF){ thandoff(run, l); continue; }
+          var inv = 1 - p, arrive = 1 - inv * inv * inv, damp = inv * inv * Math.sqrt(inv);
+          l.pvx = l.vx; l.pvy = l.vy;
+          l.vx = l.fx + l.dx0 * (1 - arrive) + l.ax * Math.sin(p * 6.6) * damp;
+          l.vy = l.fy + l.dy0 * (1 - arrive) - l.ay * Math.sin(p * 5.3) * damp;
+          l.rot = l.rot0 * (1 - arrive) + l.ar * Math.sin(p * 6.0) * damp;
+          l.sc = l.sc0 + (1 - l.sc0) * arrive + 0.012 * Math.sin(p * Math.PI);
+          l.al = l.al0 + (1 - l.al0) * clamp01(p / 0.4);
+          continue;
+        }
+        var hh = l.dust ? 0.012 + l.h0 * 0.055 : (l.h0 + UPDRAFT * t + 0.02 * Math.sin(t * 0.8 + l.bp)) % 1;
+        var cycle = l.dust ? 1 : clamp01(hh / 0.09) * clamp01((1 - hh) / 0.12);
+        var profile = l.dust ? 0.55 + 1.5 * l.rj : 0.08 + 0.62 * Math.pow(hh, 1.25) + FLARE * Math.pow(clamp01((hh - 0.72) / 0.28), 2);
+        var rr = s.radius * profile * l.rj * breathe;
+        var th = l.th0 + t * SPIN * power * (l.dust ? 0.42 : 1.35 - 0.7 * hh) * l.wj;
+        var cos = Math.cos(th), sin = Math.sin(th), depth = (cos + 1) / 2;
+        var born = clamp01((t - (1 - l.h0) * SPAWN) / 0.32);
+        l.pvx = l.vx; l.pvy = l.vy;
+        l.vx = axisX + sway + bend * hh * hh + rr * sin;
+        l.vy = tipY - hh * s.height + rr * cos * TILT;
+        if (!l.pvx){ l.pvx = l.vx; l.pvy = l.vy; }
+        l.rot = 0.6 * Math.atan2(-sin * TILT, Math.abs(cos) + 0.35) + (l.bp - 3.14) * 0.035;
+        l.sc = (0.5 + 0.62 * depth) * (0.55 + 0.45 * born);
+        l.al = (0.12 + 0.88 * depth) * born * cycle;
+        if (t >= T_PASS + l.drop * SWEEP || pass > 1.02) trelease(l, t);
+      }
+      // draw what is left: far side first, so the near side overlaps it
+      var at = run.atlas, dpr = s.dpr, destH = at.h * at.inv, ox = scrollX, oy = scrollY;
+      for (var layer = 0; layer < 2; layer++){
+        for (var j = 0; j < all.length; j++){
+          var lt = all[j];
+          if (lt.gone || lt.al < 0.015 || !lt.cell) continue;
+          if ((layer === 0) === (lt.sc > 0.81)) continue;
+          var sx = lt.sc * (1 + clamp(Math.abs(lt.vx - lt.pvx) / STREAK, 0, 0.5)) * dpr, sy = lt.sc * dpr;
+          var co = Math.cos(lt.rot), si = Math.sin(lt.rot);
+          tctx.setTransform(co * sx, si * sx, -si * sy, co * sy, (lt.vx - ox) * dpr, (lt.vy - oy) * dpr);
+          tctx.globalAlpha = lt.al;
+          tctx.drawImage(at.img, lt.cell.sx, 0, lt.cell.sw, at.h, lt.dx, lt.dy, lt.dw, destH);
+          tdrew = true;
+        }
+      }
+      tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.globalAlpha = 1;
+    }
+  }
+  if (!reduced) requestAnimationFrame(tframe);
 })();
 </script>
 </body>
