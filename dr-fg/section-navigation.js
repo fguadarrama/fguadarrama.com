@@ -88,10 +88,10 @@
     });
   }
   function syncTypography(){
-    const trigger=triggerFor(rendered||requested);if(!trigger)return;
-    const source=trigger.querySelector('.bar-word')||trigger;
-    const style=getComputedStyle(source);
+    // Section chrome stays stable while the navigation has its own editor.
+    const style=getComputedStyle(header);
     for(const property of ['font-family','font-weight','font-size','font-style','font-stretch','font-variation-settings','line-height','letter-spacing','text-shadow','color'])article.style.setProperty(property,style.getPropertyValue(property));
+    article.style.textShadow=rootStyle.getPropertyValue('--bar-shadow');
   }
   function renderText(hash){
     rendered=hash;
@@ -102,6 +102,16 @@
       copy.setAttribute('role','region');
       copy.setAttribute('aria-label','Biografía y enfoque del Dr. Guadarrama');
       copy.replaceChildren(document.querySelector('#about-content').content.cloneNode(true));
+    }else if(hash==='#tratamientos'){
+      copy.tabIndex=0;
+      copy.setAttribute('role','region');
+      copy.setAttribute('aria-label','Tratamientos para el cáncer y cuidados de soporte');
+      copy.replaceChildren(document.querySelector('#treatments-content').content.cloneNode(true));
+    }else if(hash==='#preguntas'||hash==='#agendar-consulta'){
+      copy.tabIndex=0;
+      copy.setAttribute('role','region');
+      copy.setAttribute('aria-label',hash==='#preguntas'?'Preguntas frecuentes':'Agendar una consulta');
+      copy.replaceChildren(document.querySelector(hash==='#preguntas'?'#questions-content':'#booking-content').content.cloneNode(true));
     }else{
     for(const attribute of ['tabindex','role','aria-label'])copy.removeAttribute(attribute);
     const prose=document.createElement('div');prose.className='section-prose';

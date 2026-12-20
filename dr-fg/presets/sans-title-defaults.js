@@ -1,0 +1,1 @@
+window.SANS_TITLE_DEFAULTS=Object.freeze({"schemaVersion":1,"kind":"dr-fg-sans-typography","family":"ibmplexsans","parameters":{"weight":260,"size":25,"leading":1.25,"tracking":-0.04,"italic":false,"color":"#ffffff","shadowOn":true,"shadowColor":"#10284f","shadowOpacity":0.35,"shadowX":0,"shadowY":1,"shadowBlur":8}});

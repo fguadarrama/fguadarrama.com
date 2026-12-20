@@ -4,35 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eeebde">
-  <title>Dr. Francisco Guadarrama · Aurora</title>
+  <title>Dr. Francisco Guadarrama · Oncología y medicina interna</title>
+  <meta name="description" content="Dr. Francisco Guadarrama. Atención en oncología médica y medicina interna. Conoce los tratamientos y agenda una consulta.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=cobalt-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&amp;family=Cormorant+Upright:wght@300;400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Jost:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=close-frame-review-4">
-  <link rel="stylesheet" href="bar.css?v=mobile-identity-2">
-  <link rel="stylesheet" href="fonts.css?v=close-frame-review-4">
-  <link rel="stylesheet" href="word-typography.css?v=close-frame-review-4">
-  <link rel="stylesheet" href="paragraph-editor.css?v=paragraph-editor-2">
-  <link rel="stylesheet" href="content-typography.css?v=context-2">
-  <script src="presets/movement-cool.js?v=1" defer></script>
-  <script src="presets/current-bar-style.js?v=1" defer></script>
-  <script src="presets/paragraph-comparison.js?v=grain-025" defer></script>
-  <script src="paragraph-state.js?v=organic-1" defer></script>
-  <script src="paragraph-organic.js?v=morph-2" defer></script>
-  <script src="shader.js?v=paragraph-editor-3" defer></script>
-  <script src="paragraph-transition.js?v=morph-2" defer></script>
-  <script src="motion-envelope.js?v=close-frame-review-4" defer></script>
-  <script src="aurora.js?v=portrait-sync-2" defer></script>
-  <script src="demo.js?v=morph-2" defer></script>
-  <script src="bar.js?v=context-1" defer></script>
-  <script src="word-typography.js?v=context-1" defer></script>
-  <script src="section-navigation.js?v=mobile-identity-1" defer></script>
-  <script src="motion-debug.js?v=identity-1" defer></script>
-  <script src="paragraph-editor.js?v=morph-2" defer></script>
-  <script src="presets/paragraph-text-defaults.js?v=user-3" defer></script>
-  <script src="content-typography.js?v=defaults-3" defer></script>
-  <script src="section-portrait.js?v=sync-1" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&amp;family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=fd71d1fbdbdd">
+  <link rel="stylesheet" href="bar.css?v=bf19deceac16">
+  <link rel="stylesheet" href="content-typography.css?v=2726ee4a50c8">
+  <link rel="stylesheet" href="treatments.css?v=6a4ccde31070">
+  <link rel="stylesheet" href="content-sections.css?v=760c5ac7408b">
+  <script src="presets/movement-cool.js?v=3312e6afe2f6" defer></script>
+  <script src="presets/paragraph-comparison.js?v=bf567c39c58f" defer></script>
+  <script src="presets/paragraph-text-defaults.js?v=434ca95a97ab" defer></script>
+  <script src="presets/sans-title-defaults.js?v=830991c91236" defer></script>
+  <script src="presets/navigation-defaults.js?v=13eba3561894" defer></script>
+  <script src="paragraph-state.js?v=eeedd512f84c" defer></script>
+  <script src="paragraph-organic.js?v=7d4b0d053c7c" defer></script>
+  <script src="shader.js?v=245bd1ad848c" defer></script>
+  <script src="paragraph-transition.js?v=f0bff95efe93" defer></script>
+  <script src="motion-envelope.js?v=872aff92a775" defer></script>
+  <script src="aurora.js?v=7c0f629738d1" defer></script>
+  <script src="site-runtime.js?v=8d92784ebad3" defer></script>
+  <script src="section-navigation.js?v=a61a82834a17" defer></script>
+  <script src="section-portrait.js?v=330d2fbad6e2" defer></script>
 </head>
 <body>
   <main class="stage" aria-label="Fondo aurora animado en marfil, azul difuso y azul intenso">
@@ -69,120 +65,67 @@
     </nav>
   </header>
   <div class="bar-scroll-scene" id="inicio" aria-hidden="true"></div>
-  <aside class="panel movement-panel" aria-label="Ajustes del movimiento">
-  <details class="panel-main" id="movement-drawer">
-    <summary class="drawer-handle" aria-label="Abrir o cerrar controles de movimiento"><span class="handle-label">Movimiento</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></summary>
-    <div class="settings">
-      <button type="button" id="restore-movement-cool" class="preset-button">Restaurar movement cool</button>
-      <label class="toggle-line"><input id="auto-motion" type="checkbox" role="switch" checked>Animación automática</label>
-      <div class="setting"><label for="speed">Velocidad</label><output for="speed" id="speed-value">1.00×</output><input id="speed" type="range" min="0" max="2" step="0.05" value="1"></div>
-      <div class="setting"><label for="scale">Escala</label><output for="scale" id="scale-value">1.20×</output><input id="scale" type="range" min="0.5" max="3" step="0.05" value="1.2"></div>
-      <div class="setting"><label for="noise">Ruido / grano</label><output for="noise" id="noise-value">0.00</output><input id="noise" type="range" min="0" max="0.5" step="0.01" value="0"></div>
-      <div class="setting"><label for="intensity">Amplitud del movimiento</label><output for="intensity" id="intensity-value">1.00×</output><input id="intensity" type="range" min="0" max="2" step="0.05" value="1"></div>
-      <div class="setting"><label for="direction">Dirección</label><select id="direction"><option value="organic">Orgánica (actual)</option value="0">→ Derecha</option><option value="45">↘ Abajo y derecha</option><option value="90">↓ Abajo</option><option value="135">↙ Abajo e izquierda</option><option value="180">← Izquierda</option><option value="225">↖ Arriba e izquierda</option><option value="270">↑ Arriba</option><option value="315">↗ Arriba y derecha</option><option value="custom">Ángulo libre</option></select></div>
-      <div class="setting"><label for="angle">Ángulo</label><output for="angle" id="angle-value">0°</output><input id="angle" type="range" min="0" max="360" step="1" value="0" disabled><small>0° derecha · 90° abajo · 180° izquierda · 270° arriba</small></div>
-      <div class="setting"><label for="transition">Transición de ajustes</label><output for="transition" id="transition-value">700 ms</output><input id="transition" type="range" min="0" max="2000" step="50" value="700"><small>En pausa, los ajustes se muestran al instante.</small></div>
-      <details class="control-section">
-        <summary>Componentes del movimiento <span aria-hidden="true">⌃</span></summary>
-        <div class="setting"><label class="toggle-line"><input id="deformation-on" type="checkbox" role="switch" checked>Deformación orgánica</label><output for="deformation" id="deformation-value">1.00×</output><input aria-label="Fuerza de la deformación" id="deformation" type="range" min="0" max="2" step="0.05" value="1"></div>
-        <div class="setting"><label class="toggle-line"><input id="drift-on" type="checkbox" role="switch" checked>Desplazamiento</label><output for="drift" id="drift-value">1.00×</output><input aria-label="Amplitud del desplazamiento" id="drift" type="range" min="0" max="2" step="0.05" value="1"></div>
-        <div class="setting"><label class="toggle-line"><input id="breathing-on" type="checkbox" role="switch" checked>Respiración</label><output for="breathing" id="breathing-value">1.00×</output><input aria-label="Amplitud de la respiración" id="breathing" type="range" min="0" max="2" step="0.05" value="1"><small>Expansión y contracción de las manchas de color.</small></div>
-      </details>
-      <details class="control-section" open>
-        <summary>Puntero <span aria-hidden="true">⌃</span></summary>
-        <label class="toggle-line"><input id="interactive" type="checkbox" role="switch">Seguir el puntero</label>
-        <div class="setting"><label for="pointerStrength">Fuerza del tracking</label><output for="pointerStrength" id="pointerStrength-value">1.00×</output><input id="pointerStrength" type="range" min="0" max="2" step="0.05" value="1"></div>
-        <div class="setting"><label for="pointerRadius">Radio de influencia</label><output for="pointerRadius" id="pointerRadius-value">38 %</output><input id="pointerRadius" type="range" min="0.1" max="1" step="0.01" value="0.38"></div>
-        <div class="setting"><label for="pointerSmoothing">Suavizado del seguimiento</label><output for="pointerSmoothing" id="pointerSmoothing-value">80 ms</output><input id="pointerSmoothing" type="range" min="0" max="800" step="10" value="80"><small>0 ms responde al instante; valores altos añaden inercia.</small></div>
-        <label class="toggle-line"><input id="pointer-invert" type="checkbox" role="switch">Invertir el efecto</label>
-      </details>
-      <fieldset><legend>Presencia de cada color</legend>
-        <div class="setting color-setting"><label class="color-label"><input id="ivory-on" type="checkbox" role="switch" checked>Marfil</label><output for="ivory" id="ivory-value">1.00×</output><input aria-label="Color marfil" id="ivory-color" type="color" value="#eeebde"><span class="color-code" id="ivory-code">#eeebde</span><input aria-label="Densidad de marfil" id="ivory" type="range" min="0.1" max="2" step="0.05" value="1"><small id="ivory-rgb">rgb(238, 235, 222)</small></div>
-        <div class="setting color-setting"><label class="color-label"><input id="pale-on" type="checkbox" role="switch" checked>Azul claro</label><output for="pale" id="pale-value">1.00×</output><input aria-label="Color azul claro" id="pale-color" type="color" value="#cbd9e3"><span class="color-code" id="pale-code">#cbd9e3</span><input aria-label="Densidad de azul claro" id="pale" type="range" min="0.1" max="2" step="0.05" value="1"></div>
-        <div class="setting color-setting"><label class="color-label"><input id="cobalt-on" type="checkbox" role="switch" checked>Azul intenso</label><output for="cobalt" id="cobalt-value">1.00×</output><input aria-label="Color azul intenso" id="cobalt-color" type="color" value="#073dac"><span class="color-code" id="cobalt-code">#073dac</span><input aria-label="Densidad de azul intenso" id="cobalt" type="range" min="0.1" max="2" step="0.05" value="1"></div>
-      </fieldset>
-      <button type="button" id="reset">Restablecer e ir al inicio</button>
-    </div>
-  <div class="controls" role="group" aria-label="Controles del fondo">
-    <button type="button" id="motion" aria-pressed="false"><span class="pause-icon" aria-hidden="true"></span><span id="motion-label">Pausar</span></button>
-    <span class="divider" aria-hidden="true"></span>
-    <button type="button" id="compare" aria-pressed="false">Ver original</button>
-  </div>
-  </details>
-  </aside>
-  <aside class="panel typography-panel" aria-label="Ajustes tipográficos de párrafos y barra">
-  <details class="panel-main" id="typography-drawer">
-    <summary class="drawer-handle" aria-label="Abrir o cerrar controles de tipografía"><span class="handle-label">Tipografía</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></summary>
-    <div class="settings">
-      <details class="control-section" id="prose-controls" open hidden><summary>Párrafos <span aria-hidden="true">⌃</span></summary>
-        <p class="editor-note">Estos controles cambian únicamente el texto de las secciones. Los botones de navegación y «Cerrar» conservan su estilo.</p>
-        <label class="toggle-line"><input id="prose-select-words" type="checkbox" role="switch" checked>Seleccionar palabras en la vista previa</label>
-        <p class="editor-note">Haz clic o toca palabras para añadirlas o quitarlas de la selección. Shift + clic selecciona un tramo; también puedes arrastrar sobre una frase. Esc limpia la selección. Ancho, separación y peso de subtítulos se ajustan en «Todo el texto».</p>
-        <p id="prose-selection" role="status" aria-live="polite">Editando todo el texto</p><button id="prose-edit-all" type="button" hidden>Editar todo el texto</button>
-        <div class="setting"><label for="prose-family">Fuente del párrafo</label><select id="prose-family" data-prose="family"><option value="mixed" disabled hidden>Varias fuentes</option><option value="jost">Jost</option><option value="cormorant">Cormorant</option><option value="upright">Cormorant Upright</option><option value="instrument">Instrument Serif</option></select></div>
-<div class="setting"><label for="prose-weight">Peso del párrafo</label><output id="prose-weight-value" for="prose-weight"></output><input id="prose-weight" data-prose="weight" type="range" min="100" max="900" step="1" value="170"></div><div class="setting"><label for="prose-size">Tamaño del párrafo</label><output id="prose-size-value" for="prose-size"></output><input id="prose-size" data-prose="size" type="range" min="14" max="36" step="1" value="20"></div><div class="setting"><label for="prose-leading">Interlineado del párrafo</label><output id="prose-leading-value" for="prose-leading"></output><input id="prose-leading" data-prose="leading" type="range" min="1" max="2.2" step="0.05" value="1.1"></div><div class="setting"><label for="prose-tracking">Interletraje del párrafo</label><output id="prose-tracking-value" for="prose-tracking"></output><input id="prose-tracking" data-prose="tracking" type="range" min="-0.05" max="0.15" step="0.005" value="-0.02"></div><div class="setting"><label for="prose-measure">Ancho de lectura</label><output id="prose-measure-value" for="prose-measure"></output><input id="prose-measure" data-prose="measure" type="range" min="32" max="82" step="1" value="60"></div><div class="setting"><label for="prose-spacing">Espacio entre párrafos</label><output id="prose-spacing-value" for="prose-spacing"></output><input id="prose-spacing" data-prose="spacing" type="range" min="0.5" max="2.5" step="0.05" value="1.1"></div><div class="setting"><label for="prose-headingWeight">Peso de los subtítulos</label><output id="prose-headingWeight-value" for="prose-headingWeight"></output><input id="prose-headingWeight" data-prose="headingWeight" type="range" min="100" max="900" step="1" value="350"></div>
-        <label class="toggle-line"><input id="prose-italic" data-prose="italic" type="checkbox" role="switch">Itálica del párrafo</label>
-        <div class="setting"><label for="prose-color">Color del párrafo</label><input id="prose-color" data-prose="color" type="color" value="#ffffff"></div>
-        <details class="control-section"><summary>Sombra del párrafo <span aria-hidden="true">⌃</span></summary>
-        <label class="toggle-line"><input id="prose-shadowOn" data-prose="shadowOn" type="checkbox" role="switch" checked>Sombra del párrafo</label>
-        <div class="setting"><label for="prose-shadowColor">Color de la sombra del párrafo</label><input id="prose-shadowColor" data-prose="shadowColor" type="color" value="#10284f"></div>
-<div class="setting"><label for="prose-shadowOpacity">Opacidad de la sombra del párrafo</label><output id="prose-shadowOpacity-value" for="prose-shadowOpacity"></output><input id="prose-shadowOpacity" data-prose="shadowOpacity" type="range" min="0" max="1" step="0.01" value="0.35"></div><div class="setting"><label for="prose-shadowX">Sombra horizontal del párrafo</label><output id="prose-shadowX-value" for="prose-shadowX"></output><input id="prose-shadowX" data-prose="shadowX" type="range" min="-12" max="12" step="1" value="0"></div><div class="setting"><label for="prose-shadowY">Sombra vertical del párrafo</label><output id="prose-shadowY-value" for="prose-shadowY"></output><input id="prose-shadowY" data-prose="shadowY" type="range" min="-12" max="12" step="1" value="1"></div><div class="setting"><label for="prose-shadowBlur">Difuminado de la sombra del párrafo</label><output id="prose-shadowBlur-value" for="prose-shadowBlur"></output><input id="prose-shadowBlur" data-prose="shadowBlur" type="range" min="0" max="30" step="1" value="8"></div>
-        </details>
-        <div class="minor-actions"><button type="button" id="prose-reset">Restablecer texto</button><button type="button" id="prose-export">Exportar texto JSON</button><button type="button" id="prose-import">Importar texto JSON</button></div>
-        <input id="prose-file" type="file" accept=".json,application/json" hidden><p id="prose-feedback" role="status" aria-live="polite"></p>
-      </details>
-      <fieldset id="bar-typography-controls"><legend>Barra superior</legend>
-      <fieldset class="word-editor"><legend>Palabras de la barra</legend>
-      <div class="word-choices"><button type="button" class="word-choice" data-word-target="treatments" aria-pressed="false" aria-label="Editar palabra Tratamientos">Tratamientos</button><button type="button" class="word-choice" data-word-target="questions" aria-pressed="false" aria-label="Editar palabra Preguntas">Preguntas</button><button type="button" class="word-choice" data-word-target="about-first" aria-pressed="false" aria-label="Editar palabra Acerca">Acerca</button><button type="button" class="word-choice" data-word-target="about-second" aria-pressed="false" aria-label="Editar palabra de">de</button><button type="button" class="word-choice" data-word-target="booking-first" aria-pressed="false" aria-label="Editar palabra Agendar">Agendar</button><button type="button" class="word-choice" data-word-target="booking-second" aria-pressed="false" aria-label="Editar palabra consulta">consulta</button></div>
-      <p id="word-selection" class="editor-note">Palabra seleccionada: Tratamientos</p>
-      <label class="toggle-line"><input id="word-custom" type="checkbox" role="switch">Personalizar esta palabra</label>
-      <div id="word-fields">
-        <details class="control-section"><summary>Fuente de esta palabra <span aria-hidden="true">⌃</span></summary><div class="font-choices"><label><input type="radio" name="word-font" value="inherit" checked><span>Del grupo</span></label><label><input type="radio" name="word-font" value="jost"><span>Jost</span></label><label><input type="radio" name="word-font" value="davinci"><span>TRJN DaVinci</span></label><label><input type="radio" name="word-font" value="cormorant"><span>Cormorant</span></label><label><input type="radio" name="word-font" value="upright"><span>Cormorant Upright</span></label><label><input type="radio" name="word-font" value="instrument"><span>Instrument Serif</span></label></div></details>
-<div class="setting"><label for="word-weight">Peso de la palabra</label><output for="word-weight" id="word-weight-value">350</output><input id="word-weight" type="range" min="100" max="900" step="1" value="350"></div>
-      <div class="setting" id="word-static-weight-field" hidden><label for="word-static-weight">Peso de la palabra</label><select id="word-static-weight"></select></div>
-<div class="setting"><label for="word-size">Tamaño de la palabra</label><output for="word-size" id="word-size-value">18</output><input id="word-size" type="range" min="8" max="64" step="1" value="18"></div><div class="setting"><label for="word-leading">Interlineado de la palabra</label><output for="word-leading" id="word-leading-value">1.2</output><input id="word-leading" type="range" min="0.8" max="2.2" step="0.05" value="1.2"></div><div class="setting"><label for="word-tracking">Interletraje de la palabra</label><output for="word-tracking" id="word-tracking-value">-0.02</output><input id="word-tracking" type="range" min="-0.08" max="0.2" step="0.005" value="-0.02"></div>
-      <label class="toggle-line"><input id="word-italic" type="checkbox" role="switch">Itálica</label>
-      <fieldset><legend>Sombra de esta palabra</legend><label class="toggle-line"><input id="word-shadow-on" type="checkbox" role="switch" checked>Activar sombra</label>
-      <div class="setting"><label for="word-shadow-color">Color de sombra de la palabra</label><input id="word-shadow-color" type="color" value="#10284f"></div>
-<div class="setting"><label for="word-shadow-opacity">Opacidad de sombra de la palabra</label><output for="word-shadow-opacity" id="word-shadow-opacity-value">0.35</output><input id="word-shadow-opacity" type="range" min="0" max="1" step="0.01" value="0.35"></div><div class="setting"><label for="word-shadow-x">Sombra horizontal de la palabra</label><output for="word-shadow-x" id="word-shadow-x-value">0</output><input id="word-shadow-x" type="range" min="-12" max="12" step="1" value="0"></div><div class="setting"><label for="word-shadow-y">Sombra vertical de la palabra</label><output for="word-shadow-y" id="word-shadow-y-value">1</output><input id="word-shadow-y" type="range" min="-12" max="12" step="1" value="1"></div><div class="setting"><label for="word-shadow-blur">Difuminado de sombra de la palabra</label><output for="word-shadow-blur" id="word-shadow-blur-value">8</output><input id="word-shadow-blur" type="range" min="0" max="30" step="1" value="8"></div>
-      </fieldset></div><button type="button" id="reset-word" class="preset-button">Restablecer esta palabra</button>
-      </fieldset>
-      <details class="control-section"><summary>Base de toda la barra <span aria-hidden="true">⌃</span></summary>
-<div class="setting"><label for="bar-weight">Peso</label><output id="bar-weight-value" for="bar-weight">350</output><input id="bar-weight" type="range" min="100" max="900" step="1" value="350"></div><div class="setting"><label for="bar-leading">Interlineado</label><output id="bar-leading-value" for="bar-leading">1.2</output><input id="bar-leading" type="range" min="0.8" max="2.2" step="0.05" value="1.2"></div><div class="setting"><label for="bar-tracking">Interletraje</label><output id="bar-tracking-value" for="bar-tracking">-0.02</output><input id="bar-tracking" type="range" min="-0.08" max="0.2" step="0.005" value="-0.02"></div><div class="setting"><label for="bar-name-size">Tamaño de la especialidad</label><output id="bar-name-size-value" for="bar-name-size">18</output><input id="bar-name-size" type="range" min="14" max="36" step="1" value="18"></div><div class="setting"><label for="bar-nav-size">Tamaño de las secciones</label><output id="bar-nav-size-value" for="bar-nav-size">16</output><input id="bar-nav-size" type="range" min="10" max="24" step="1" value="16"></div>
-    <label class="toggle-line"><input id="bar-uppercase" type="checkbox" role="switch" checked>Secciones en mayúsculas</label>
-    <fieldset><legend>Sombra del texto y del logo</legend>
-    <label class="toggle-line"><input id="bar-shadow-on" type="checkbox" role="switch" checked>Activar sombra</label>
-    <div class="setting"><label for="bar-shadow-color">Color de la sombra</label><input id="bar-shadow-color" type="color" value="#10284f"></div>
-<div class="setting"><label for="bar-shadow-opacity">Opacidad de la sombra</label><output id="bar-shadow-opacity-value" for="bar-shadow-opacity">0.35</output><input id="bar-shadow-opacity" type="range" min="0" max="1" step="0.01" value="0.35"></div><div class="setting"><label for="bar-shadow-x">Desplazamiento horizontal</label><output id="bar-shadow-x-value" for="bar-shadow-x">0</output><input id="bar-shadow-x" type="range" min="-12" max="12" step="1" value="0"></div><div class="setting"><label for="bar-shadow-y">Desplazamiento vertical</label><output id="bar-shadow-y-value" for="bar-shadow-y">1</output><input id="bar-shadow-y" type="range" min="-12" max="12" step="1" value="1"></div><div class="setting"><label for="bar-shadow-blur">Difuminado de la sombra</label><output id="bar-shadow-blur-value" for="bar-shadow-blur">8</output><input id="bar-shadow-blur" type="range" min="0" max="30" step="1" value="8"></div>
-    </fieldset><button type="button" id="reset-bar" class="preset-button">Restablecer tipografía</button></details>
-</fieldset>
-</div>
-  </details></aside>
-  <aside class="panel paragraph-panel" aria-label="Diseñar fondo del modo párrafo">
-    <details class="panel-main" id="paragraph-drawer">
-      <summary class="drawer-handle" aria-label="Abrir o cerrar el editor del modo párrafo"><span class="handle-label">Párrafo</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></summary>
-      <div class="settings">
-        <label class="toggle-line"><input id="paragraph-preview" type="checkbox" role="switch">Previsualizar estado final</label>
-        <p class="editor-note" id="paragraph-preview-note"></p>
-        <div class="minor-actions"><button id="paragraph-proposal" type="button">Propuesta suave</button><button id="paragraph-reference" type="button">Tus parámetros</button></div>
-        <label class="toggle-line"><input id="paragraph-smooth" type="checkbox" role="switch" checked>Suavizado orgánico</label>
-        <div class="setting"><label for="paragraph-organic">Deformación orgánica</label><output id="paragraph-organic-value" for="paragraph-organic"></output><input id="paragraph-organic" data-paragraph-param="organic" type="range" min="0" max="1" step="0.05" value="0.55"></div>
-        <details class="control-section" open><summary>Cobertura y posición <span aria-hidden="true">⌃</span></summary><div class="setting"><label for="paragraph-expandX">Cobertura horizontal</label><output id="paragraph-expandX-value" for="paragraph-expandX"></output><input id="paragraph-expandX" data-paragraph-param="expandX" type="range" min="1" max="10" step="0.05" value="3.6"></div><div class="setting"><label for="paragraph-expandY">Cobertura vertical</label><output id="paragraph-expandY-value" for="paragraph-expandY"></output><input id="paragraph-expandY" data-paragraph-param="expandY" type="range" min="1" max="10" step="0.05" value="3"></div><div class="setting"><label for="paragraph-centerX">Posición horizontal</label><output id="paragraph-centerX-value" for="paragraph-centerX"></output><input id="paragraph-centerX" data-paragraph-param="centerX" type="range" min="0" max="1" step="0.01" value="0.5"></div><div class="setting"><label for="paragraph-centerY">Posición vertical</label><output id="paragraph-centerY-value" for="paragraph-centerY"></output><input id="paragraph-centerY" data-paragraph-param="centerY" type="range" min="0" max="1" step="0.01" value="0.5"></div><div class="setting"><label for="paragraph-rotation">Orientación</label><output id="paragraph-rotation-value" for="paragraph-rotation"></output><input id="paragraph-rotation" data-paragraph-param="rotation" type="range" min="-180" max="180" step="1" value="0"></div><div class="setting"><label for="paragraph-falloff">Mezcla de los bordes</label><output id="paragraph-falloff-value" for="paragraph-falloff"></output><input id="paragraph-falloff" data-paragraph-param="falloff" type="range" min="0.35" max="2.5" step="0.05" value="0.75"></div></details>
-        <details class="control-section"><summary>Colores y presencia <span aria-hidden="true">⌃</span></summary><div class="setting"><label for="paragraph-cobalt">Azul intenso</label><input id="paragraph-cobalt" data-paragraph-param="cobalt" type="color" value="#073dac"><output id="paragraph-cobalt-value" for="paragraph-cobalt">#073dac</output></div><div class="setting"><label for="paragraph-cobaltDensity">Presencia del azul intenso</label><output id="paragraph-cobaltDensity-value" for="paragraph-cobaltDensity"></output><input id="paragraph-cobaltDensity" data-paragraph-param="cobaltDensity" type="range" min="0.25" max="8" step="0.05" value="2"></div><label class="toggle-line"><input id="paragraph-ivoryOn" data-paragraph-param="ivoryOn" type="checkbox" role="switch" checked>Marfil</label><div class="setting"><label for="paragraph-ivory">Color marfil</label><input id="paragraph-ivory" data-paragraph-param="ivory" type="color" value="#eeebde"><output id="paragraph-ivory-value" for="paragraph-ivory">#eeebde</output></div><div class="setting"><label for="paragraph-ivoryDensity">Presencia de marfil</label><output id="paragraph-ivoryDensity-value" for="paragraph-ivoryDensity"></output><input id="paragraph-ivoryDensity" data-paragraph-param="ivoryDensity" type="range" min="0" max="2" step="0.01" value="0.08"></div><label class="toggle-line"><input id="paragraph-paleOn" data-paragraph-param="paleOn" type="checkbox" role="switch" checked>Azul claro</label><div class="setting"><label for="paragraph-pale">Color azul claro</label><input id="paragraph-pale" data-paragraph-param="pale" type="color" value="#cbd9e3"><output id="paragraph-pale-value" for="paragraph-pale">#cbd9e3</output></div><div class="setting"><label for="paragraph-paleDensity">Presencia de azul claro</label><output id="paragraph-paleDensity-value" for="paragraph-paleDensity"></output><input id="paragraph-paleDensity" data-paragraph-param="paleDensity" type="range" min="0" max="2" step="0.01" value="0.12"></div></details>
-        <details class="control-section"><summary>Acabado <span aria-hidden="true">⌃</span></summary><div class="setting"><label for="paragraph-blur">Suavidad de la textura</label><output id="paragraph-blur-value" for="paragraph-blur"></output><input id="paragraph-blur" data-paragraph-param="blur" type="range" min="0" max="30" step="1" value="6"></div><div class="setting"><label for="paragraph-exposure">Brillo del fondo</label><output id="paragraph-exposure-value" for="paragraph-exposure"></output><input id="paragraph-exposure" data-paragraph-param="exposure" type="range" min="0.45" max="1.2" step="0.01" value="1"></div><div class="setting"><label for="paragraph-noise">Grano</label><output id="paragraph-noise-value" for="paragraph-noise"></output><input id="paragraph-noise" data-paragraph-param="noise" type="range" min="0" max="0.5" step="0.01" value="0.15"></div></details>
-        <label class="paragraph-name" for="paragraph-name">Nombre del estado<input id="paragraph-name" type="text" maxlength="100" value="Azul intenso · modo párrafo"></label>
-        <div class="minor-actions"><button id="paragraph-reset" type="button">Restablecer</button><button id="paragraph-import" type="button">Importar JSON</button></div>
-        <input id="paragraph-file" type="file" accept="application/json,.json,.txt" hidden>
-        <details class="control-section" id="paragraph-json-details"><summary>Ver parámetros JSON <span aria-hidden="true">⌃</span></summary><textarea id="paragraph-json" aria-label="Parámetros del estado final en JSON" readonly spellcheck="false"></textarea></details>
-      </div>
-      <div class="paragraph-actions"><button id="paragraph-export" type="button">Exportar JSON</button><button id="paragraph-copy" type="button">Copiar JSON</button></div>
-      <p id="paragraph-feedback" role="status" aria-live="polite"></p>
-    </details>
-  </aside>
   <section class="inline-section" id="section-content" role="region" aria-labelledby="section-title" hidden inert>
     <div class="section-heading-row"><h2 id="section-title" tabindex="-1"></h2><button type="button" id="close-section" aria-label="Cerrar sección"><span>Cerrar</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
     <div id="section-copy"></div>
   </section>
+  <template id="questions-content">
+    <div class="section-prose faq-prose">
+      <details class="faq-item">
+        <summary class="faq-summary"><img class="treatment-icon" src="assets/faq-cancer.svg" width="48" height="48" alt=""><h3 id="faq-cancer">Sobre el cáncer</h3><svg class="faq-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+        <div class="faq-answer" role="region" aria-labelledby="faq-cancer"><section class="faq-qa"><h4>¿Todas las personas con cáncer necesitan quimioterapia?</h4><p>No. El tratamiento depende del tipo de tumor, de qué tan avanzado esté y de tu estado de salud. Puede incluir cirugía, radioterapia, medicamentos o una combinación. En consulta revisaremos qué opciones tienen sentido para tu caso y por qué. <a class="faq-source" href="https://www.cancer.gov/espanol/cancer/tratamiento/tipos" target="_blank" rel="noopener noreferrer">Información del Instituto Nacional del Cáncer</a></p></section><section class="faq-qa"><h4>¿Puedo pedir una segunda opinión si ya tengo un diagnóstico?</h4><p>Sí. Una segunda opinión puede ayudarte a entender el diagnóstico y las opciones de tratamiento. Lleva tus estudios, el resultado de la biopsia y un resumen de los tratamientos que hayas recibido. No suspendas ni retrases un tratamiento por tu cuenta mientras la solicitas.</p></section></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-summary"><img class="treatment-icon" src="assets/faq-fees.svg" width="48" height="48" alt=""><h3 id="faq-fees">Honorarios</h3><svg class="faq-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+        <div class="faq-answer" role="region" aria-labelledby="faq-fees"><section class="faq-qa"><h4>¿Cuánto cuesta la consulta?</h4><p>Por favor, envíame un mensaje para confirmar el costo vigente antes de agendar. Así podrás conocer los honorarios y resolver cualquier duda sobre el pago antes de tu cita.</p></section><section class="faq-qa"><h4>¿Cómo puedo conocer el costo de mi tratamiento?</h4><p>El costo depende del plan que necesites y puede incluir medicamentos, estudios, procedimientos y servicios hospitalarios. Pide un presupuesto desglosado antes de iniciar y confirma qué conceptos están incluidos y cuáles se cobran por separado.</p></section></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-summary"><img class="treatment-icon" src="assets/faq-reports.svg" width="48" height="48" alt=""><h3 id="faq-reports">Informes y aseguradoras</h3><svg class="faq-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+        <div class="faq-answer" role="region" aria-labelledby="faq-reports"><section class="faq-qa"><h4>¿Mi seguro cubre la consulta y el tratamiento?</h4><p>La cobertura depende de tu póliza. Confirma directamente con tu aseguradora la cobertura, la red de médicos y hospitales, el deducible, el coaseguro y si necesitas una autorización previa. Tener un seguro no significa que todos los gastos estén cubiertos. <a class="faq-source" href="https://www.condusef.gob.mx/?idc=948&amp;p=contenido" target="_blank" rel="noopener noreferrer">Información de CONDUSEF</a></p></section><section class="faq-qa"><h4>¿Qué hago si mi aseguradora me pide un informe médico?</h4><p>Avísame al agendar y ten a la mano el formato de la aseguradora y sus requisitos. El informe debe basarse en la valoración y en tu expediente. Confirma también los plazos del trámite; la aseguradora es quien determina la autorización o el reembolso.</p></section></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-summary"><img class="treatment-icon" src="assets/faq-other.svg" width="48" height="48" alt=""><h3 id="faq-other">Otras</h3><svg class="faq-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+        <div class="faq-answer" role="region" aria-labelledby="faq-other"><section class="faq-qa"><h4>¿Qué debo llevar a mi primera consulta?</h4><p>Lleva tus estudios y reportes previos, el resultado de la biopsia si ya cuentas con él, y una lista de tus medicamentos con sus dosis. También ayuda anotar tus síntomas, alergias y las preguntas que quieras resolver. Si te falta algún documento, coméntalo al agendar.</p></section><section class="faq-qa"><h4>¿Es útil ir con un familiar o una persona de confianza?</h4><p>Sí. Un acompañante puede ayudarte a tomar notas, recordar lo que se habló y plantear preguntas. Tú decides qué información deseas compartir. Al agendar, confirma cómo puede acompañarte durante la consulta.</p></section></div>
+      </details>
+    </div>
+  </template>
+  <template id="booking-content">
+    <div class="section-prose booking-prose"><img class="treatment-icon" src="assets/consultation.svg" alt="" width="48" height="48"><p>Por favor, envíame un mensaje para concretar una cita</p></div>
+  </template>
+  <template id="treatments-content">
+    <div class="section-prose treatments-prose">
+      <section class="treatment-item" aria-labelledby="treatment-chemotherapy">
+        <img class="treatment-icon" src="assets/treatment-chemotherapy.svg" alt="" width="48" height="48">
+        <h3 id="treatment-chemotherapy">Quimioterapia</h3>
+        <p>El tratamiento para el cáncer suele incluír <em>quimioterapia</em>. Son medicamentos diseñados para atacar a los tumores. Generalmente se administran vía intravenosa, pero también hay algunos que se administran en cápsulas o tabletas, vía oral. La quimioterapia en muchos casos se administra <em>antes</em> y después de una cirugía --y eso suele ser, generalmente, mucho mejor que el procedimiento quirúrgico por sí solo.</p>
+      </section>
+      <section class="treatment-item" aria-labelledby="treatment-immunotherapy">
+        <img class="treatment-icon" src="assets/treatment-immunotherapy.svg" alt="" width="48" height="48">
+        <h3 id="treatment-immunotherapy">Inmunoterapia</h3>
+        <p>Una de las razones por las que crecen los tumores es porque, de alguna forma, imponen <em>un freno</em> a las propias células del cuerpo que se encargan de defenderlo y las vuelven inútiles. El tratamiento con <strong>inmunoterapia</strong> es una opción novedosa que reactiva este mecanismo de defensa. Generalmente se combina con otro tipo de fármacos y, en algunos tumores, tiene respuestas extraordinarias.</p>
+      </section>
+      <section class="treatment-item" aria-labelledby="treatment-targeted">
+        <img class="treatment-icon" src="assets/treatment-targeted.svg" alt="" width="48" height="48">
+        <h3 id="treatment-targeted">Tratamiento dirigido</h3>
+        <p>Algunos tipos de cáncer reciben <em>señales</em> que los hacen crecer de forma no controlada. Hay tratamientos específicos que pueden bloquearlas. Este tipo de medicamentos se usa desde 1998 para tratar el cáncer de mama, pero se ha extendido a otros tipos de tumores.</p>
+      </section>
+      <section class="treatment-item" aria-labelledby="treatment-surgery">
+        <img class="treatment-icon" src="assets/treatment-surgery.svg" alt="" width="48" height="48">
+        <h3 id="treatment-surgery">Cirugía</h3>
+        <p>Cuando los tumores no se han extendido más allá del órgano donde empezaron (es decir, que están <em>localizados</em>), generalmente se pueden extirpar. Este tipo de cirugías siempre debe hacerlas un especialista en cirugía, ginecología o urología <em>oncológica</em>. Los médicos que no tienen un entrenamiento especial en la atención del cáncer <em>no</em> están preparados para hacer una cirugía de alta especialidad. Los oncólogos médicos trabajamos en conjunto con estos especialistas quirúrgicos para determinar si el mejor tratamiento incluye la administración de quimioterapia <em>antes</em>; (por ejemplo, para reducir el tamaño del tumor) o después, para reducir el riesgo de que regrese. En algunos casos, la quimioterapia se administra <em>durante</em> la cirugía (por ejemplo, en el cáncer de ovario).</p>
+      </section>
+      <section class="treatment-item" aria-labelledby="treatment-radiotherapy">
+        <img class="treatment-icon" src="assets/treatment-radiotherapy.svg" alt="" width="48" height="48">
+        <h3 id="treatment-radiotherapy">Radioterapia</h3>
+        <p>La radioterapia es una rama de la oncología que puede ayudar a controlar el dolor, reducir el tamaño de los tumores o administrarse después de una cirugía para reducir el riesgo de que el tumor regrese. La administran los especialistas en radiooncología, con quienes trabajo en conjunto para elegir el mejor plan de tratamiento. Hay algunos tumores (como el cáncer de próstata) que podrían no operarse y sólo recibir tratamiento médico y con radioterapia.</p>
+      </section>
+      <section class="treatment-item" aria-labelledby="treatment-support">
+        <img class="treatment-icon" src="assets/treatment-support.svg" alt="" width="48" height="48">
+        <h3 id="treatment-support">Control del dolor y cuidados de soporte</h3>
+        <p>Tener algún tipo de tumor puede provocar dolor, náusea, cansancio y otras molestias. Los oncólogos trabajamos en conjunto con otros especialistas para dar una atención integral y controlar estos síntomas. Incluso cuando el cáncer se ha extendido, siempre hay intervenciones que mejoran la calidad de vida.</p>
+      </section>
+    </div>
+  </template>
   <template id="about-content">
     <div class="about-layout">
       <figure class="about-photo"><img src="https://fguadarrama.com/assets/PP_nov2026_compressed.webp" alt="Retrato del Dr. Francisco Guadarrama" width="640" height="800" loading="eager" decoding="async"></figure>

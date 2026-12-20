@@ -1,0 +1,43 @@
+/* Keep the title and close control visible while the long copy scrolls. */
+.inline-section:is([data-section="#tratamientos"],[data-section="#preguntas"],[data-section="#agendar-consulta"]) {
+  left:clamp(22px,5vw,88px);
+  right:clamp(22px,5vw,88px);
+  max-width:900px;
+  margin-inline:auto;
+  display:flex;
+  flex-direction:column;
+  height:calc(100dvh - var(--masthead-height) - clamp(36px,8vh,84px) - 88px);
+  overflow:hidden;
+}
+.inline-section:is([data-section="#tratamientos"],[data-section="#preguntas"],[data-section="#agendar-consulta"]) .section-heading-row { flex:none; margin-bottom:1.25em; }
+.inline-section:is([data-section="#tratamientos"],[data-section="#preguntas"],[data-section="#agendar-consulta"]) #section-copy {
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#ffffff60 transparent;
+  padding-right:12px;
+}
+.treatments-prose { max-width:calc(var(--prose-measure,60ch) + 72px); padding-bottom:12px; }
+.treatment-item { display:grid; grid-template-columns:48px minmax(0,1fr); column-gap:24px; row-gap:12px; align-items:center; }
+.treatment-item+.treatment-item { margin-top:2.4em; }
+.treatment-icon { display:block; grid-column:1; grid-row:1; width:48px; height:48px; object-fit:contain; }
+#section-copy .treatment-item h3 { grid-column:2; grid-row:1; margin:0; }
+.treatment-item p { grid-column:2; grid-row:2; }
+#section-copy .section-prose p em { font-style:italic; }
+#section-copy .section-prose p strong { font-weight:var(--prose-strong-weight,500); }
+@media(max-width:760px) {
+  .inline-section:is([data-section="#tratamientos"],[data-section="#preguntas"],[data-section="#agendar-consulta"]) { height:calc(100dvh - var(--masthead-height) - 120px); }
+}
+@media(max-width:600px) {
+  .inline-section:is([data-section="#tratamientos"],[data-section="#preguntas"],[data-section="#agendar-consulta"]) { left:22px; right:22px; }
+  .inline-section:is([data-section="#tratamientos"],[data-section="#preguntas"],[data-section="#agendar-consulta"]) #section-copy { padding-right:8px; }
+  .treatment-item { grid-template-columns:40px minmax(0,1fr); column-gap:14px; row-gap:14px; }
+  .treatment-icon { width:40px; height:40px; }
+  .treatment-item p { grid-column:1/-1; }
+}
+@media(max-width:360px) { .inline-section:is([data-section="#tratamientos"],[data-section="#preguntas"],[data-section="#agendar-consulta"]) { left:16px; right:16px; } }
+@media(max-height:520px) {
+  .inline-section:is([data-section="#tratamientos"],[data-section="#preguntas"],[data-section="#agendar-consulta"]) { top:calc(var(--masthead-height) + 16px); height:calc(100dvh - var(--masthead-height) - 76px); max-height:none; }
+  .inline-section:is([data-section="#tratamientos"],[data-section="#preguntas"],[data-section="#agendar-consulta"]) .section-heading-row { margin-bottom:8px; }
+}

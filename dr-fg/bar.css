@@ -1,12 +1,12 @@
 :root{--bar-weight:350;--bar-leading:1.2;--bar-tracking:-.02em;--bar-name-size:18px;--bar-nav-size:16px;--bar-shadow:0px 1px 8px rgba(16,40,79,.35);--logo-shadow:drop-shadow(0px 1px 8px rgba(16,40,79,.35))}
-html{scroll-behavior:auto}html,body{overflow:hidden;height:100%;min-height:100%}body{font-family:"Jost",sans-serif;font-synthesis:none}
+html{scroll-behavior:auto}html,body{overflow:hidden;height:100%;min-height:100%}body{font-family:"IBM Plex Sans",sans-serif;font-synthesis:none}
 .bar-scroll-scene{height:100svh;pointer-events:none}
-.masthead{position:fixed;inset:0 0 auto;z-index:10;display:grid;grid-template-columns:16.666% minmax(0,1fr) 48%;align-items:center;column-gap:12px;padding:6px clamp(22px,1.4vw,40px);min-height:56px;transform:translate3d(0,50svh,0);color:rgb(255,255,255);opacity:1;font-family:"Jost",sans-serif;font-weight:var(--bar-weight);line-height:var(--bar-leading);letter-spacing:var(--bar-tracking)}
+.masthead{position:fixed;inset:0 0 auto;z-index:10;display:grid;grid-template-columns:16.666% minmax(0,1fr) 48%;align-items:center;column-gap:12px;padding:6px clamp(22px,1.4vw,40px);min-height:56px;transform:translate3d(0,50svh,0);color:rgb(255,255,255);opacity:1;font-family:"IBM Plex Sans",sans-serif;font-weight:var(--bar-weight);line-height:var(--bar-leading);letter-spacing:var(--bar-tracking)}
 .masthead a,.masthead button{font:inherit;line-height:inherit;letter-spacing:inherit;color:#fff;opacity:1;text-decoration:none;text-shadow:var(--bar-shadow);background:none;border:0;border-radius:0}
 .masthead .brand{color:#fff;width:44px;display:block;filter:var(--logo-shadow)}.brand svg{width:44px;height:44px;display:block;overflow:visible}
 .logo-monogram{transform-box:fill-box;transform-origin:50% 50%;transition:transform 1000ms cubic-bezier(.1,0,0,1)}
 .doctor-name{font:inherit;font-size:var(--bar-name-size);margin:0;max-width:100%;text-wrap:balance;overflow-wrap:anywhere;letter-spacing:var(--bar-tracking)}
-.section-nav{display:flex;align-items:center;justify-content:flex-end;letter-spacing:var(--bar-tracking);gap:clamp(20px,3.3vw,64px);white-space:nowrap;text-transform:uppercase;min-width:0;font-size:calc(var(--bar-nav-size)*var(--nav-responsive-scale,1)*var(--nav-fit,1))}
+.section-nav{display:flex;align-items:center;justify-content:flex-end;letter-spacing:var(--bar-tracking);gap:calc(clamp(20px,3.3vw,64px) + var(--navigation-gap,0px));white-space:nowrap;text-transform:uppercase;min-width:0;font-size:calc(var(--bar-nav-size)*var(--nav-responsive-scale,1)*var(--nav-fit,1))}
 .masthead .section-nav a,.masthead .section-nav button{position:relative;display:block;padding:1.25em 0;white-space:nowrap;text-transform:inherit;min-height:0;cursor:pointer;transform:none}
 .masthead .section-nav button:hover{background:none}
 .section-nav a::before,.section-nav button::before{content:"";position:absolute;left:50%;top:auto;bottom:3px;width:.5em;height:.5em;border-radius:50%;background:#fff;pointer-events:none;opacity:0;transform:translateX(-50%) scale(.6);transition:opacity 160ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
@@ -24,9 +24,9 @@ html{scroll-behavior:auto}html,body{overflow:hidden;height:100%;min-height:100%}
 .editor-note{font-size:12px;color:#43546a;margin:0 0 20px;line-height:1.4}
 .preset-button{padding:10px 0;font-size:12px;text-decoration:underline;text-underline-offset:3px;margin-bottom:14px}
 .typography-panel .settings>.toggle-line,.typography-panel fieldset>.toggle-line{margin-bottom:20px}
-@media(min-width:761px) and (max-width:1180px){.masthead{grid-template-columns:15% minmax(0,1fr) 48%}.section-nav{gap:clamp(14px,2.3vw,30px);--nav-responsive-scale:.8}.doctor-name{font-size:calc(var(--bar-name-size)*.9)}}
-@media(max-width:760px){.masthead{grid-template-columns:38px minmax(0,1fr);gap:5px 17px;padding:10px 22px;min-height:100px}.masthead .brand,.brand svg{width:38px;height:38px}.doctor-name{font-size:var(--bar-name-size)}.section-nav{grid-column:1/-1;justify-content:space-between;gap:6px;--nav-responsive-scale:.78;text-transform:none;margin-left:10px}.masthead .section-nav a,.masthead .section-nav button{padding:12px 0}.movement-panel{left:max(16px,env(safe-area-inset-left))}.typography-panel{right:max(16px,env(safe-area-inset-right))}.panel{max-height:calc(100dvh - 40px)}.panel-main[open]>.settings{max-height:56dvh}}
-@media(max-width:360px){.masthead{padding-inline:16px;column-gap:12px}.section-nav{--nav-responsive-scale:.72;gap:5px;margin-left:8px}}
+@media(min-width:761px) and (max-width:1180px){.masthead{grid-template-columns:15% minmax(0,1fr) 48%}.section-nav{gap:calc(clamp(14px,2.3vw,30px) + var(--navigation-gap,0px));--nav-responsive-scale:.8}.doctor-name{font-size:calc(var(--bar-name-size)*.9)}}
+@media(max-width:760px){.masthead{grid-template-columns:38px minmax(0,1fr);gap:5px 17px;padding:10px 22px;min-height:100px}.masthead .brand,.brand svg{width:38px;height:38px}.doctor-name{font-size:var(--bar-name-size)}.section-nav{grid-column:1/-1;justify-content:space-between;gap:calc(6px + var(--navigation-gap,0px));--nav-responsive-scale:.78;text-transform:none;margin-left:10px}.masthead .section-nav a,.masthead .section-nav button{padding:12px 0}.movement-panel{left:max(16px,env(safe-area-inset-left))}.typography-panel{right:max(16px,env(safe-area-inset-right))}.panel{max-height:calc(100dvh - 40px)}.panel-main[open]>.settings{max-height:56dvh}}
+@media(max-width:360px){.masthead{padding-inline:16px;column-gap:12px}.section-nav{--nav-responsive-scale:.72;gap:calc(5px + var(--navigation-gap,0px));margin-left:8px}}
 @media(hover:hover) and (pointer:fine){.brand:hover .logo-monogram{transform:rotateX(360deg)}.section-nav a:hover::before,.section-nav button:hover::before{opacity:1;transform:translateX(-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo-monogram{transition:none}.brand:hover .logo-monogram{transform:none}.section-nav a::before,.section-nav button::before{transition:opacity 150ms ease}}
 
@@ -68,7 +68,7 @@ html{scroll-behavior:auto}html,body{overflow:hidden;height:100%;min-height:100%}
 .brand-original,.brand-name{filter:drop-shadow(0px 1px 3px rgba(238,235,222,.55))}
 .brand-small{filter:none}
 .brand-symbol{transform-box:fill-box;transform-origin:left center}
-.brand-blue{color:#073dac}
+.brand-blue{color:rgb(19,45,126)}
 .brand-white{color:#fff;opacity:0}
 .brand-name{transform-box:fill-box;transform-origin:left center}
 .brand-mobile{display:none}

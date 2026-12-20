@@ -1,0 +1,1 @@
+window.NAVIGATION_TEXT_DEFAULTS=Object.freeze({"schemaVersion":1,"kind":"dr-fg-navigation-typography","family":"ibmplexsans","parameters":{"weight":380,"size":16,"leading":1,"tracking":-0.065,"gap":0,"uppercase":true,"italic":false,"color":"#ffffff","shadowOn":true,"shadowColor":"#10284f","shadowOpacity":0.35,"shadowX":0,"shadowY":1,"shadowBlur":8}});

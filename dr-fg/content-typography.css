@@ -1,9 +1,9 @@
 /* Variables belong to the copy only. Navigation and close buttons keep their style. */
 #section-copy {
-  font-family:var(--prose-family,"Jost",sans-serif);
-  font-weight:var(--prose-weight,170);
-  font-size:var(--prose-size,20px);
-  line-height:var(--prose-leading,1.1);
+  font-family:var(--prose-family,"IBM Plex Serif",serif);
+  font-weight:var(--prose-weight,100);
+  font-size:var(--prose-size,17px);
+  line-height:var(--prose-leading,1.05);
   letter-spacing:var(--prose-tracking,-.02em);
   font-style:var(--prose-italic,normal);
   font-variation-settings:normal;
@@ -15,14 +15,39 @@
 .section-prose { max-width:var(--prose-measure,60ch); min-width:0; }
 #section-copy .section-prose p { margin:0 0 var(--prose-spacing,1.1em); }
 #section-copy .section-prose p:last-child { margin-bottom:0; }
-#section-copy .section-prose h3 {
-  font:inherit;
-  font-size:1.25em;
-  font-weight:var(--prose-heading-weight,350);
-  line-height:1.25;
+#section-content #section-title,
+#section-copy .section-prose h3,
+#section-copy .section-prose h4 {
+  font-family:"IBM Plex Sans",sans-serif;
+  font-size:var(--sans-title-size,25px);
+  font-weight:var(--sans-title-weight,260);
+  font-style:var(--sans-title-style,normal);
+  font-variation-settings:normal;
+  line-height:var(--sans-title-leading,1.25);
+  letter-spacing:var(--sans-title-tracking,-.04em);
+  color:var(--sans-title-color,#fff);
+  text-shadow:var(--sans-title-shadow,0 1px 8px rgba(16,40,79,.35));
   margin:0 0 .7em;
   text-wrap:balance;
 }
+#section-content #section-title { margin:0; }
+.masthead .section-nav {
+  font-family:"IBM Plex Sans",sans-serif;
+  font-weight:var(--bar-weight,350);
+  line-height:var(--bar-leading,1.2);
+  letter-spacing:var(--bar-tracking,-.02em);
+  font-style:var(--navigation-style,normal);
+  color:var(--navigation-color,#fff);
+}
+.masthead .section-nav>a,.masthead .section-nav>button,.section-nav .bar-word { color:inherit; }
+.section-nav a::before,.section-nav button::before { background:var(--navigation-color,#fff); }
+#navigation-controls>summary { font-size:14px; }
+#navigation-controls .editor-note { font-size:12px; line-height:1.5; }
+#navigation-controls .setting label { font-size:13px; }
+#navigation-controls>.toggle-line { font-size:12px; margin-bottom:14px; }
+#navigation-controls .minor-actions { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:12px; }
+#navigation-controls .minor-actions button { padding:8px 0; font-size:12px; text-decoration:underline; text-underline-offset:3px; }
+#nav-feedback { font-size:12px; line-height:1.4; color:#43546a; min-height:1em; }
 .about-prose>section+section { margin-top:1.8em; }
 .inline-section[data-section="#acerca-de"] {
   left:clamp(22px,5vw,88px);
@@ -47,13 +72,14 @@
 .about-prose { grid-column:1; grid-row:1; }
 .about-photo { grid-column:2; grid-row:1; position:sticky; top:0; align-self:start; margin:0; border-radius:18px; opacity:0; }
 .about-photo img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:center 35%; border-radius:inherit; border:1px solid #ffffff30; box-shadow:0 8px 32px #10284f20; }
-#prose-controls { border-top:0; }
-#prose-controls>summary { font-size:14px; }
-#prose-controls .editor-note { font-size:12px; line-height:1.5; }
-#prose-controls .setting label { font-size:13px; }
-#prose-controls .minor-actions { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:12px; }
-#prose-controls .minor-actions button { padding:8px 0; font-size:12px; text-decoration:underline; text-underline-offset:3px; }
-#prose-feedback { font-size:12px; line-height:1.4; color:#43546a; min-height:1em; }
+#prose-controls,#sans-controls { border-top:0; }
+#prose-controls>summary,#sans-controls>summary { font-size:14px; }
+#prose-controls .editor-note,#sans-controls .editor-note { font-size:12px; line-height:1.5; }
+#prose-controls .setting label,#sans-controls .setting label { font-size:13px; }
+#prose-controls .minor-actions,#sans-controls .minor-actions { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:12px; }
+#prose-controls .minor-actions button,#sans-controls .minor-actions button { padding:8px 0; font-size:12px; text-decoration:underline; text-underline-offset:3px; }
+#prose-feedback,#sans-feedback { font-size:12px; line-height:1.4; color:#43546a; min-height:1em; }
+#sans-controls>.toggle-line { font-size:12px; margin-bottom:14px; }
 .prose-word { display:inline; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
 .can-select-prose .prose-word { cursor:pointer; }
 .can-select-prose .prose-word.is-prose-selected { background:#ffffff26; outline:1px solid #ffffff70; outline-offset:1px; border-radius:2px; }
