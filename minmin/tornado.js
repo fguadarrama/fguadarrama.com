@@ -15,12 +15,13 @@ export class Tornado {
     this.copy.querySelectorAll('.t-char').forEach(el=>{el.style.opacity='1';el.style.transform=''});
     this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);
     this.running=false;
+    this.copy.dataset.tornado='idle';
   }
   split(){
     const walk=document.createTreeWalker(this.copy,NodeFilter.SHOW_TEXT);
     const nodes=[];while(walk.nextNode()){
       const n=walk.currentNode;
-      if(n.textContent.trim()&&!n.parentElement.closest('button,a,label,input,textarea,.settings,.contact-form,.sr-only'))nodes.push(n);
+      if(n.textContent.trim()&&!n.parentElement.closest('button,label,input,textarea,.settings,.contact-form,.sr-only,.t-char'))nodes.push(n);
     }
     for(const node of nodes){
       const fragment=document.createDocumentFragment();
@@ -38,11 +39,17 @@ export class Tornado {
     if(reduced)return;
     const sr=this.surface.getBoundingClientRect(),sx=sr.width/this.surface.offsetWidth,sy=sr.height/this.surface.offsetHeight;
     const wr=this.window.getBoundingClientRect(),pr=this.copy.getBoundingClientRect();
-    const visible=[...this.copy.querySelectorAll('.t-char')].filter(el=>{const r=el.getBoundingClientRect();return r.top>=wr.top+8&&r.bottom<=wr.bottom-8});
+    const glyphs=[...this.copy.querySelectorAll('.t-char')];
+    const visible=glyphs.filter(el=>{
+      if(el.closest('.record-panel[inert]'))return false;
+      const r=el.getBoundingClientRect();return r.top>=wr.top+8&&r.bottom<=wr.bottom-8;
+    });
     if(!visible.length)return;
+    this.copy.dataset.tornado='running';
     const all=visible.map((el,i)=>{
-      const r=el.getBoundingClientRect();
-      return {el,ch:el.textContent,fx:(r.left+r.width/2-sr.left)/sx,fy:(r.top+r.height/2-sr.top)/sy,
+      const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+      const fs=parseFloat(cs.fontSize)||19,font=`${cs.fontStyle} ${cs.fontWeight}`;
+      return {el,ch:el.textContent,color:cs.color,fontKey:`${font} ${fs}px ${cs.fontFamily}`,font,fs,family:cs.fontFamily,fx:(r.left+r.width/2-sr.left)/sx,fy:(r.top+r.height/2-sr.top)/sy,
         width:r.width/sx,height:r.height/sy,h0:(i*.7548776662)%1,th0:i*2.39996,
         rj:hash(i+7)<.22?.28+hash(i+17)*.4:.74+hash(i+7)*.34,wj:.86+hash(i+13)*.3,
         bp:hash(i+3)*6.283,sway:.7+hash(i+31)*.6,dust:hash(i+41)<.09,
@@ -50,21 +57,35 @@ export class Tornado {
     });
     const dpr=Math.min(devicePixelRatio||1,2),w=this.surface.offsetWidth,h=this.surface.offsetHeight;
     this.canvas.width=Math.round(w*dpr);this.canvas.height=Math.round(h*dpr);
-    const cs=getComputedStyle(all[0].el),fs=parseFloat(cs.fontSize)||19;
-    const font=`${cs.fontStyle} ${cs.fontWeight}`;
-    this.ctx.font=`${font} ${fs}px ${cs.fontFamily}`;
-    const m=this.ctx.measureText('Hxdgp'),asc=m.fontBoundingBoxAscent||fs*.95,desc=m.fontBoundingBoxDescent||fs*.25;
     const S=clamp(dpr*1.6,2,3.5),pad=Math.ceil(2*S),img=document.createElement('canvas'),actx=img.getContext('2d');
-    actx.font=`${font} ${fs*S}px ${cs.fontFamily}`;
-    const am=actx.measureText('Hxdgp'),aAsc=am.fontBoundingBoxAscent||asc*S,aDesc=am.fontBoundingBoxDescent||desc*S;
-    const cellH=Math.ceil(aAsc+aDesc)+pad*2,cells=new Map();let x=0;
-    for(const l of all){if(cells.has(l.ch))continue;const sw=Math.ceil(actx.measureText(l.ch).width)+pad*2;cells.set(l.ch,{sx:x,sw});x+=sw}
+    // Preserve each text size when an expanded record joins the tornado.
+    const fonts=new Map(),cells=new Map();let x=0,cellH=0;
+    for(const l of all){
+      if(!fonts.has(l.fontKey)){
+        this.ctx.font=l.fontKey;
+        const m=this.ctx.measureText('Hxdgp'),asc=m.fontBoundingBoxAscent||l.fs*.95,desc=m.fontBoundingBoxDescent||l.fs*.25;
+        const rasterFont=`${l.font} ${l.fs*S}px ${l.family}`;
+        actx.font=rasterFont;
+        const am=actx.measureText('Hxdgp'),aAsc=am.fontBoundingBoxAscent||asc*S,aDesc=am.fontBoundingBoxDescent||desc*S;
+        fonts.set(l.fontKey,{rasterFont,asc,desc,aAsc});
+        cellH=Math.max(cellH,Math.ceil(aAsc+aDesc)+pad*2);
+      }
+      l.metrics=fonts.get(l.fontKey);
+      l.cellKey=`${l.fontKey}\0${l.color}\0${l.ch}`;
+      if(cells.has(l.cellKey))continue;
+      actx.font=l.metrics.rasterFont;
+      const sw=Math.ceil(actx.measureText(l.ch).width)+pad*2;
+      cells.set(l.cellKey,{sx:x,sw,ch:l.ch,color:l.color,metrics:l.metrics});x+=sw;
+    }
     img.width=Math.max(1,x);img.height=cellH;
-    actx.font=`${font} ${fs*S}px ${cs.fontFamily}`;actx.fillStyle=cs.color;actx.textBaseline='alphabetic';
-    for(const [ch,c] of cells)actx.fillText(ch,c.sx+pad,pad+aAsc);
+    actx.textBaseline='alphabetic';
+    for(const c of cells.values()){actx.font=c.metrics.rasterFont;actx.fillStyle=c.color;actx.fillText(c.ch,c.sx+pad,pad+c.metrics.aAsc)}
     const left=(pr.left-sr.left)/sx,width=pr.width/sx;
+    // Hide clipped edge glyphs too; scrolling settles every letter immediately.
+    glyphs.forEach(el=>{el.style.opacity='0'});
     for(let i=0;i<all.length;i++){
-      const l=all[i];l.cell=cells.get(l.ch);l.dx=-l.width/2-pad/S;l.dy=l.height*asc/(asc+desc)-l.height/2-(pad+aAsc)/S;l.dw=l.cell.sw/S;
+      const l=all[i],{asc,desc,aAsc}=l.metrics;
+      l.cell=cells.get(l.cellKey);l.dx=-l.width/2-pad/S;l.dy=l.height*asc/(asc+desc)-l.height/2-(pad+aAsc)/S;l.dw=l.cell.sw/S;
       l.drop=unit(.78*(l.fx-left)/width+.22*i/(all.length-1||1)+(hash(i)-.5)*.05);l.el.style.opacity='0';
     }
     const y0=Math.min(...all.map(l=>l.fy)),y1=Math.max(...all.map(l=>l.fy));
@@ -125,6 +146,14 @@ export class Tornado {
       ctx.drawImage(at.img,l.cell.sx,0,l.cell.sw,at.h,l.dx,l.dy,l.dw,at.h*at.inv);
     }
     ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
-    if(all.every(l=>l.gone))this.running=false;
+    if(all.every(l=>l.gone)){
+      this.running=false;
+      this.copy.querySelectorAll('.t-char').forEach(el=>{el.style.opacity='1'});
+      // Canvas handoff precedes the last DOM landing; separators wait for both.
+      const flights=this.flights;
+      Promise.all(flights.map(a=>a.finished)).then(()=>{
+        if(this.flights===flights)this.copy.dataset.tornado='idle';
+      }).catch(()=>{});
+    }
   }
 }
