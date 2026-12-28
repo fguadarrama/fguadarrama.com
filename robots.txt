@@ -1,68 +1,82 @@
 User-agent: *
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 
 # Explicit crawling policy for the main Google Search crawler.
 User-agent: Googlebot
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 
 User-agent: GPTBot
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
 User-agent: ChatGPT-User
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
 User-agent: ClaudeBot
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
 User-agent: anthropic-ai
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
 User-agent: Google-Extended
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
 User-agent: PerplexityBot
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
 User-agent: CCBot
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
 User-agent: meta-externalagent
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
 User-agent: AmazonBot
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
 User-agent: Applebot-Extended
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
 User-agent: cohere-ai
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
 
 User-agent: Diffbot
+Disallow: /anamnesis
 Allow: /
 Disallow: /.internal/
 Disallow: /rcp
